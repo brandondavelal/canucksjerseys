@@ -468,7 +468,7 @@ var GALLERY_ROWS = [
   "Hughes",
   "43",
   "Vancouver Canucks",
-  "Home Modern Modern",
+  "Home Modern",
   "2023/2024",
   "Adidas",
   "Primegreen",

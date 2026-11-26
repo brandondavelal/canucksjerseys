@@ -2,3 +2,6 @@
 images/.DS_Store
 .claude/
 collection-admin.html
+
+# original photo folders dropped in images/ for processing (full-size PNGs, hundreds of MB); only the processed images/listings/ is published
+images/Jersey Images*/

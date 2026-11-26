@@ -10,6 +10,19 @@ var SHEET_URL = SHEET_BASE + 'A:M', SHEET_STATE_URL = SHEET_BASE + 'U:U';
 
 /* a listing's own photos come from images.js (written by the local CMS); until it has any it shows five placeholders */
 var LISTING_IMAGES = typeof GALLERY_IMAGES !== 'undefined' ? GALLERY_IMAGES : {};
+/* every photo exists at several sizes; the list above holds the full-size file (the lightbox) and the others sit next to it
+   with a suffix: front.jpg, front-lg.jpg (1800px), front-md.jpg (1200px), front-sm.jpg (800px), front-th.jpg (360px).
+   Placeholders and anything else are returned unchanged. */
+function photoSize(path, size) {
+  if (!size || !/^images\/listings\/.+\.jpg$/i.test(path)) return path;
+  return path.replace(/\.jpg$/i, '-' + size + '.jpg');
+}
+/* a srcset for the sizes a photo has (so the browser picks the smallest file that is still sharp), or '' for a placeholder */
+function photoSrcset(path, sizes) {
+  if (photoSize(path, 'lg') === path) return '';
+  var w = { th: 360, sm: 800, md: 1200, lg: 1800 };
+  return sizes.map(function(s) { return photoSize(path, s) + ' ' + w[s] + 'w'; }).join(', ');
+}
 var PLACEHOLDER_IMAGES = [1, 2, 3, 4, 5].map(function(i) { return 'images/placeholder-' + i + '.svg'; });
 
 /* U State (kept as a 14th value on each row): "Sell" puts the jersey in the For Sale filter */
@@ -57,12 +70,20 @@ function rowsToProducts(rows) {
 
 /* products in the saved manual order; anything not in the order yet follows in sheet order */
 function applyOrder(products, order) {
-  if (!order || !order.length) return products.slice();
-  var pos = {}; order.forEach(function(id, i) { pos[id] = i; });
-  return products.map(function(p, i) { return { p: p, i: i }; }).sort(function(a, b) {
-    var pa = a.p.id in pos ? pos[a.p.id] : 1e6 + a.i, pb = b.p.id in pos ? pos[b.p.id] : 1e6 + b.i;
-    return pa - pb;
-  }).map(function(x) { return x.p; });
+  var list;
+  if (!order || !order.length) list = products.slice();
+  else {
+    var pos = {}; order.forEach(function(id, i) { pos[id] = i; });
+    list = products.map(function(p, i) { return { p: p, i: i }; }).sort(function(a, b) {
+      var pa = a.p.id in pos ? pos[a.p.id] : 1e6 + a.i, pb = b.p.id in pos ? pos[b.p.id] : 1e6 + b.i;
+      return pa - pb;
+    }).map(function(x) { return x.p; });
+  }
+  return photosFirst(list);
+}
+/* listings that have photos come first, then the ones that don't; each group keeps the order it had */
+function photosFirst(list) {
+  return list.filter(function(p) { return p.hasPhotos; }).concat(list.filter(function(p) { return !p.hasPhotos; }));
 }
 
 function fetchCsv(url, timeoutMs) {

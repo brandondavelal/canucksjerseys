@@ -7,7 +7,7 @@ then open                         http://localhost:8765/collection-admin.html
 It serves the site and lets the admin page write straight into the project:
   - order.js                       the manual order of the listings
   - images.js                      which photos each listing has
-  - images/listings/<id>/...       the photos themselves (resized to max 1800px JPEG)
+  - images/listings/<id>/...       the photos themselves: every photo is saved at four sizes (see VARIANTS)
 Nothing is pushed anywhere: the changes are just files in the repo, ready to commit and push.
 Listens on 127.0.0.1 only.
 """
@@ -19,6 +19,17 @@ LISTINGS = os.path.join(ROOT, 'images', 'listings')
 MAX_UPLOAD = 60 * 1024 * 1024
 ID_RE = re.compile(r'^[a-z0-9][a-z0-9-]{0,119}$')
 HAS_SIPS = shutil.which('sips') is not None
+
+# every photo is saved at four sizes. The manifest (images.js) lists the full-size file; the site and this
+# admin derive the others by adding the suffix before the extension (front.jpg -> front-lg.jpg, ...).
+#   suffix   longest edge  JPEG quality  used for
+VARIANTS = [
+    ('',     4000, 90),   # lightbox: full quality
+    ('-lg',  1800, 85),   # listing page on large / retina screens
+    ('-md',  1200, 82),   # listing page and grid cards on phones
+    ('-sm',   800, 80),   # grid cards
+    ('-th',   360, 75),   # thumbnails (listing strip, this admin)
+]
 
 
 def read_manifest():
@@ -58,22 +69,65 @@ def own_path(lid, rel):
     return full if full.startswith(listing_dir(lid) + os.sep) else None
 
 
+def variant_rel(rel, suffix):
+    """images/listings/<id>/front.jpg + '-lg' -> images/listings/<id>/front-lg.jpg"""
+    root, ext = os.path.splitext(rel)
+    return root + suffix + ext
+
+
+def pixel_edge(path):
+    """the longest side of an image in pixels (0 if sips can't tell)"""
+    try:
+        t = subprocess.run(['sips', '-g', 'pixelWidth', '-g', 'pixelHeight', path], capture_output=True, text=True).stdout
+        return max(int(n) for n in re.findall(r'pixel(?:Width|Height): (\d+)', t))
+    except Exception:
+        return 0
+
+
 def process_image(raw, name):
-    """save an upload as a JPEG no bigger than 1800px on its longest side (sips ships with macOS)"""
-    os.makedirs(os.path.join(ROOT, 'images', 'listings'), exist_ok=True)
+    """turn an upload into JPEGs at every size in VARIANTS (sips ships with macOS).
+    Returns {suffix: bytes}. Without sips a JPEG is saved as uploaded, for every size."""
     ext = os.path.splitext(name)[1].lower() or '.img'
     with tempfile.TemporaryDirectory() as td:
         src = os.path.join(td, 'in' + ext)
         open(src, 'wb').write(raw)
-        out = os.path.join(td, 'out.jpg')
         if HAS_SIPS:
-            r = subprocess.run(['sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '80', '-Z', '1800', src, '--out', out],
-                               capture_output=True, text=True)
-            if r.returncode == 0 and os.path.exists(out):
-                return open(out, 'rb').read(), '.jpg'
-        if ext in ('.jpg', '.jpeg', '.png', '.webp', '.gif', '.svg'):
-            return raw, ext.replace('.jpeg', '.jpg')
-    raise ValueError('unsupported image type')
+            out = {}
+            longest = pixel_edge(src)
+            for suffix, edge, quality in VARIANTS:
+                dest = os.path.join(td, 'out%s.jpg' % suffix)
+                cmd = ['sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', str(quality)]
+                if not longest or longest > edge:  # never enlarge a small photo
+                    cmd += ['-Z', str(edge)]
+                r = subprocess.run(cmd + [src, '--out', dest], capture_output=True, text=True)
+                if r.returncode != 0 or not os.path.exists(dest):
+                    out = None
+                    break
+                out[suffix] = open(dest, 'rb').read()
+            if out:
+                return out
+        if ext in ('.jpg', '.jpeg'):
+            return {suffix: raw for suffix, _, _ in VARIANTS}
+    raise ValueError('unsupported image type (is sips available? it ships with macOS)')
+
+
+def save_photo(lid, stem, raw, name):
+    """write every size of one photo into the listing's folder; returns the manifest path (the full-size file)"""
+    data = process_image(raw, name)
+    os.makedirs(listing_dir(lid), exist_ok=True)
+    rel = 'images/listings/%s/%s.jpg' % (lid, stem)
+    for suffix, blob in data.items():
+        with open(os.path.join(ROOT, variant_rel(rel, suffix)), 'wb') as f:
+            f.write(blob)
+    return rel
+
+
+def remove_photo(lid, rel):
+    """delete a photo's file at every size"""
+    for suffix, _, _ in VARIANTS:
+        full = own_path(lid, variant_rel(rel, suffix))
+        if full and os.path.exists(full):
+            os.remove(full)
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -152,11 +206,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 if action == 'upload':
                     raw = self.body()
                     name = urllib.parse.unquote(self.headers.get('X-Filename') or 'photo')
-                    data, ext = process_image(raw, name)
-                    os.makedirs(listing_dir(lid), exist_ok=True)
-                    fname = '%d-%03d%s' % (int(time.time() * 1000), len(manifest.get(lid, [])) + 1, ext)
-                    open(os.path.join(listing_dir(lid), fname), 'wb').write(data)
-                    rel = 'images/listings/%s/%s' % (lid, fname)
+                    rel = save_photo(lid, '%d-%03d' % (int(time.time() * 1000), len(manifest.get(lid, [])) + 1), raw, name)
                     manifest.setdefault(lid, []).append(rel)
                     write_manifest(manifest)
                     return self.send_json({'ok': True, 'path': rel, 'images': manifest[lid]})
@@ -164,8 +214,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 imgs = json.loads(self.body() or b'{}').get('images', [])
                 keep = [p for p in imgs if own_path(lid, p) and os.path.exists(own_path(lid, p))]
                 for old in manifest.get(lid, []):
-                    if old not in keep and own_path(lid, old) and os.path.exists(own_path(lid, old)):
-                        os.remove(own_path(lid, old))  # a photo taken off the listing is deleted from the repo folder
+                    if old not in keep:
+                        remove_photo(lid, old)  # a photo taken off the listing is deleted from the repo folder (every size)
                 if keep:
                     manifest[lid] = keep
                 else:

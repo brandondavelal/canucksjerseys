@@ -200,7 +200,7 @@ document.getElementById('btn-reset').addEventListener('click', function() {
 function notice() {
   var el = document.getElementById('notice'), parts = [];
   parts.push(S.live ? 'Reading the <b>live sheet</b>.' : 'Showing the <b>saved snapshot</b> (the live sheet could not be reached).');
-  parts.push('The sheet (columns A–M) is the inventory; this page sets the <b>order</b> and the <b>photos</b>.');
+  parts.push('The sheet (columns A–M) is the inventory; this page sets the <b>order</b> and the <b>photos</b>. Listings <b>with photos are always shown first</b> on the site (each group keeps the order set here).');
   if (S.server) {
     var n = (S.changed || []).length;
     parts.push(n ? '<b>' + n + ' unpublished change' + (n === 1 ? '' : 's') + '</b> saved in the project — push when you are ready.' : 'Everything is saved in the project and published.');
@@ -225,7 +225,7 @@ function render() {
     var sub = [p.manufacturer, p.year].filter(Boolean).join(' · '), n = photoCount(p);
     return '<div class="card" data-i="' + i + '" draggable="true">' +
       '<div class="card-thumb-wrap">' +
-        '<img class="card-thumb" src="' + esc((p.images || [])[0] || '') + '" alt="">' +
+        '<img class="card-thumb" src="' + esc(photoSize((p.images || [])[0] || '', 'sm')) + '" alt="">' +
         '<div class="card-num">' + (i + 1) + '</div>' +
         '<div class="card-photos' + (n ? '' : ' none') + '">' + (n ? n + (n === 1 ? ' photo' : ' photos') : 'placeholder') + '</div>' +
         '<div class="card-move">' +
@@ -291,6 +291,7 @@ function applyPhotos(p, images) {
   LISTING_IMAGES[p.id] = images.slice();
   p.hasPhotos = images.length > 0;
   p.images = images.length ? images.slice() : PLACEHOLDER_IMAGES.slice();
+  S.products = photosFirst(S.products); /* a listing that just got (or lost) its photos moves between the two groups, like on the site */
 }
 
 function openPanel(id) {
@@ -303,7 +304,7 @@ function openPanel(id) {
   ].filter(function(f) { return f[1]; });
   var real = p.hasPhotos, imgs = p.images;
   var cells = imgs.map(function(src, i) {
-    return '<div class="img-cell' + (real ? '' : ' ph') + '"><img src="' + esc(src) + '" alt="">' +
+    return '<div class="img-cell' + (real ? '' : ' ph') + '"><img src="' + esc(photoSize(src, 'sm')) + '" alt="">' +
       (real ? '<div class="img-mv"><button data-act="left" data-i="' + i + '"' + (i === 0 ? ' disabled' : '') + '>‹</button><button data-act="right" data-i="' + i + '"' + (i === imgs.length - 1 ? ' disabled' : '') + '>›</button></div>' +
               '<button class="img-rm" data-act="rm" data-i="' + i + '" title="Remove">×</button>' : '') +
       '<div class="img-n">' + (i + 1) + (real ? '' : ' · placeholder') + '</div></div>';
@@ -319,7 +320,7 @@ function openPanel(id) {
       '<label class="img-upload' + (S.server ? '' : ' off') + '" id="img-upload">' + (S.server ? '+ Add photos<br>(or drop them here)' : 'Run the local server<br>to add photos') +
         '<input type="file" id="img-input" accept="image/*" multiple' + (S.server ? '' : ' disabled') + '></label>' +
     '</div>' +
-    '<p class="hint">The first photo is the one on the card; the second shows when the card flips. Photos are resized to 1800px (JPEG) and saved in <code>images/listings/</code>. Removing a photo deletes its file.</p>';
+    '<p class="hint">The first photo is the one on the card; the second shows when the card flips. Each photo is saved in <code>images/listings/</code> at four sizes (JPEG): 360px thumbnail, 800 / 1200 / 1800px for the grid and the listing page, and 4000px full quality for the lightbox. Removing a photo deletes all its sizes.</p>';
   document.getElementById('overlay').classList.add('on');
   document.getElementById('panel-close').addEventListener('click', closePanel);
   document.getElementById('panel').querySelectorAll('[data-act]').forEach(function(b) {

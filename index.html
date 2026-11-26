@@ -554,7 +554,7 @@ html[data-theme="dark"] #view-detail .dm-max:hover { background: linear-gradient
 html[data-theme="dark"] #view-detail .dm-max svg { display: block; width: 12px; height: 12px; }
 .lightbox { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.94); }
 .lightbox.on { display: flex; }
-.lightbox > img { max-width: 85vw; max-height: 85vh; width: auto; height: auto; object-fit: contain; display: block; border-radius: 2px; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.lightbox > img { width: min(85vw, calc(85vh * var(--ar, 1.3333))); aspect-ratio: var(--ar, 1.3333); height: auto; object-fit: contain; display: block; border-radius: 2px; box-shadow: 0 10px 40px rgba(0,0,0,.5); } /* always the same 85% letterbox, whichever size file is showing (--ar is set from the photo) */
 .lb-btn { position: absolute; width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border: none; border-radius: 50%; background: none; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .lb-btn[hidden] { display: none; }
 .lb-btn svg { display: block; width: 20px; height: 20px; }
@@ -764,6 +764,12 @@ function renderGallery() {
   if (!list.length) { g.innerHTML = '<div class="empty"><div class="empty-hed">Nothing here yet.</div></div>'; return; }
   var sale = S.filter === 'sale';
   g.innerHTML = list.map(function(p, i) {
+    /* card photos are the small sizes (the browser picks 360 / 800 / 1200 / 1800px by card width and screen density); the full file only loads in the lightbox */
+    var GRID_SIZES = '(max-width: 600px) 100vw, (max-width: 924px) 50vw, (max-width: 1180px) 33vw, 25vw';
+    var cardImg = function(src, cls) {
+      var set = photoSrcset(src, ['th', 'sm', 'md', 'lg']);
+      return '<img' + (cls ? ' class="' + cls + '"' : '') + ' loading="lazy" decoding="async" src="' + photoSize(src, 'sm') + '"' + (set ? ' srcset="' + set + '" sizes="' + GRID_SIZES + '"' : '') + ' alt="' + esc(p.player) + '">';
+    };
     var img = (p.images && p.images.length) ? p.images[0] : fillImgs[0];
     var img2 = (p.images && p.images.length > 1) ? p.images[1] : null;
     var sub  = [p.manufacturer, p.year].filter(Boolean).join(' · ');
@@ -773,9 +779,9 @@ function renderGallery() {
       (sub      ? '<div class="card-sub">'    + esc(sub)           + '</div>' : '');
     return '<div class="card' + (img2 ? ' has-back' : '') + '" data-id="' + esc(p.id) + '" tabindex="0" role="button" style="animation-delay:' + (i * 40) + 'ms">' +
       '<div class="card-tilt"><div class="card-flip"><div class="card-face card-front">' +
-      '<div class="card-img skeleton"><img loading="lazy" decoding="async" src="' + img + '" alt="' + esc(p.player) + '"></div><div class="card-info">' + info +
+      '<div class="card-img skeleton">' + cardImg(img) + '</div><div class="card-info">' + info +
       '</div></div>' +
-      (img2 ? '<div class="card-face card-back"><div class="card-img"><img class="loaded" loading="lazy" decoding="async" src="' + img2 + '" alt="' + esc(p.player) + '"></div><div class="card-info" aria-hidden="true">' + info + '</div></div>' : '') +
+      (img2 ? '<div class="card-face card-back"><div class="card-img">' + cardImg(img2, 'loaded') + '</div><div class="card-info" aria-hidden="true">' + info + '</div></div>' : '') +
       '<i class="card-edge e-l"></i><i class="card-edge e-r"></i><i class="card-edge e-t"></i><i class="card-edge e-b"></i>' +
       '</div></div></div>';
   }).join('');
@@ -846,10 +852,18 @@ function nameHtml(n) {
   return '<div class="dp-name dp-name-tw" data-t="' + esc(n) + '"><i class="dl dl-patch"></i><div class="nt"></div></div>';
 }
 /* full-screen photo viewer: the photo letterboxed at 85% on a semi-opaque black, close top right, arrows mid-left / mid-right where there is another photo */
-var LB = { imgs: [], go: null, get: null, el: null, i: 0 };
+var LB = { imgs: [], go: null, get: null, el: null, i: 0, tok: 0 };
 function lightboxShow(i) {
-  var el = LB.el; LB.i = i;
-  el.querySelector('img').src = LB.imgs[i];
+  var el = LB.el, img = el.querySelector('img'); LB.i = i;
+  /* the 1800px photo (already loaded on the page) shows at once; the full-size file replaces it as soon as it has downloaded */
+  var full = LB.imgs[i], quick = photoSize(full, 'lg'), tok = ++LB.tok;
+  img.onload = function() { if (img.naturalWidth) img.style.setProperty('--ar', (img.naturalWidth / img.naturalHeight).toFixed(4)); };
+  img.src = quick;
+  if (quick !== full) {
+    var big = new Image();
+    big.onload = function() { if (LB.tok === tok) img.src = full; };
+    big.src = full;
+  }
   var multi = LB.imgs.length > 1;
   el.querySelector('.lb-prev').hidden = !multi; el.querySelector('.lb-next').hidden = !multi;
   if (LB.go) LB.go(i); /* keep the page's photo and thumbnails in step */
@@ -923,6 +937,12 @@ function stepJersey(dir) {
   var i = 0; list.forEach(function(x, k) { if (x.id === S.curId) i = k; });
   openDetail(list[(i + dir + list.length) % list.length].id);
 }
+/* the listing page photo: 1200px on phones, 1800px on larger or sharper screens (the full-size file is only for the lightbox) */
+var DETAIL_SIZES = '(max-width: 768px) 100vw, 62vw';
+function mainSet(src) {
+  var set = photoSrcset(src, ['md', 'lg']);
+  return set ? ' srcset="' + set + '" sizes="' + DETAIL_SIZES + '"' : '';
+}
 function openDetail(id, skipPush) {
   var p = S.products.filter(function(x) { return x.id === id; })[0];
   if (!p) return;
@@ -934,14 +954,16 @@ function openDetail(id, skipPush) {
   var di = document.getElementById('detail-imgs');
   var navBtn = function(dir) { return '<button type="button" class="dm-nav dm-' + dir + '" aria-label="' + (dir === 'prev' ? 'Previous' : 'Next') + ' photo"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="' + (dir === 'prev' ? 'M10 3L5 8l5 5' : 'M6 3l5 5-5 5') + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'; };
   di.innerHTML = (imgs.length > 1 ? '<div class="detail-thumbs"><div class="detail-thumbs-in">' + imgs.map(function(src, i) {
-      return '<button type="button" class="detail-thumb' + (i === 0 ? ' on' : '') + '" data-i="' + i + '" aria-label="Photo ' + (i + 1) + '"><img decoding="async" src="' + src + '" alt=""></button>';
+      return '<button type="button" class="detail-thumb' + (i === 0 ? ' on' : '') + '" data-i="' + i + '" aria-label="Photo ' + (i + 1) + '"><img decoding="async" src="' + photoSize(src, 'th') + '" alt=""></button>';
     }).join('') + '</div></div>' : '') +
-    '<div class="detail-main"><img decoding="async" src="' + imgs[0] + '" alt="' + esc(p.player) + '"><div class="dm-ctrls">' + (imgs.length > 1 ? navBtn('prev') + navBtn('next') : '') + '<button type="button" class="dm-max" aria-label="View full screen"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5L9 7M2.5 13.5L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>';
+    '<div class="detail-main"><img decoding="async" src="' + photoSize(imgs[0], 'lg') + '"' + mainSet(imgs[0]) + ' alt="' + esc(p.player) + '"><div class="dm-ctrls">' + (imgs.length > 1 ? navBtn('prev') + navBtn('next') : '') + '<button type="button" class="dm-max" aria-label="View full screen"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5L9 7M2.5 13.5L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>';
   var cur = 0, thumbs = di.querySelectorAll('.detail-thumb'), prevB = di.querySelector('.dm-prev'), nextB = di.querySelector('.dm-next');
   /* show photo i; the arrows only appear where there is another photo in that direction */
   var showPhoto = function(i) {
     cur = i;
-    di.querySelector('.detail-main img').src = imgs[i];
+    var mi = di.querySelector('.detail-main img');
+    mi.src = photoSize(imgs[i], 'lg');
+    if (photoSrcset(imgs[i], ['md', 'lg'])) { mi.srcset = photoSrcset(imgs[i], ['md', 'lg']); mi.sizes = DETAIL_SIZES; } else { mi.removeAttribute('srcset'); mi.removeAttribute('sizes'); }
     thumbs.forEach(function(x, j) { x.classList.toggle('on', j === i); });
     var strip = di.querySelector('.detail-thumbs-in'), t = thumbs[i];
     if (strip && t) { var l = t.offsetLeft - strip.offsetLeft; if (l < strip.scrollLeft) strip.scrollLeft = l - 5; else if (l + t.offsetWidth > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = l + t.offsetWidth - strip.clientWidth + 5; }

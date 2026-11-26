@@ -28,7 +28,7 @@ var GALLERY_ORDER = [
   "petterson-40-50th-anniversary-stick-in-rink-2019-2020-56",
   "petterson-40-50th-anniversary-skate-2019-2020-56",
   "miller-9-reverse-retro-1-0-gradient-2020-2021-56",
-  "hughes-43-home-modern-modern-2023-2024-54",
+  "hughes-43-home-modern-2023-2024-54",
   "hughes-43-alt-modern-skate-2023-2024-54",
   "parekh-19-blasty-alt-2026-56",
   "boeser-6-hometown-remix-2026-2027-54",
