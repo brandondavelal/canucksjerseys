@@ -1,5 +1,13 @@
 /* photos for each listing, written by the local CMS (collection-admin.html). id -> list of image paths. */
 var GALLERY_IMAGES = {
+  "crosby-87-2010-olympics-2010-54": [
+    "images/listings/crosby-87-2010-olympics-2010-54/front.jpg",
+    "images/listings/crosby-87-2010-olympics-2010-54/back.jpg"
+  ],
+  "crosby-87-2010-olympics-2010-56": [
+    "images/listings/crosby-87-2010-olympics-2010-56/front.jpg",
+    "images/listings/crosby-87-2010-olympics-2010-56/back.jpg"
+  ],
   "hughes-43-alt-modern-skate-2023-2024-54": [
     "images/listings/hughes-43-alt-modern-skate-2023-2024-54/front.jpg",
     "images/listings/hughes-43-alt-modern-skate-2023-2024-54/back.jpg"
