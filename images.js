@@ -48,12 +48,12 @@ var GALLERY_IMAGES = {
     "images/listings/naslund-19-vintage-stick-in-rink-home-2003-2004-56/front.jpg",
     "images/listings/naslund-19-vintage-stick-in-rink-home-2003-2004-56/back.jpg"
   ],
-  "petterson-40-50th-anniversary-skate-2019-2020-56": [
-    "images/listings/petterson-40-50th-anniversary-skate-2019-2020-56/front.jpg",
-    "images/listings/petterson-40-50th-anniversary-skate-2019-2020-56/back.jpg"
+  "pettersson-40-50th-anniversary-skate-2019-2020-56": [
+    "images/listings/pettersson-40-50th-anniversary-skate-2019-2020-56/front.jpg",
+    "images/listings/pettersson-40-50th-anniversary-skate-2019-2020-56/back.jpg"
   ],
-  "petterson-40-50th-anniversary-stick-in-rink-2019-2020-56": [
-    "images/listings/petterson-40-50th-anniversary-stick-in-rink-2019-2020-56/front.jpg",
-    "images/listings/petterson-40-50th-anniversary-stick-in-rink-2019-2020-56/back.jpg"
+  "pettersson-40-50th-anniversary-stick-in-rink-2019-2020-56": [
+    "images/listings/pettersson-40-50th-anniversary-stick-in-rink-2019-2020-56/front.jpg",
+    "images/listings/pettersson-40-50th-anniversary-stick-in-rink-2019-2020-56/back.jpg"
   ]
 };

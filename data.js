@@ -385,7 +385,7 @@ var GALLERY_ROWS = [
   "In Work"
  ],
  [
-  "Petterson",
+  "Pettersson",
   "40",
   "Vancouver Canucks",
   "50th Anniversary Home Modern",
@@ -401,7 +401,7 @@ var GALLERY_ROWS = [
   "Paused"
  ],
  [
-  "Petterson",
+  "Pettersson",
   "40",
   "Vancouver Canucks",
   "50th Anniversary Away Modern",
@@ -417,7 +417,7 @@ var GALLERY_ROWS = [
   "Paused"
  ],
  [
-  "Petterson",
+  "Pettersson",
   "40",
   "Vancouver Canucks",
   "50th Anniversary Stick in Rink",
@@ -433,7 +433,7 @@ var GALLERY_ROWS = [
   "Complete"
  ],
  [
-  "Petterson",
+  "Pettersson",
   "40",
   "Vancouver Canucks",
   "50th Anniversary Skate",

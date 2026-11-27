@@ -51,11 +51,14 @@ function teamCategory(team) {
   return /canucks/i.test(t) ? 'canucks' : /canada/i.test(t) ? 'canada' : 'other';
 }
 
+/* spelling corrections for the Player column: the site shows (and builds its id from) the corrected name, whichever spelling the sheet has */
+var PLAYER_FIXES = { 'Petterson': 'Pettersson' };
 function rowsToProducts(rows) {
   var seen = {}, out = [];
   rows.forEach(function(r) {
     var c = []; for (var k = 0; k < 14; k++) c[k] = String(r[k] == null ? '' : r[k]).replace(/\s+/g, ' ').trim();
     if (!c[0] || /^player$/i.test(c[0]) || /^total$/i.test(c[0])) return; /* header and totals rows */
+    if (PLAYER_FIXES[c[0]]) c[0] = PLAYER_FIXES[c[0]];
     var patches = (c[11] === '-' ? '' : c[11]).split(/\s*,\s*/).filter(Boolean);
     var id = slugify([c[0], c[1], c[3], c[4], c[9]].join(' ')) || 'jersey';
     if (seen[id]) { seen[id]++; id += '-' + seen[id]; } else seen[id] = 1;
