@@ -809,6 +809,7 @@ function tagTitle(t) { return shownTitle(t); }
 function jerseyStyle(p) {
   var t = String(p.title || '').toLowerCase(), team = String(p.team || ''), yr = firstYear(p) || 0;
   if (/knicks/i.test(team)) return /statement/.test(t) ? 'knicksstatement' : 'knicks'; /* Icon and Association = Knicks */
+  if (/montreal|canadiens/i.test(team)) return 'montreal';
   if (/blasty/.test(t)) return 'blasty';
   if (/flames/i.test(team)) return 'flames';
   if (/millionaires/.test(t)) return 'millionaires';
@@ -1235,6 +1236,35 @@ STYLES.knicksstatement = Object.assign({}, KN_ASSOC, { nameLayers: [KN_ORANGE], 
 STYLES.knicksstatement.map = Object.assign({}, STYLES.knicks.map, { navy: kn(function(l) { return [0, 0, Math.min(.07, l * .8)]; }) });
 STYLES.knicksstatement.bgRoyal = STYLES.skate.bgRoyal;
 STYLES.knicksstatement.extra = KN_ASSOC.extra.replace('html[data-theme="dark"]::before { background: #fff !important; }\nhtml[data-theme="dark"] body { background-color: #fff !important; }\n', '').replace('/* white page, and no name bar */', '/* no name bar */');
+
+/* Montreal (the Canadiens, e.g. the Subban Away): Skate's build with the colours swapped. Red page, royal blue nav glass, white nav trim, white text; the number and the photo stack are two-layer twill, white on blue */
+var MTL_BLUE = '#1f48b8';
+var ident = function(h, s, l) { return [h, s, l]; };   /* leave a colour as it is */
+STYLES.montreal = Object.assign({}, STYLES.skate, {
+  label: 'Montreal',
+  layers: [MTL_BLUE, KN_WHITE],        /* number and photo stack: white on a blue under-layer */
+  nameLayers: [KN_WHITE],              /* the name is plain white text */
+  hideMiddle: true, stackOut: 10.5, stackPinned: true   /* photo stack: two layers */
+});
+STYLES.montreal.map = {
+  navy: kn(function(l) { return [354, .8, l < .045 ? .15 + l * 2.2 : Math.min(.4, .26 + (l - .05) * 3.4)]; }),   /* the page is red */
+  royal: ident,                                                                                           /* blue stays blue (nav glass, accents) */
+  red: kn(function(l) { return [354, .85, Math.max(l, .5)]; }),
+  silver: kn(function(l) { return [0, 0, l]; })
+};
+STYLES.montreal.outer = kn(function(l) { return [224, .72, .27 + .3 * l]; });   /* bottom layer of the photo stack: blue */
+STYLES.montreal.top = undefined;                                                 /* top layer stays white */
+STYLES.montreal.bgRoyal = function(h, s, l) { return [354, .78, .36 + .34 * l]; };   /* the red page */
+STYLES.montreal.ink = [224, .8, .5];
+STYLES.montreal.ctx = {
+  nav: { royal: function(h, s, l) { return [222, .85, Math.min(.46, l * 1.7), 5.4]; }, navy: ident, silver: kn(function(l) { return [0, 0, .55 + .45 * l]; }) },   /* royal glass (its dark shading stays blue, not red), white trim */
+  glow: { royal: ident, navy: ident },
+  top: { navy: kn(function(l) { return [0, 0, l]; }) },       /* the photo stack's shading stays neutral so the white layer is white... */
+  outer: { navy: kn(function(l) { return [0, 0, l]; }) },     /* ...and the blue layer is blue, not tinted by the red page */
+  card: STYLES.skate.ctx.card,
+  btn: { royal: function(h, s, l) { return [224, .72, Math.min(.5, l * 1.2)]; }, red: function(h, s, l) { return [224, .72, Math.min(.5, l * 1.2)]; } }
+};
+STYLES.montreal.extra = STYLES.skate.extra.split('rgba(255,205,0').join('rgba(255,255,255').split('rgba(255,235,120').join('rgba(255,255,255').split('rgba(255,150,0').join('rgba(180,185,200').split('#ffe84a').join(KN_WHITE);
 
 /* Orca Gradient (the Canucks alt): Orca with a navy-to-red page, red nav glass, a plain silver nav trim, a silver / red / silver twill stack and a silver name */
 var ORCA_SILVER = '#adafb8', ORCA_RED = '#b61d31';
