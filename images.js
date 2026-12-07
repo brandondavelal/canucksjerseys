@@ -55,5 +55,9 @@ var GALLERY_IMAGES = {
   "pettersson-40-50th-anniversary-stick-in-rink-2019-2020-56": [
     "images/listings/pettersson-40-50th-anniversary-stick-in-rink-2019-2020-56/front.jpg",
     "images/listings/pettersson-40-50th-anniversary-stick-in-rink-2019-2020-56/back.jpg"
+  ],
+  "smyl-12-vintage-home-flying-v-home-1982-85-remake-56": [
+    "images/listings/smyl-12-vintage-home-flying-v-home-1982-85-remake-56/front.jpg",
+    "images/listings/smyl-12-vintage-home-flying-v-home-1982-85-remake-56/back.jpg"
   ]
 };
