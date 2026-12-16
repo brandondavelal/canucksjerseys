@@ -148,6 +148,13 @@ header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: r
   .hdr-sort { padding: 10px 20px 10px 0; }
   .hdr-sort:hover { box-shadow: none; border-radius: 0; }
 }
+
+/* neutral blacks and greys, not navy: page background, cards and nav glass (Orca, plus the home grid under the Other / For Sale filters) */
+html[data-theme="dark"][data-style="orca"], html[data-theme="dark"][data-style="other"][data-view="gallery"] { --bg: #030303; --hdr: rgba(54,54,54,.24); --card: rgba(13,13,13,.6); --card-hi: #222222; --pop: #141414; }
+html[data-theme="dark"][data-style="orca"] header, html[data-theme="dark"][data-style="other"][data-view="gallery"] header { background: var(--grain), var(--shade), linear-gradient(180deg, rgba(58,58,58,.2), rgba(45,45,45,.26)); }
+html[data-theme="dark"][data-style="orca"]::before, html[data-theme="dark"][data-style="other"][data-view="gallery"]::before, html[data-theme="dark"][data-style="orca"] #view-detail .dl.dl-patch, html[data-theme="dark"][data-style="other"][data-view="gallery"] #view-detail .dl.dl-patch, html[data-theme="dark"][data-style="orca"] .card::after, html[data-theme="dark"][data-style="other"][data-view="gallery"] .card::after, html[data-theme="dark"][data-style="orca"] .card-face::before, html[data-theme="dark"][data-style="other"][data-view="gallery"] .card-face::before, html[data-theme="dark"][data-style="orca"] .card-face::after, html[data-theme="dark"][data-style="other"][data-view="gallery"] .card-face::after { filter: grayscale(1); }
+html[data-theme="dark"][data-style="orca"] .card-front, html[data-theme="dark"][data-style="other"][data-view="gallery"] .card-front { box-shadow: inset .5px .5px 0 rgba(255,255,255,.11), inset -.5px -.5px 0 rgba(165,165,165,.12), inset 0 0 38px rgba(130,130,130,.1); }
+@media (hover: hover) and (min-width: 769px) { html[data-theme="dark"][data-style="orca"] .card:hover .card-front, html[data-theme="dark"][data-style="other"][data-view="gallery"] .card:hover .card-front { box-shadow: inset .5px .5px 0 rgba(255,255,255,.123), inset -.5px -.5px 0 rgba(176,176,176,.133), inset 0 0 42px rgba(144,144,144,.122); } }
 </style>
 <style id="dark-mode">
 /* ── dark theme ── */
