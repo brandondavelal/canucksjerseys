@@ -179,7 +179,7 @@ html[data-theme="dark"] .hdr-filter, html[data-theme="dark"] .hdr-filter.active 
 html[data-theme="dark"] .hdr-filter-sale, html[data-theme="dark"] .hdr-filter-sale.active { color: var(--sale); }
 html[data-theme="dark"] .hdr-filter-select, html[data-theme="dark"] .hdr-sort { color: var(--text); background-image: var(--arrow); }
 html[data-theme="dark"] .hdr-filter-select option, html[data-theme="dark"] .hdr-sort option { background: var(--pop); color: var(--text); }
-html[data-theme="dark"] .hdr-sort:hover { box-shadow: 0 1px 0 0 var(--text); }
+html[data-theme="dark"] .hdr-sort:hover { box-shadow: none; }
 
 html[data-theme="dark"] .card { background: var(--grain), var(--shade), linear-gradient(var(--hdr), var(--hdr)); box-shadow: 0 2px 10px var(--card-shadow); }
 html[data-theme="dark"] .card:hover { box-shadow: 0 8px 22px var(--card-shadow); }
@@ -260,10 +260,10 @@ html[data-theme="dark"] .hdr-filters, html[data-theme="dark"] .hdr-right { gap: 
 html[data-theme="dark"] .hdr-filter, html[data-theme="dark"] .hdr-sort, html[data-theme="dark"] .hdr-filter-select, html[data-theme="dark"] .hdr-back {
   border-radius: 12px; border: none;
   background-color: #2e4d80;
-  background-image: linear-gradient(180deg, #30538c 0%, #2d4d80 40%, #284677 100%);
-  box-shadow: inset 0 1px 2px rgba(0,0,0,.043), inset 0 0 0 1px rgba(0,0,0,.046), inset 0 -2px 4px rgba(0,0,0,.023), 0 1px 0 rgba(255,255,255,.026);
+  background-image: none;
+  box-shadow: none;
   font-weight: 600; letter-spacing: 0.05em;
-  text-shadow: 0 -1px 0 rgba(0,0,0,.043), 0 1px 0 rgba(255,255,255,.017);
+  text-shadow: none;
   -webkit-backdrop-filter: none; backdrop-filter: none;
   transition: background-color .2s ease, background-image .2s ease, box-shadow .2s ease;
 }
@@ -274,20 +274,20 @@ html[data-theme="dark"] .hdr-back-chevron { display: flex; align-items: center; 
 html[data-theme="dark"] .hdr-back-chevron svg { display: block; width: 12px; height: 10px; }
 html[data-theme="dark"] .hdr-sort, html[data-theme="dark"] .hdr-filter-select {
   padding: 7px 30px 7px 14px;
-  background-image: var(--arrow), linear-gradient(180deg, #30538c 0%, #2d4d80 40%, #284677 100%);
+  background-image: var(--arrow);
   background-repeat: no-repeat; background-position: right 11px center, 0 0; background-size: 14px, 100% 100%;
 }
 html[data-theme="dark"] .hdr-filter:hover:not(.active), html[data-theme="dark"] .hdr-filter.active { text-decoration: none; }
-html[data-theme="dark"] .hdr-sort:hover, html[data-theme="dark"] .hdr-filter-select:hover { border-radius: 12px; box-shadow: inset 0 1px 2px rgba(0,0,0,.043), inset 0 0 0 1px rgba(0,0,0,.046), inset 0 -2px 4px rgba(0,0,0,.023), 0 1px 0 rgba(255,255,255,.026); }
+html[data-theme="dark"] .hdr-sort:hover, html[data-theme="dark"] .hdr-filter-select:hover { border-radius: 12px; box-shadow: none; }
 html[data-theme="dark"] .hdr-filter.hdr-filter-sale, html[data-theme="dark"] .hdr-filter.hdr-filter-sale.active { color: #fff; font-weight: 600; }
-html[data-theme="dark"] .hdr-filter.hdr-filter-sale { background-color: #ce1a32; background-image: linear-gradient(180deg, #d8243c 0%, #cc1c33 40%, #ba192f 100%); }
-html[data-theme="dark"] .hdr-filter.hdr-filter-sale:hover:not(.active) { background-color: #921223; background-image: linear-gradient(180deg, #9c1426 0%, #921223 40%, #831020 100%); }
-html[data-theme="dark"] .hdr-filter.hdr-filter-sale.active, html[data-theme="dark"] .hdr-filter.hdr-filter-sale:active { background-color: #81101f; background-image: linear-gradient(180deg, #780f1c 0%, #861020 100%); }
-html[data-theme="dark"] .hdr-filter:hover:not(.active), html[data-theme="dark"] .hdr-sort:hover, html[data-theme="dark"] .hdr-back:hover { background-color: #162846; background-image: linear-gradient(180deg, #1f375e 0%, #1c3358 40%, #1a2e51 100%); }
-html[data-theme="dark"] .hdr-sort:hover, html[data-theme="dark"] .hdr-filter-select:hover { background-image: var(--arrow), linear-gradient(180deg, #1f375e 0%, #1c3358 40%, #1a2e51 100%); }
+html[data-theme="dark"] .hdr-filter.hdr-filter-sale { background-color: #ce1a32; background-image: none; }
+html[data-theme="dark"] .hdr-filter.hdr-filter-sale:hover:not(.active) { background-color: #921223; background-image: none; }
+html[data-theme="dark"] .hdr-filter.hdr-filter-sale.active, html[data-theme="dark"] .hdr-filter.hdr-filter-sale:active { background-color: #81101f; background-image: none; }
+html[data-theme="dark"] .hdr-filter:hover:not(.active), html[data-theme="dark"] .hdr-sort:hover, html[data-theme="dark"] .hdr-back:hover { background-color: #162846; background-image: none; }
+html[data-theme="dark"] .hdr-sort:hover, html[data-theme="dark"] .hdr-filter-select:hover { background-image: var(--arrow); }
 html[data-theme="dark"] .hdr-filter.active { text-decoration: none; }
-html[data-theme="dark"] .hdr-filter.active { background-color: #193157; background-image: linear-gradient(180deg, #162c4e 0%, #1c345e 100%); box-shadow: inset 0 4px 8px rgba(0,0,0,.125), inset 0 1px 2px rgba(0,0,0,.1), inset 0 0 0 1px rgba(0,0,0,.05), 0 1px 0 rgba(255,255,255,.046); }
-html[data-theme="dark"] .hdr-filter:active, html[data-theme="dark"] .hdr-back:active { background-color: #193157; background-image: linear-gradient(180deg, #162c4e 0%, #1c345e 100%); box-shadow: inset 0 4px 8px rgba(0,0,0,.125), inset 0 1px 2px rgba(0,0,0,.1), inset 0 0 0 1px rgba(0,0,0,.05), 0 1px 0 rgba(255,255,255,.046); }
+html[data-theme="dark"] .hdr-filter.active { background-color: #193157; background-image: none; box-shadow: none; }
+html[data-theme="dark"] .hdr-filter:active, html[data-theme="dark"] .hdr-back:active { background-color: #193157; background-image: none; box-shadow: none; }
 /* the pressed and selected looks use identical styling; both snap in at once, so a quick click shows the full recess instead of a half-faded one */
 html[data-theme="dark"] .hdr-filter:active, html[data-theme="dark"] .hdr-back:active, html[data-theme="dark"] .hdr-filter.active, html[data-theme="dark"] .hdr-sort:focus, html[data-theme="dark"] .hdr-filter-select:focus, html[data-theme="dark"] .hdr-sort.on { transition: none; }
 /* card text: a very slight etch */
@@ -375,9 +375,9 @@ html[data-style="orca"] #view-detail .dl-blue::after { content: ''; position: ab
 html[data-theme="dark"] .hdr-filter.active, html[data-theme="dark"] .hdr-filter:active, html[data-theme="dark"] .hdr-back:active, html[data-theme="dark"] .hdr-sort.on, html[data-theme="dark"] .hdr-sort:focus, html[data-theme="dark"] .hdr-filter-select:focus { color: rgba(245,245,247,.74); }
 html[data-theme="dark"] .hdr-filter.hdr-filter-sale.active, html[data-theme="dark"] .hdr-filter.hdr-filter-sale:active { color: rgba(255,255,255,.76); }
 /* pressing must look exactly like the selected state: out-rank the hover fill, which is also in play while the mouse is down */
-html[data-theme="dark"] .hdr-filter:hover:not(.active):active, html[data-theme="dark"] .hdr-back:hover:active { background-color: #193157; background-image: linear-gradient(180deg, #162c4e 0%, #1c345e 100%); box-shadow: inset 0 4px 8px rgba(0,0,0,.125), inset 0 1px 2px rgba(0,0,0,.1), inset 0 0 0 1px rgba(0,0,0,.05), 0 1px 0 rgba(255,255,255,.046); }
-html[data-theme="dark"] .hdr-filter.hdr-filter-sale:hover:not(.active):active { background-color: #81101f; background-image: linear-gradient(180deg, #780f1c 0%, #861020 100%); }
-html[data-theme="dark"] .hdr-sort:focus, html[data-theme="dark"] .hdr-filter-select:focus, html[data-theme="dark"] .hdr-sort.on { background-color: #193157; background-image: var(--arrow), linear-gradient(180deg, #162c4e 0%, #1c345e 100%); box-shadow: inset 0 4px 8px rgba(0,0,0,.125), inset 0 1px 2px rgba(0,0,0,.1), inset 0 0 0 1px rgba(0,0,0,.05), 0 1px 0 rgba(255,255,255,.046); }
+html[data-theme="dark"] .hdr-filter:hover:not(.active):active, html[data-theme="dark"] .hdr-back:hover:active { background-color: #193157; background-image: none; box-shadow: none; }
+html[data-theme="dark"] .hdr-filter.hdr-filter-sale:hover:not(.active):active { background-color: #81101f; background-image: none; }
+html[data-theme="dark"] .hdr-sort:focus, html[data-theme="dark"] .hdr-filter-select:focus, html[data-theme="dark"] .hdr-sort.on { background-color: #193157; background-image: var(--arrow); box-shadow: none; }
 
 
 /* the header's button groups form their own layers; keep them (and their open menus) above the gold rule */
