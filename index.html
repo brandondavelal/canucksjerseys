@@ -207,6 +207,8 @@ html[data-theme="dark"][data-view="gallery"] header { --grain: url("data:image/s
 /* nav glass, page background and grid cards are all a shade darker: a layer of black laid over each, so every style darkens alike */
 html[data-theme="dark"] { --shade: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.2)); }
 html[data-theme="dark"]::before { box-shadow: inset 0 0 0 100vmax rgba(0,0,0,.2); }
+/* the home grid sits on a deeper background than the jersey pages */
+html[data-theme="dark"][data-view="gallery"]::before { box-shadow: inset 0 0 0 100vmax rgba(0,0,0,.42); }
 /* polished-metal strokes: header rule + card outlines */
 html[data-theme="dark"] header { border-bottom: none; box-shadow: 0 3px 12px rgba(0,0,0,.043), inset 0 1px 0 rgba(255,255,255,.106), inset 0 -1px 0 rgba(255,255,255,.02); }
 html[data-theme="dark"] header::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,.034) 0%, transparent 46%); box-shadow: inset 0 0 40px rgba(70,135,255,.12), inset 0 -18px 30px -12px rgba(110,170,255,.1), inset 0 1px 0 rgba(255,255,255,.046); }
