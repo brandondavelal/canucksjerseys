@@ -1390,7 +1390,9 @@ STYLES.penguins = {
     mid: { red: kn(function(l) { return [240, .1, l * .09]; }) },   /* middle layer of the photo stack: black */
     btn: { royal: kn(function(l) { return [0, 0, Math.min(.13, l * .32)]; }), red: kn(function(l) { return [0, 0, Math.min(.13, l * .32)]; }) }
   },
-  extra: 'html[data-theme="dark"] #view-detail #detail-panel > div.dp-name { color: #fbfaf4; }'
+  extra: 'html[data-theme="dark"] #view-detail #detail-panel > div.dp-name { color: #fbfaf4; }' +
+    /* the nav is Vegas gold glass, the same gold as the twill */
+    '\nhtml[data-theme="dark"][data-theme][data-view="detail"] header { background: var(--grain), linear-gradient(rgba(180,166,126,.92), rgba(180,166,126,.92)); }'
 };
 /* Knicks Icon / Association: the same orange glass nav as the Statement pages. A near-black layer under the orange keeps the blue page from greying it */
 STYLES.knicks.extra += '\nhtml[data-theme="dark"][data-theme][data-view="detail"] header { background: var(--grain), var(--shade), linear-gradient(rgba(255,116,1,.294), rgba(255,116,1,.294)), linear-gradient(rgba(14,14,14,.9), rgba(14,14,14,.9)); }';
