@@ -23,11 +23,11 @@
   --lgrey:  #bbb;
   --bg:     #fff;
   --f: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --hdr1: 62px; /* nav: +4px top and bottom on mobile (and web) */
-  --top:  62px;
+  --hdr1: 54px;
+  --top:  54px;
 }
 /* web: the nav bar is 4px taller top and bottom than on phones */
-@media (min-width: 769px) { :root { --hdr1: 62px; --top: 62px; } }
+@media (min-width: 769px) { :root { --hdr1: 54px; --top: 54px; } }
 
 html, body { height: 100%; }
 body { font-family: var(--f); background: var(--white); color: var(--black); font-size: 14px; line-height: 1.4; -webkit-font-smoothing: antialiased; }
@@ -35,7 +35,7 @@ body { font-family: var(--f); background: var(--white); color: var(--black); fon
 header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.6); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); border-bottom: 1px solid rgba(255,255,255,0.3); }
 .hdr-top { height: var(--hdr1); display: flex; align-items: center; justify-content: center; padding: 0 48px; position: relative; }
 .hdr-left { display: flex; align-items: center; }
-.logo { height: 32px; cursor: pointer; }
+.logo { height: 28.8px; cursor: pointer; }
 .hdr-back { font-family: var(--f); font-size: 10px; text-transform: uppercase; line-height: 1; color: #000000; background: none; border: none; cursor: pointer; padding: 0; transition: color 0.15s; display: none; align-items: center; gap: 4px; letter-spacing: 0.04em; position: absolute; left: 48px; top: 50%; transform: translateY(-50%); }
 .hdr-back-chevron { font-size: 24px; line-height: 1; display: inline-block; transform: translateY(-2px); }
 .hdr-left.detail .hdr-back { display: flex; }
@@ -276,7 +276,7 @@ html[data-theme="dark"] .detail-thumb::before { display: none; }
 /* the style picker stays on jersey pages; the sort menu doesn't */
 .hdr-left.detail ~ .hdr-right { display: flex; }
 .hdr-left.detail ~ .hdr-right #sort-select { display: none; }
-@media (max-width: 600px) { .logo { height: 27px; } }
+@media (max-width: 600px) { .logo { height: 24.3px; } }
 
 /* nav logos: a very slight etch into the glass */
 html[data-theme="dark"] .logo { filter: drop-shadow(0 -0.5px 0 rgba(0,0,0,.14)) drop-shadow(0 0.5px 0 rgba(255,255,255,.14)) saturate(.97); opacity: .97; }
