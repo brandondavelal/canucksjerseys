@@ -790,8 +790,7 @@ function jerseyStyle(p) {
   if (/stick (in|and) rink/.test(t)) return yr >= 2010 ? 'modernrink' : 'rink'; /* the Reebok / Adidas-era ones are Modern Stick in Rink */
   if (/orca/.test(t)) return 'orca';
   if (/modern/.test(t)) return 'current';
-  if (/wordmark/.test(t) && yr && yr < 2010) return 'orca'; /* the 2007 Wordmark is the Orca look */
-  return 'current';
+  return 'current'; /* everything else, including every Wordmark, is Modern */
 }
 /* Knicks jerseys get an NBA jersey tag in place of the Mei Grey tag: size where the "52" is, team and title in the top box, year / brand / model / type in the second box, patches and notes in the white box */
 var NBA_LOGO_SVG = '<svg viewBox="0 0 205 400" aria-hidden="true"><defs><clipPath id="nbaClip"><rect width="205" height="400" rx="46"/></clipPath></defs><g clip-path="url(#nbaClip)"><rect width="205" height="400" fill="#1d428a"/><path d="M104 0H205V400H112C132 300 116 140 104 0Z" fill="#c8102e"/></g><g fill="#fff"><ellipse cx="122" cy="44" rx="23" ry="27"/><path d="M98 66C72 70 54 86 46 112L30 172L38 198C56 162 68 134 82 116C94 154 96 192 84 234C68 278 46 302 38 324C54 324 72 308 90 292C106 278 124 264 142 264L150 322C148 348 142 368 146 376C160 370 170 342 174 320C178 296 170 276 162 254C152 224 148 196 150 170C154 142 152 112 142 86C136 68 120 60 98 66Z"/><path d="M142 86C152 122 160 160 168 190L182 186C172 150 162 112 152 82Z"/><circle cx="174" cy="220" r="30"/></g><text x="102" y="392" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="800" font-size="74" letter-spacing="-3" fill="#fff" stroke="#fff" stroke-width="1.5">NBA</text></svg>';
