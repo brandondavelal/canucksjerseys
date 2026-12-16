@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canucks Jerseys</title>
+<meta name="robots" content="noindex">
+<script>
+/* This is the previous design, frozen as it was on 7 December 2026, reading the current listings and photos. A trailing -old on the hash is dropped: the path already says so */
+if (/-old$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + location.hash.slice(0, -4).replace(/^#$/, ''));
+</script>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<script src="data.js"></script>
+<script src="order.js"></script>
+<script src="images.js"></script>
+<script src="inventory.js"></script>
+<style>
+@font-face { font-family: 'NHL Edge Vancouver'; src: url('fonts/NHL-Edge-Vancouver.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'NBA Bulls'; src: url('fonts/NBA-Bulls.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'NHL Calgary'; src: url('fonts/NHL-Calgary.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'NHL Vancouver'; src: url('fonts/NHL-Vancouver.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:  #000;
+  --white:  #fff;
+  --grey:   #999;
+  --lgrey:  #bbb;
+  --bg:     #fff;
+  --f: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hdr1: 62px; /* nav: +4px top and bottom on mobile (and web) */
+  --top:  62px;
+}
+/* web: the nav bar is 4px taller top and bottom than on phones */
+@media (min-width: 769px) { :root { --hdr1: 62px; --top: 62px; } }
+
+html, body { height: 100%; }
+body { font-family: var(--f); background: var(--white); color: var(--black); font-size: 14px; line-height: 1.4; -webkit-font-smoothing: antialiased; }
+
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.6); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); border-bottom: 1px solid rgba(255,255,255,0.3); }
+.hdr-top { height: var(--hdr1); display: flex; align-items: center; justify-content: center; padding: 0 48px; position: relative; }
+.hdr-left { display: flex; align-items: center; }
+.logo { height: 36px; cursor: pointer; }
+.hdr-back { font-family: var(--f); font-size: 10px; text-transform: uppercase; line-height: 1; color: #000000; background: none; border: none; cursor: pointer; padding: 0; transition: color 0.15s; display: none; align-items: center; gap: 4px; letter-spacing: 0.04em; position: absolute; left: 48px; top: 50%; transform: translateY(-50%); }
+.hdr-back-chevron { font-size: 24px; line-height: 1; display: inline-block; transform: translateY(-2px); }
+.hdr-left.detail .hdr-back { display: flex; }
+.hdr-back:hover { color: #999999; }
+
+.view { display: none; padding-top: var(--top); min-height: 100vh; }
+.view.on { display: block; }
+#view-gallery { padding: calc(var(--top) + 48px) 48px 24px; }
+#view-detail .detail-wrap { padding: 0 48px 48px; }
+
+.hdr-right { position: absolute; right: 48px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 20px; }
+.hdr-left.detail ~ .hdr-right { display: none; }
+.hdr-filters { position: absolute; left: 48px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 2px; }
+.hdr-left.detail ~ .hdr-filters { display: none; }
+.hdr-filter { font-family: var(--f); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: #000; background: none; border: none; cursor: pointer; padding: 5px 8px; border-radius: 3px; line-height: 1; transition: background 0.15s, color 0.15s; }
+.hdr-filter:focus { outline: none; }
+.hdr-filter:hover:not(.active) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.hdr-filter.active { background: none; color: #000; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.hdr-filter-sale, .hdr-filter-sale.active { color: #0b9a45; }
+.hdr-filter-sale { font-weight: 600; }
+.hdr-filter-select { display: none; font-family: var(--f); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: #000; background: transparent url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath fill=%22none%22 stroke=%22%23000000%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M4 6l4 4 4-4%22/%3E%3C/svg%3E') no-repeat right 0 center / 14px; border: none; padding: 6px 18px 6px 0; cursor: pointer; -webkit-appearance: none; appearance: none; outline: none; }
+.hdr-sort { font-family: var(--f); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: #000000; background: transparent url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath fill=%22none%22 stroke=%22%23000000%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M4 6l4 4 4-4%22/%3E%3C/svg%3E') no-repeat right 0 center / 14px; border: none; padding: 6px 18px 6px 0; cursor: pointer; -webkit-appearance: none; appearance: none; border-radius: 4px; }
+.hdr-sort:focus { outline: none; }
+.hdr-sort:hover { box-shadow: 0 1px 0 0 #000000; border-radius: 0; }
+
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 16px; }
+@media (max-width: 1180px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 924px)  {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+/* the filter pills become the dropdown menu as soon as they would crowd the centre logos (the pills are ~425px wide, the logos start at half the width minus 76px) */
+@media (max-width: 1020px)  {
+  .hdr-filter { display: none; }
+  .hdr-filter-select { display: block; }
+}
+
+.card { background: #f5f5f7; border-radius: 6px; overflow: hidden; cursor: pointer; opacity: 0; animation: cardIn 0.4s ease forwards; position: relative; box-shadow: 0 2px 10px rgba(0,0,0,0.16); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.3); pointer-events: none; }
+.card:hover { transform: scale(1.05); box-shadow: 0 8px 22px rgba(0,0,0,0.32); z-index: 2; }
+@keyframes cardIn { to { opacity: 1; } }
+.card-img { width: 100%; aspect-ratio: 4/3; overflow: hidden; background: #f5f5f7; position: relative; }
+.card-img { transition: background-color 0.6s ease; }
+.card-img.skeleton { animation: skeletonPulse 1.2s ease-in-out infinite; animation-delay: inherit; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 0.6s ease; }
+.card-img img.loaded { opacity: 1; }
+.card-img img.card-img-alt { position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s; }
+.card:hover .card-img:not(.skeleton) img.card-img-alt { opacity: 1; }
+@keyframes skeletonPulse { 0%, 100% { background-color: #f5f5f7; } 50% { background-color: #e8e8e8; } }
+.card-info   { padding: 20px 24px 52px 24px; opacity: 0; transition: opacity 0.6s ease; }
+.card.loaded .card-info { opacity: 1; }
+.card-team   { margin-bottom: 5px; }
+#grid .card-info > div.card-title  { margin-top: 7px; margin-bottom: 7px; font-weight: 600; line-height: 1.2; font-size: 15px; }
+.card-player { margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#grid .card-info > div { font-size: 12px; font-weight: 400; line-height: 1; color: #0d0d0d; transition: color 0.2s; }
+#grid .card-info > div.card-team { color: #999999; }
+#grid .card-info > div:last-child { margin-bottom: 0; }
+
+.empty { grid-column: 1/-1; min-height: 60vh; display: flex; align-items: center; justify-content: center; }
+.empty-hed { font-size: 15px; color: var(--lgrey); }
+
+.detail-wrap { display: flex; align-items: stretch; gap: 48px; }
+.detail-imgs { width: 62%; flex-shrink: 0; display: flex; gap: 16px; }
+.detail-thumbs { flex: 0 0 96px; position: relative; }
+.detail-thumbs-in { position: absolute; inset: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.detail-thumbs-in::-webkit-scrollbar { display: none; }
+.detail-thumb { flex: 0 0 auto; width: 96px; aspect-ratio: 1; padding: 0; border: none; border-radius: 4px; background: #f5f5f7; cursor: pointer; overflow: hidden; position: relative; }
+.detail-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.detail-thumb.on::after { content: ''; position: absolute; inset: 0; border: 4.44px solid #0a84ff; border-radius: 4px; pointer-events: none; }
+.detail-main { flex: 1; min-width: 0; aspect-ratio: 4 / 3; background: #f5f5f7; border-radius: 6px; overflow: hidden; }
+.detail-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.detail-panel { width: 38%; padding: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+
+.dp-team, .dp-player, .dp-meta, .dp-extra { margin-bottom: 1px; }
+.dp-title  { line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 1px; }
+#detail-panel > div.dp-team, #detail-panel > div.dp-title, #detail-panel > div.dp-player, #detail-panel > div.dp-meta, #detail-panel > div.dp-extra { font-size: 11px; font-weight: 400; color: var(--black); }
+#detail-panel > div:last-child { margin-bottom: 0; }
+.dp-contact { margin-top: 16px; font-size: 11px; color: #999999; }
+.dp-contact a { color: inherit; text-decoration: underline; }
+.cta-buy { display: inline-block; background: #4b7ecf; color: #fff; font-family: var(--f); font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; padding: 14px 28px; border-radius: 999px; transition: background 0.15s; }
+.dp-contact a.cta-buy { color: #fff; text-decoration: none; }
+.cta-buy:hover { background: #2f62b3; }
+.cta-dot { margin: 0 10px; }
+#detail-panel .cta-buy { margin-top: 8px; }
+.dp-rule { border: none; border-top: 1px solid #0000001a; margin: 0 auto; width: 72px; }
+.gallery-contact { text-align: center; margin-top: 64px; margin-bottom: 12px; }
+
+@media (max-width: 768px) {
+  .detail-panel { align-items: stretch; }
+  #detail-panel > div.dp-contact-cta { order: -1; width: 100%; margin: 0 0 24px; }
+  #detail-panel > div.dp-contact-cta::after { content: ''; display: block; width: 72px; height: 1px; background: #0000001a; margin: 24px auto 0; }
+  .detail-panel .dp-contact-cta .dp-rule, .detail-panel .dp-contact-cta br { display: none; }
+  #detail-panel .cta-buy { display: block; width: 100%; text-align: center; margin-top: 0; }
+  .detail-panel > div:not(.dp-contact) { text-align: center; }
+  .detail-wrap { flex-direction: column; gap: 0; }
+  #view-detail .detail-wrap { padding-bottom: 0; }
+  .detail-imgs { width: 100%; position: static; padding-bottom: 0; flex-direction: column-reverse; gap: 12px; }
+  .detail-thumbs { flex: none; }
+  .detail-thumbs-in { position: static; flex-direction: row; overflow-x: auto; overflow-y: hidden; gap: 8px; }
+  .detail-thumb { width: 64px; }
+  .detail-main { flex: none; width: 100%; }
+  .detail-panel { width: 100%; min-height: auto; padding: 20px 0 40px; }
+}
+@media (max-width: 600px) {
+  #view-gallery { padding-left: 24px; padding-right: 24px; }
+  #view-detail .detail-wrap { padding: 0 24px; }
+  .grid { grid-template-columns: 1fr; row-gap: 16px; }
+  .hdr-back { left: 24px; }
+  .hdr-filters { left: 24px; }
+  .hdr-right { right: 24px; }
+  .hdr-sort { padding: 10px 20px 10px 0; }
+  .hdr-sort:hover { box-shadow: none; border-radius: 0; }
+}
+</style>
+<style id="dark-mode">
+/* ── dark theme ── */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #01030a; --bg-image: none;
+  --text: #f5f5f7; --muted: #9a9aa0; --muted2: #6e6e73;
+  --grain: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='240'%20height='240'%3E%3Cfilter%20id='n'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.85'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%201%20%200%200%200%200%20.95%20%200%200%200%200%20.85%20%20.08%200%200%200%20-.032'/%3E%3C/filter%3E%3Crect%20width='240'%20height='240'%20filter='url(%23n)'/%3E%3C/svg%3E");
+  --hdr: rgba(8,58,150,0.24); --line: rgba(255,255,255,.12); --rule: rgba(255,255,255,.2);
+  --card: rgba(6,13,24,.6); --card-hi: #11223e; --stroke-hi: #5a5a62; --card-filter: blur(14px) saturate(1.2); --pop: #0a1527; --shadow: rgba(0,0,0,.28);
+  --accent: #fff; --accent-h: #e0e4eb; --on-accent: #182539; --ring: #4b7ecf; --sale: #ca1931;
+  --arrow: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath fill=%22none%22 stroke=%22%23f5f5f7%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M4 6l4 4 4-4%22/%3E%3C/svg%3E');
+  --black: var(--text); --white: var(--bg); --grey: var(--muted); --lgrey: var(--muted2);
+}
+
+
+html[data-theme="dark"] body { background-color: var(--bg); background-image: var(--bg-image); background-attachment: fixed; color: var(--text); }
+html[data-theme="dark"] header { background: var(--grain), linear-gradient(180deg, rgba(255,255,255,.17) 0%, rgba(255,255,255,.06) 49%, rgba(0,0,0,0) 50%, rgba(0,6,14,0.14) 100%), linear-gradient(180deg, rgba(12,64,164,0.2), rgba(6,48,128,0.26)); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); border-bottom-color: var(--line); }
+html[data-theme="dark"] .hdr-back { color: var(--text); }
+html[data-theme="dark"] .hdr-back:hover { color: var(--text); }
+html[data-theme="dark"] .hdr-filter, html[data-theme="dark"] .hdr-filter.active { color: var(--text); }
+html[data-theme="dark"] .hdr-filter-sale, html[data-theme="dark"] .hdr-filter-sale.active { color: var(--sale); }
+html[data-theme="dark"] .hdr-filter-select, html[data-theme="dark"] .hdr-sort { color: var(--text); background-image: var(--arrow); }
+html[data-theme="dark"] .hdr-filter-select option, html[data-theme="dark"] .hdr-sort option { background: var(--pop); color: var(--text); }
+html[data-theme="dark"] .hdr-sort:hover { box-shadow: 0 1px 0 0 var(--text); }
+
+html[data-theme="dark"] .card { background: var(--grain), var(--hdr); box-shadow: 0 2px 10px var(--shadow); }
+html[data-theme="dark"] .card:hover { box-shadow: 0 8px 22px var(--shadow); }
+html[data-theme="dark"] .card-img { background: var(--card); }
+html[data-theme="dark"] .card { opacity: 1; animation: cardInDark .4s ease backwards; transition: transform .3s ease, box-shadow .3s ease; }
+html[data-theme="dark"] .card.loaded .card-info { opacity: 1; }
+html[data-theme="dark"] .card.loaded:hover .card-info { opacity: 1; }
+@keyframes cardInDark { from { opacity: 0; } }
+html[data-theme="dark"] .card-img.skeleton { animation: skelDark 1.2s ease-in-out infinite; animation-delay: inherit; }
+@keyframes skelDark { 0%, 100% { background-color: var(--card); } 50% { background-color: var(--card-hi); } }
+html[data-theme="dark"] #grid .card-info > div { color: var(--text); }
+html[data-theme="dark"] #grid .card-info > div.card-team { color: var(--muted); }
+
+html[data-theme="dark"] .detail-main, html[data-theme="dark"] .detail-thumb { background: var(--card); }
+html[data-theme="dark"] .detail-thumb.on::after { border-color: #0a84ff; } /* macOS selection blue */
+html[data-theme="dark"] #detail-panel > div.dp-team, html[data-theme="dark"] #detail-panel > div.dp-title, html[data-theme="dark"] #detail-panel > div.dp-player, html[data-theme="dark"] #detail-panel > div.dp-meta, html[data-theme="dark"] #detail-panel > div.dp-extra { color: var(--text); }
+html[data-theme="dark"] .dp-rule { border-top-color: var(--rule); }
+html[data-theme="dark"] #detail-panel > div.dp-contact-cta::after { background: var(--rule); }
+html[data-theme="dark"] .dp-contact { color: var(--muted); }
+html[data-theme="dark"] .cta-buy { background: var(--accent); color: var(--on-accent); }
+html[data-theme="dark"] .cta-buy:hover { background: var(--accent-h); }
+html[data-theme="dark"] .dp-contact a.cta-buy { color: var(--on-accent); }
+
+/* background gradient + grain: fixed, extended past the viewport so the bounce never shows its edge */
+html[data-theme="dark"]::before { content: ''; position: fixed; inset: -200px 0; z-index: -2; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='300'%20height='300'%3E%3Cfilter%20id='f'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.85'%20numOctaves='4'%20seed='7'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='matrix'%20values='.4%20.4%20.4%200%20.03%20%20.36%20.36%20.36%200%20.01%20%20.28%20.28%20.28%200%200%20%200%200%200%200%201'/%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type='linear'%20slope='.15'%20intercept='.425'/%3E%3CfeFuncG%20type='linear'%20slope='.15'%20intercept='.425'/%3E%3CfeFuncB%20type='linear'%20slope='.15'%20intercept='.425'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect%20width='300'%20height='300'%20filter='url(%23f)'/%3E%3C/svg%3E") 0 0 / 300px 300px, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='260'%20height='260'%3E%3Cfilter%20id='w'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.9'%20numOctaves='3'%20seed='11'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='matrix'%20values='0%200%200%200%20.9%20%200%200%200%200%20.92%20%200%200%200%200%201%20%20.04%200%200%200%20-.014'/%3E%3C/filter%3E%3Crect%20width='260'%20height='260'%20filter='url(%23w)'/%3E%3C/svg%3E") 0 0 / 260px 260px, var(--grain), linear-gradient(180deg, rgba(3,5,16,.36) 0, rgba(3,5,16,.36) 200px, rgba(3,5,16,.46) 32%, rgba(3,5,16,.7) 62%, rgba(3,5,16,.94) 100%), conic-gradient(from 65deg at 50% 120px, rgba(70,110,210,0) 0deg, rgba(70,110,210,.03) 20deg, rgba(74,114,214,.1) 48deg, rgba(78,120,222,.3) 80deg, rgba(86,130,232,.62) 115deg, rgba(78,120,222,.3) 150deg, rgba(74,114,214,.1) 182deg, rgba(70,110,210,.03) 210deg, rgba(70,110,210,0) 230deg, rgba(70,110,210,0) 360deg), radial-gradient(ellipse 42% 9% at 50% 200px, rgba(150,185,255,.6), rgba(150,185,255,0) 100%), radial-gradient(ellipse 110% 80% at 50% 120px, #02071a 0%, #01030f 40%, #000105 100%); background-blend-mode: overlay, normal, normal, multiply, screen, screen, normal; }
+/* polished-metal strokes: header rule + card outlines */
+html[data-theme="dark"] header { border-bottom: none; box-shadow: 0 3px 12px rgba(0,0,0,.13), inset 0 1px 0 rgba(255,255,255,.32), inset 0 -1px 0 rgba(255,255,255,.06); }
+html[data-theme="dark"] header::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,.1) 0%, transparent 46%); box-shadow: inset 0 0 40px rgba(70,135,255,.36), inset 0 -18px 30px -12px rgba(110,170,255,.3), inset 0 1px 0 rgba(255,255,255,.14); }
+html[data-theme="dark"] header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px; pointer-events: none; background: linear-gradient(90deg, #565862 0%, #565862 8%, #494b53 16%, #737684 24%, #999ca7 32%, #d7d8dc 40%, #ffffff 50%, #d7d8dc 60%, #999ca7 68%, #737684 76%, #494b53 84%, #565862 92%, #565862 100%) 0 0 / 100% 4px no-repeat, linear-gradient(90deg, #2e2f34 0%, #2e2f34 8%, #1f2024 18%, #494b53 28%, #737684 38%, #a8abb4 50%, #737684 62%, #494b53 72%, #1f2024 82%, #2e2f34 92%, #2e2f34 100%) 0 100% / 100% 4px no-repeat; }
+
+/* jersey pages: metal stroke round the photos; selected thumb = same stroke, 4px */
+html[data-theme="dark"] .detail-main { position: relative; }
+html[data-theme="dark"] .detail-main::before, html[data-theme="dark"] .detail-thumb::before { content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none; z-index: 1; opacity: .75; background: linear-gradient(135deg, #e3ebfb 0%, #8aa7dd 8%, #365a97 22%, #a9bfe9 36%, #2a487d 52%, #6f90cf 68%, #2d4d86 84%, #d7e2f7 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); transition: opacity .25s ease; }
+html[data-theme="dark"] .detail-main { overflow: visible; }
+html[data-theme="dark"] .detail-main img { border-radius: inherit; }
+html[data-theme="dark"] .detail-main { border-radius: 3px; }
+html[data-theme="dark"] .detail-main::before { display: none; }
+html[data-theme="dark"] .detail-thumb::before { display: none; }
+
+/* short pages: the footer line sits at the bottom of the viewport */
+#view-gallery.on { display: flex; flex-direction: column; }
+.gallery-contact { margin-top: auto; padding-top: 64px; }
+
+/* content stops growing at 1164px (plus the 48px gutters); header and background keep going */
+#view-gallery, #view-detail { max-width: calc(1164px + 96px); margin-left: auto; margin-right: auto; }
+@media (max-width: 600px) { #view-gallery, #view-detail { max-width: calc(1164px + 48px); } }
+/* header items line up with the content edges */
+.hdr-filters, .hdr-back { left: max(48px, calc(50% - 582px)); }
+.hdr-right { right: max(48px, calc(50% - 582px)); }
+@media (max-width: 600px) { .hdr-filters, .hdr-back { left: 24px; } .hdr-right { right: 24px; } }
+/* phones: the three dropdowns need the room the centre logo takes on the gallery view */
+@media (max-width: 768px) { #view-gallery { padding-top: calc(var(--top) + 24px); } }
+/* phones: no style dropdown on the grid (it stays on jersey pages), so the logo has its room back */
+@media (max-width: 768px) { .hdr-left:not(.detail) ~ .hdr-right #style-select { display: none; } }
+@media (max-width: 600px) { html[data-theme="dark"] .hdr-right { gap: 9px; } #style-select { max-width: 108px; } }
+/* the style picker stays on jersey pages; the sort menu doesn't */
+.hdr-left.detail ~ .hdr-right { display: flex; }
+.hdr-left.detail ~ .hdr-right #sort-select { display: none; }
+@media (max-width: 600px) { .logo { height: 30px; } #style-select { max-width: 96px; } }
+
+/* nav logos: a very slight etch into the glass */
+html[data-theme="dark"] .logo { filter: drop-shadow(0 -0.5px 0 rgba(0,0,0,.42)) drop-shadow(0 0.5px 0 rgba(255,255,255,.42)) saturate(.97); opacity: .97; }
+
+/* matte plastic nav buttons: flush with the bar when idle, pushed in when selected */
+html[data-theme="dark"] .hdr-filters, html[data-theme="dark"] .hdr-right { gap: 9px; }
+html[data-theme="dark"] .hdr-filter, html[data-theme="dark"] .hdr-sort, html[data-theme="dark"] .hdr-filter-select, html[data-theme="dark"] .hdr-back {
+  border-radius: 999px; border: none;
+  background-color: #1e365e;
+  background-image: linear-gradient(180deg, #2c4e86 0%, #264475 40%, #1e3964 100%);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.26), inset 0 0 0 1px rgba(0,0,0,.28), inset 0 -2px 4px rgba(0,0,0,.14), 0 1px 0 rgba(255,255,255,.16);
+  font-weight: 600; letter-spacing: 0.05em;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.26), 0 1px 0 rgba(255,255,255,.1);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  transition: background-color .2s ease, background-image .2s ease, box-shadow .2s ease;
+}
+html[data-theme="dark"] .hdr-filter { padding: 7px 13px; }
+/* back is a round icon button: just the left arrow */
+html[data-theme="dark"] .hdr-back { width: 28px; height: 28px; padding: 0; gap: 0; justify-content: center; align-items: center; border-radius: 50%; }
+html[data-theme="dark"] .hdr-back-chevron { display: flex; align-items: center; height: 10px; font-size: 0; line-height: 0; transform: none; }
+html[data-theme="dark"] .hdr-back-chevron svg { display: block; width: 12px; height: 10px; }
+html[data-theme="dark"] .hdr-sort, html[data-theme="dark"] .hdr-filter-select {
+  padding: 7px 30px 7px 14px;
+  background-image: var(--arrow), linear-gradient(180deg, #2c4e86 0%, #264475 40%, #1e3964 100%);
+  background-repeat: no-repeat; background-position: right 11px center, 0 0; background-size: 14px, 100% 100%;
+}
+html[data-theme="dark"] .hdr-filter:hover:not(.active), html[data-theme="dark"] .hdr-filter.active { text-decoration: none; }
+html[data-theme="dark"] .hdr-sort:hover, html[data-theme="dark"] .hdr-filter-select:hover { border-radius: 999px; box-shadow: inset 0 1px 2px rgba(0,0,0,.26), inset 0 0 0 1px rgba(0,0,0,.28), inset 0 -2px 4px rgba(0,0,0,.14), 0 1px 0 rgba(255,255,255,.16); }
+html[data-theme="dark"] .hdr-filter.hdr-filter-sale, html[data-theme="dark"] .hdr-filter.hdr-filter-sale.active { color: #fff; font-weight: 600; }
+html[data-theme="dark"] .hdr-filter.hdr-filter-sale { background-color: #c3182f; background-image: linear-gradient(180deg, #e01d37 0%, #c5182f 40%, #9d1326 100%); }
+html[data-theme="dark"] .hdr-filter.hdr-filter-sale:hover:not(.active) { background-color: #ce1a32; background-image: linear-gradient(180deg, #e52a43 0%, #cf1a32 40%, #aa1529 100%); }
+html[data-theme="dark"] .hdr-filter.hdr-filter-sale.active, html[data-theme="dark"] .hdr-filter.hdr-filter-sale:active { background-color: #ac1529; background-image: linear-gradient(180deg, #961324 0%, #bd172d 100%); }
+html[data-theme="dark"] .hdr-filter:hover:not(.active), html[data-theme="dark"] .hdr-sort:hover, html[data-theme="dark"] .hdr-back:hover { background-color: #2e4d80; background-image: linear-gradient(180deg, #345a96 0%, #2e4d80 40%, #233f6d 100%); }
+html[data-theme="dark"] .hdr-sort:hover, html[data-theme="dark"] .hdr-filter-select:hover { background-image: var(--arrow), linear-gradient(180deg, #345a96 0%, #2e4d80 40%, #233f6d 100%); }
+html[data-theme="dark"] .hdr-filter.active { text-decoration: none; }
+html[data-theme="dark"] .hdr-filter.active { background-color: #214174; background-image: linear-gradient(180deg, #19335e 0%, #294d88 100%); box-shadow: inset 0 4px 8px rgba(0,0,0,.75), inset 0 1px 2px rgba(0,0,0,.6), inset 0 0 0 1px rgba(0,0,0,.3), 0 1px 0 rgba(255,255,255,.28); }
+html[data-theme="dark"] .hdr-filter:active, html[data-theme="dark"] .hdr-back:active { background-color: #214174; background-image: linear-gradient(180deg, #19335e 0%, #294d88 100%); box-shadow: inset 0 4px 8px rgba(0,0,0,.75), inset 0 1px 2px rgba(0,0,0,.6), inset 0 0 0 1px rgba(0,0,0,.3), 0 1px 0 rgba(255,255,255,.28); }
+/* the pressed and selected looks use identical styling; both snap in at once, so a quick click shows the full recess instead of a half-faded one */
+html[data-theme="dark"] .hdr-filter:active, html[data-theme="dark"] .hdr-back:active, html[data-theme="dark"] .hdr-filter.active, html[data-theme="dark"] .hdr-sort:focus, html[data-theme="dark"] .hdr-filter-select:focus, html[data-theme="dark"] .hdr-sort.on { transition: none; }
+/* card text: a very slight etch */
+html[data-theme="dark"] #grid .card-info > div { text-shadow: 0 -0.5px 0 rgba(0,0,0,.32), 0 0.5px 0 rgba(255,255,255,.1); }
+
+/* the jersey details sit on a stitched, woven "game-worn" style tag */
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag {
+  position: relative; box-sizing: border-box; width: 100%; max-width: 330px; padding: 24px; text-align: center;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 55%),
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='200'%20height='200'%3E%3Cfilter%20id='t'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.8%20.55'%20numOctaves='3'%20seed='4'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='matrix'%20values='0%200%200%200%20.16%20%200%200%200%200%20.17%20%200%200%200%200%20.22%20%200%200%200%20-.45%20.19'/%3E%3C/filter%3E%3Crect%20width='200'%20height='200'%20filter='url(%23t)'/%3E%3C/svg%3E") 0 0 / 200px 200px,
+    repeating-linear-gradient(45deg, rgba(40,44,56,.01) 0 1px, transparent 1px 3px),
+    #f1f1ee;
+  box-shadow: 0 1px 4px rgba(0,0,0,.22), 0 0 0 1px rgba(0,0,0,.1);
+}
+/* NBA Authentics jersey tag (Knicks): size, team/title, year/brand/model, Nike swoosh, and a white handwriting box for patches and notes */
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba {
+  position: relative; box-sizing: border-box; width: 100%; max-width: 440px; padding: 2.4%;
+  display: grid; grid-template-columns: auto 21fr 49.375fr 29.625fr; container-type: inline-size; grid-template-rows: minmax(0, 70fr) minmax(0, 30fr); gap: 0;
+  background: #0b0b0c; border-radius: 3px; color: #fff; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; text-shadow: none;
+  box-shadow: 0 1px 4px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.08);
+}
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba > * { min-width: 0; min-height: 0; position: relative; box-sizing: border-box; }
+/* the table boxes take their size from the grid (the logo panel sets the height), never from their own text */
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-size, html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-info, html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-nike, html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-hand { contain: size; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-logo { grid-column: 1; grid-row: 1 / 3; align-self: center; display: flex; align-items: center; justify-content: center; background: #d4d3d4; --h: 39.9cqw; border-radius: calc(var(--h) * .08) 0 0 calc(var(--h) * .08); padding: 0; margin: 0 1cqw 0 0; } /* hugs the logo and AUTHENTICS */
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-logo svg, html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-logo img { --h: 39.9cqw; height: var(--h); width: auto; flex: none; display: block; } /* logo and AUTHENTICS share one height (--h) and scale together */
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-vert { writing-mode: vertical-rl; font-weight: 700; letter-spacing: .26em; font-size: clamp(5px, 1.9vw, 8.5px); text-transform: uppercase; white-space: nowrap; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-logo .dp-tag-nba-vert { --h: 39.9cqw; transform: rotate(180deg) translateY(.39em); font-size: calc(var(--h) / 14.3); letter-spacing: .78em; margin-left: -.3px; color: #1d428a; flex: none; display: block; line-height: 1.1; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-size { grid-column: 2; grid-row: 1; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.55); outline: 1px solid #0b0b0c; outline-offset: -3px; font-size: 6.72cqw; font-weight: 500; letter-spacing: 0; text-align: center; line-height: 1.05; padding: 2px; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-info { grid-column: 3; grid-row: 1; margin-left: -1px; display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 0; min-height: 0; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-top, html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-second { border: 1px solid rgba(255,255,255,.55); display: flex; flex-direction: column; justify-content: center; padding: .72cqw .96cqw; text-align: center; overflow: hidden; overflow-wrap: anywhere; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-team { font-size: calc(2.89cqw * var(--tf, 1)); letter-spacing: .14em; text-transform: uppercase; font-weight: 400; opacity: .85; line-height: 1.15; margin-bottom: -.05cqw; text-align: justify; text-align-last: justify; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-title { font-size: calc(2.5cqw * var(--tf, 1)); letter-spacing: .06em; text-transform: uppercase; font-weight: 400; line-height: 1.12; text-align: justify; text-align-last: justify; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-second { margin-top: -1px; justify-content: center; gap: 1.12cqw; align-items: stretch; padding: 0 6%; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-code { display: flex; justify-content: space-between; width: 100%; margin: 0; flex: none; font-size: 3.61cqw; font-weight: 400; text-transform: uppercase; line-height: 1.1; } /* letters spread edge to edge, the same width as the stripes */
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-bars { display: flex; flex-direction: column; gap: .6cqw; width: 100%; margin: 0; flex: none; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-bars i { display: block; height: .48cqw; background: #fff; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-meta { font-size: clamp(6px, 1.75vw, 8px); letter-spacing: .04em; text-transform: uppercase; font-weight: 600; line-height: 1.15; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-nike { grid-column: 4; grid-row: 1; margin-left: -1px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.55); padding: 0 16%; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-nike svg, html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-nike img { width: 100%; height: auto; display: block; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-nike img { filter: invert(1); mix-blend-mode: screen; } /* the supplied swoosh is black on white: inverted and screened it is white on the black box */
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-len { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); width: 6.26cqw; padding: 2.89cqw 0; margin: 0; display: flex; align-items: center; justify-content: center; background: #0b0b0c; border-radius: 0 .72cqw .72cqw 0; box-shadow: 1px 0 4px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.08); } /* a separate tab outside the tag; its height hugs the text */
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-len .dp-tag-nba-vert { font-size: 2.41cqw; letter-spacing: .78em; transform: rotate(180deg) translateY(.39em); }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-hand { grid-column: 2 / 5; grid-row: 2; background: #f6f6f3; color: #1a3fa8; font-family: "Courier New", Courier, monospace; font-size: calc(3.4cqw * var(--hf, 1)); line-height: 1.2; font-weight: 600; padding: .4cqw 1.9cqw 1.9cqw; text-align: left; display: flex; flex-direction: column; justify-content: flex-start; overflow: hidden; }
+/* a single straight running stitch (black thread) along the top and bottom edges of the tag, and down the left side of the side tab */
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba::before, html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba::after { content: ''; position: absolute; left: 1.2cqw; right: 1.2cqw; height: .4cqw; pointer-events: none; z-index: 2; background: repeating-linear-gradient(90deg, #000 0 1.6cqw, transparent 1.6cqw 2.6cqw); filter: drop-shadow(0 0 .5px rgba(255,255,255,.35)); }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba::before { top: .8cqw; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba::after { bottom: .8cqw; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-len::before { content: ''; position: absolute; top: 1.2cqw; bottom: 1.2cqw; left: .6cqw; width: .4cqw; pointer-events: none; background: repeating-linear-gradient(180deg, #000 0 1.6cqw, transparent 1.6cqw 2.6cqw); filter: drop-shadow(0 0 .5px rgba(255,255,255,.35)); }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba-hand:empty { background: #f6f6f3; }
+@media (max-width: 768px) { html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba { width: auto; max-width: none; margin: 0 calc(-1 * var(--stack-out-768, 22px) + 5.63% + .1126 * var(--stack-out-768, 22px)) 0 calc(-1 * var(--stack-out-768, 22px)); } }
+@media (max-width: 600px) { html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba { margin: 0 calc(-1 * var(--stack-out-600, 18px) + 5.63% + .1126 * var(--stack-out-600, 18px)) 0 calc(-1 * var(--stack-out-600, 18px)); } }
+/* the printed blue keyline */
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag::before { content: ''; position: absolute; inset: 11px; border: 4px solid #2d7bd0; border-radius: 9px; pointer-events: none; }
+/* running stitch round the woven edge */
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag::after {
+  content: ''; position: absolute; inset: 1.5px; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(128,132,146,.45) 0 6px, transparent 6px 9px) 0 0 / 100% 1.4px no-repeat,
+    repeating-linear-gradient(90deg, rgba(128,132,146,.45) 0 6px, transparent 6px 9px) 0 100% / 100% 1.4px no-repeat,
+    repeating-linear-gradient(180deg, rgba(128,132,146,.45) 0 6px, transparent 6px 9px) 0 0 / 1.4px 100% no-repeat,
+    repeating-linear-gradient(180deg, rgba(128,132,146,.45) 0 6px, transparent 6px 9px) 100% 0 / 1.4px 100% no-repeat;
+}
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag > div { position: relative; z-index: 1; color: #0c0f16; font-size: 13px; font-weight: 800; line-height: 1.1; letter-spacing: -.005em; margin: 0 0 1px; text-shadow: none; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag > div.dp-team { color: #2d7bd0; font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag > div.dp-title { font-size: 16px; line-height: 1.2; margin-bottom: 4px; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag > div.dp-extra, html[data-theme="dark"] #view-detail #detail-panel .dp-tag > div.dp-meta { font-weight: 600; font-size: 12.5px; letter-spacing: .02em; }
+html[data-theme="dark"] #view-detail #detail-panel .dp-tag > div:last-child { margin-bottom: 0; }
+/* last name sits on a single layer of twill, the same felt and colour as the page; the number below is stacked twill in the shape of its digits */
+#view-detail .dl.dl-patch { inset: 0; padding: 0; border-radius: 3px; background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='5'%20height='5'%20viewBox='0%200%205%205'%3E%3Cpath%20d='M0%204.5%20L2.5%20.5%20L5%204.5'%20fill='none'%20stroke='rgba(0,0,0,.55)'%20stroke-width='1.05'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform='translate(0%20.5)'/%3E%3Cpath%20d='M0%204.5%20L2.5%20.5%20L5%204.5'%20fill='none'%20stroke='%230a1838'%20stroke-width='1'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x 0 0 / 5px 5px, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='5'%20height='5'%20viewBox='0%200%205%205'%3E%3Cpath%20d='M0%204.5%20L2.5%20.5%20L5%204.5'%20fill='none'%20stroke='rgba(0,0,0,.55)'%20stroke-width='1.05'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform='translate(0%20.5)'/%3E%3Cpath%20d='M0%204.5%20L2.5%20.5%20L5%204.5'%20fill='none'%20stroke='%230a1838'%20stroke-width='1'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x 0 100% / 5px 5px, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='5'%20height='5'%20viewBox='0%200%205%205'%3E%3Cpath%20d='M4.5%200%20L.5%202.5%20L4.5%205'%20fill='none'%20stroke='rgba(0,0,0,.55)'%20stroke-width='1.05'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform='translate(.5%200)'/%3E%3Cpath%20d='M4.5%200%20L.5%202.5%20L4.5%205'%20fill='none'%20stroke='%230a1838'%20stroke-width='1'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") repeat-y 0 0 / 5px 5px, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='5'%20height='5'%20viewBox='0%200%205%205'%3E%3Cpath%20d='M4.5%200%20L.5%202.5%20L4.5%205'%20fill='none'%20stroke='rgba(0,0,0,.55)'%20stroke-width='1.05'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform='translate(.5%200)'/%3E%3Cpath%20d='M4.5%200%20L.5%202.5%20L4.5%205'%20fill='none'%20stroke='%230a1838'%20stroke-width='1'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") repeat-y 100% 0 / 5px 5px, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='300'%20height='300'%3E%3Cfilter%20id='f'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.85'%20numOctaves='4'%20seed='7'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='matrix'%20values='.4%20.4%20.4%200%20.03%20%20.36%20.36%20.36%200%20.01%20%20.28%20.28%20.28%200%200%20%200%200%200%200%201'/%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type='linear'%20slope='.15'%20intercept='.425'/%3E%3CfeFuncG%20type='linear'%20slope='.15'%20intercept='.425'/%3E%3CfeFuncB%20type='linear'%20slope='.15'%20intercept='.425'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect%20width='300'%20height='300'%20filter='url(%23f)'/%3E%3C/svg%3E") 0 -200px / 300px 300px, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='260'%20height='260'%3E%3Cfilter%20id='w'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.9'%20numOctaves='3'%20seed='11'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='matrix'%20values='0%200%200%200%20.9%20%200%200%200%200%20.92%20%200%200%200%200%201%20%20.04%200%200%200%20-.014'/%3E%3C/filter%3E%3Crect%20width='260'%20height='260'%20filter='url(%23w)'/%3E%3C/svg%3E") 0 -200px / 260px 260px, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='240'%20height='240'%3E%3Cfilter%20id='n'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.85'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%201%20%200%200%200%200%20.95%20%200%200%200%200%20.85%20%20.08%200%200%200%20-.032'/%3E%3C/filter%3E%3Crect%20width='240'%20height='240'%20filter='url(%23n)'/%3E%3C/svg%3E") 0 -200px / 240px 240px, linear-gradient(180deg, rgba(3,5,16,.36) 0, rgba(3,5,16,.36) 0, rgba(3,5,16,.46) calc(.32 * 100vh - 72px), rgba(3,5,16,.7) calc(.62 * 100vh + 48px), rgba(3,5,16,.94) calc(100vh + 200px)), conic-gradient(from 65deg at 50% -80px, rgba(70,110,210,0) 0deg, rgba(70,110,210,.03) 20deg, rgba(74,114,214,.1) 48deg, rgba(78,120,222,.3) 80deg, rgba(86,130,232,.62) 115deg, rgba(78,120,222,.3) 150deg, rgba(74,114,214,.1) 182deg, rgba(70,110,210,.03) 210deg, rgba(70,110,210,0) 230deg, rgba(70,110,210,0) 360deg), radial-gradient(ellipse 42% calc(.09 * (100vh + 400px)) at 50% 0, rgba(150,185,255,.6), rgba(150,185,255,0) 100%), radial-gradient(ellipse 110% calc(.8 * (100vh + 400px)) at 50% -80px, #02071a 0%, #01030f 40%, #000105 100%); background-attachment: scroll, scroll, scroll, scroll, fixed, fixed, fixed, fixed, fixed, fixed, fixed; background-origin: border-box; background-clip: border-box; background-blend-mode: normal, normal, normal, normal, overlay, normal, normal, multiply, screen, screen, normal; box-shadow: 0 3px 7px rgba(0,0,0,.34), 0 1px 2px rgba(0,0,0,.3); }
+html[data-theme="dark"] #view-detail #detail-panel > div.dp-name {
+  position: relative; box-sizing: border-box; width: fit-content; max-width: 100%; margin: 14px auto 0; padding: 15.35px calc(2.75px - .03em) 2.75px 8px;
+  text-align: center; text-transform: uppercase; font-family: 'NHL Vancouver', Impact, 'Arial Narrow Bold', sans-serif; font-size: 75.4px; font-weight: 400; letter-spacing: .03em; line-height: 57.8px; color: #f5f5f7; text-shadow: 0 1px 1px rgba(0,0,0,.6);
+}
+html[data-theme="dark"] #view-detail #detail-panel > div.dp-name span { display: block; position: relative; z-index: 1; white-space: nowrap; }
+html[data-theme="dark"] #view-detail #detail-panel > div.dp-name.dp-name-tw { position: relative; width: fit-content; max-width: 100%; padding: 0 !important; margin: 14px auto 0; line-height: 0; font-size: 0; text-shadow: none; }
+html[data-theme="dark"] #view-detail #detail-panel > div.dp-name.dp-name-tw .nt { position: relative; z-index: 1; }
+html[data-theme="dark"] #view-detail #detail-panel > div.dp-num { width: 100%; margin: 0 auto 50px; display: flex; justify-content: center; }
+
+/* Orca: the outer silver twill glints - fine sparkle plus a stronger sheen */
+html[data-style="orca"] #view-detail .dl-blue::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%3E%3Cfilter%20id='s'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='1.3'%20numOctaves='2'%20seed='3'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='matrix'%20values='0%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%2016%200%200%200%20-10.6'/%3E%3C/filter%3E%3Crect%20width='160'%20height='160'%20filter='url(%23s)'/%3E%3C/svg%3E") 0 0 / 160px 160px, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='220'%20height='220'%3E%3Cfilter%20id='s'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.7'%20numOctaves='2'%20seed='9'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='matrix'%20values='0%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%2014%200%200%200%20-9.2'/%3E%3C/filter%3E%3Crect%20width='220'%20height='220'%20filter='url(%23s)'/%3E%3C/svg%3E") 40px 70px / 220px 220px, linear-gradient(115deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.34) 14%, rgba(255,255,255,0) 28%, rgba(255,255,255,.28) 52%, rgba(255,255,255,0) 66%, rgba(255,255,255,.22) 84%, rgba(255,255,255,0) 100%); }
+/* the label dims a touch while a button is pressed or toggled on */
+html[data-theme="dark"] .hdr-filter.active, html[data-theme="dark"] .hdr-filter:active, html[data-theme="dark"] .hdr-back:active, html[data-theme="dark"] .hdr-sort.on, html[data-theme="dark"] .hdr-sort:focus, html[data-theme="dark"] .hdr-filter-select:focus { color: rgba(245,245,247,.74); }
+html[data-theme="dark"] .hdr-filter.hdr-filter-sale.active, html[data-theme="dark"] .hdr-filter.hdr-filter-sale:active { color: rgba(255,255,255,.76); }
+/* pressing must look exactly like the selected state: out-rank the hover fill, which is also in play while the mouse is down */
+html[data-theme="dark"] .hdr-filter:hover:not(.active):active, html[data-theme="dark"] .hdr-back:hover:active { background-color: #214174; background-image: linear-gradient(180deg, #19335e 0%, #294d88 100%); box-shadow: inset 0 4px 8px rgba(0,0,0,.75), inset 0 1px 2px rgba(0,0,0,.6), inset 0 0 0 1px rgba(0,0,0,.3), 0 1px 0 rgba(255,255,255,.28); }
+html[data-theme="dark"] .hdr-filter.hdr-filter-sale:hover:not(.active):active { background-color: #ac1529; background-image: linear-gradient(180deg, #961324 0%, #bd172d 100%); }
+html[data-theme="dark"] .hdr-sort:focus, html[data-theme="dark"] .hdr-filter-select:focus, html[data-theme="dark"] .hdr-sort.on { background-color: #214174; background-image: var(--arrow), linear-gradient(180deg, #19335e 0%, #294d88 100%); box-shadow: inset 0 4px 8px rgba(0,0,0,.75), inset 0 1px 2px rgba(0,0,0,.6), inset 0 0 0 1px rgba(0,0,0,.3), 0 1px 0 rgba(255,255,255,.28); }
+
+
+/* the header's button groups form their own layers; keep them (and their open menus) above the gold rule */
+.hdr-right, .hdr-filters { z-index: 2; }
+html[data-theme="dark"] header::after { z-index: 1; }
+/* flip card: the front keeps the card look, the back shows the second photo */
+html[data-theme="dark"] .card, html[data-theme="dark"] .card:hover { display: block; background: none; box-shadow: none; overflow: visible; border-radius: 0; transform: none; scale: none; }
+/* outer shadow and glow sit on flat layers that never rotate (blurred shadows on turning 3D faces render as a solid slab in some browsers) */
+html[data-theme="dark"] .card { isolation: isolate; }
+html[data-theme="dark"] .card::before, html[data-theme="dark"] .card::after { content: ''; display: block; position: absolute; inset: 0; z-index: -1; border-radius: 6px; pointer-events: none; background: none; }
+html[data-theme="dark"] .card::before { box-shadow: 0 2px 10px var(--shadow); opacity: 1; transition: opacity .35s ease 1.15s; }
+html[data-theme="dark"] .card::after { box-shadow: 0 8px 22px var(--shadow), 0 0 28px 2px rgba(70,135,255,.42); opacity: 0; transition: opacity .12s ease; scale: 1.08; }
+html[data-theme="dark"] .card:hover::before { opacity: 0; transition: none; }
+html[data-theme="dark"] .card:hover::after { opacity: 1; box-shadow: 0 8px 22px var(--shadow), 0 0 28px 2px rgba(70,135,255,.42); transition: opacity .5s ease 1s; }
+.card-flip { position: relative; height: 100%; transform-style: preserve-3d; will-change: transform; transition: transform 1.1s cubic-bezier(.3, .55, .15, 1.1) .05s; }
+/* hovered card tilts in 3D toward the cursor, as if pressed where you point */
+.card-tilt { height: 100%; perspective: 1400px; will-change: transform; transition: transform .35s ease-out, scale .75s cubic-bezier(.2, .7, .2, 1) .05s; }
+html[data-theme="dark"] .card:hover .card-tilt { scale: 1.08; transform: perspective(1100px) rotateX(calc(var(--my, 0) * -4deg)) rotateY(calc(var(--mx, 0) * 4deg)); }
+@media (prefers-reduced-motion: reduce) { html[data-theme="dark"] .card:hover .card-tilt { transform: none; } }
+/* the whole card swells and the shadows deepen a beat after the turn starts, like something with weight being lifted */
+html[data-theme="dark"] .card-front, html[data-theme="dark"] .card-back { transition: none; }
+.card.has-back:hover .card-flip { transform: rotateY(180deg); }
+.card-face { -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 6px; overflow: hidden; position: relative; }
+/* everything on a face must hide when it faces away, or the blurred back text shows through the front mid-turn */
+.card-face *, .card-face::before, .card-face::after { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.card-front { display: flex; flex-direction: column; height: 100%; }
+.card-front { transform: translateZ(5px); }
+.card-back { position: absolute; inset: 0; transform: rotateY(180deg) translateZ(5px); display: flex; flex-direction: column; }
+/* the rim: a 10px-thick edge joining the two faces */
+.card-edge { position: absolute; display: block; pointer-events: none; }
+.card-edge.e-l, .card-edge.e-r { top: 3px; bottom: 3px; width: 10px; background: linear-gradient(90deg, #112341, #3466b7 50%, #112341); }
+.card-edge.e-l { left: -5px; transform: rotateY(-90deg); }
+.card-edge.e-r { right: -5px; transform: rotateY(90deg); }
+.card-edge.e-t, .card-edge.e-b { left: 3px; right: 3px; height: 10px; background: linear-gradient(180deg, #112341, #3466b7 50%, #112341); }
+.card-edge.e-t { top: -5px; transform: rotateX(90deg); }
+.card-edge.e-b { bottom: -5px; transform: rotateX(-90deg); }
+html[data-theme="dark"] .card-front { background: var(--grain), var(--hdr); box-shadow: inset 1px 1px 0 rgba(255,255,255,.22), inset -1px -1px 0 rgba(120,170,255,.24), inset 0 0 38px rgba(70,135,255,.3); }
+html[data-theme="dark"] .card-back { background: var(--grain), var(--hdr); box-shadow: inset 1px 1px 0 rgba(255,255,255,.22), inset -1px -1px 0 rgba(120,170,255,.24), inset 0 0 38px rgba(70,135,255,.3); }
+html[data-theme="dark"] .card:hover .card-front { box-shadow: inset 1px 1px 0 rgba(255,255,255,.3), inset -1px -1px 0 rgba(130,180,255,.32), inset 0 0 50px rgba(85,150,255,.5); }
+html[data-theme="dark"] .card:hover .card-back { box-shadow: inset 1px 1px 0 rgba(255,255,255,.3), inset -1px -1px 0 rgba(130,180,255,.32), inset 0 0 50px rgba(85,150,255,.5); }
+/* the text on the back is the front's text seen through the card, so it reads mirrored */
+html[data-theme="dark"] .card.loaded .card-back .card-info { opacity: .4; transform: scaleX(-1); filter: blur(0.8px); }
+html[data-theme="dark"] .card-face::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; background: linear-gradient(135deg, rgba(240,247,255,.96) 0%, rgba(160,198,255,.55) 10%, rgba(105,150,235,.2) 28%, rgba(150,190,255,.38) 46%, rgba(110,155,240,.16) 62%, rgba(150,192,255,.5) 84%, rgba(236,245,255,.95) 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+html[data-theme="dark"] .card-face::before { content: ''; position: absolute; inset: 2px; padding: 2px; border-radius: 4px; pointer-events: none; z-index: 1; background: linear-gradient(135deg, rgba(170,205,255,.0) 0%, rgba(80,125,215,.6) 22%, rgba(14,32,76,.45) 46%, rgba(96,145,235,.55) 74%, rgba(170,205,255,.0) 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+
+/* matte card fill (the glow lives on the card faces) */
+html[data-theme="dark"] .card-img { flex: none; }
+/* the photo casts a light, soft shadow onto the frosted glass below it */
+html[data-theme="dark"] .card-face .card-img { box-shadow: 0 6px 14px -3px rgba(0,0,0,.2), 0 1px 3px rgba(0,0,0,.14); }
+html[data-theme="dark"] .card-info { flex: 1 1 auto; background: none; }
+
+/* jersey page: a three-layer stacked card - white top, gold middle, blue base; each layer stitched down in its own tone */
+#view-detail .detail-layout { display: flex; align-items: center; gap: 68px; margin: calc(40px + var(--stack-out, 28px)) 49px 49px; }
+#view-detail .detail-wrap { position: relative; flex: 1 1 0; min-width: 0; margin: 0; padding: calc(14px * var(--tw, 1)); gap: 14px; background: none; box-shadow: none; border-radius: 0; }
+#view-detail .detail-wrap > .detail-imgs, #view-detail .detail-wrap > .detail-panel { position: relative; z-index: 1; }
+#view-detail .dl { position: absolute; display: block; pointer-events: none; box-sizing: border-box; background-origin: content-box, content-box, content-box, content-box, border-box, border-box, border-box; background-clip: border-box; background-blend-mode: normal, normal, normal, normal, normal, overlay, normal; }
+/* blue base: blue thread, 6px in from the edge */
+#view-detail .dl-blue { inset: calc(-21px * var(--tw, 1)); padding: 4.5px; border-radius: 4px; background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='5'%20height='5'%20viewBox='0%200%205%205'%3E%3Cpath%20d='M0%204.5%20L2.5%20.5%20L5%204.5'%20fill='none'%20stroke='rgba(33,34,37,.45)'%20stroke-width='1.05'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform='translate(0%20.5)'/%3E%3Cpath%20d='M0%204.5%20L2.5%20.5%20L5%204.5'%20fill='none'%20stroke='%23adafb8'%20stroke-width='1'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x 0 0 / 5px 5px, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='5'%20height='5'%20viewBox='0%200%205%205'%3E%3Cpath%20d='M0%204.5%20L2.5%20.5%20L5%204.5'%20fill='none'%20stroke='rgba(33,34,37,.45)'%20stroke-width='1.05'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform='translate(0%20.5)'/%3E%3Cpath%20d='M0%204.5%20L2.5%20.5%20L5%204.5'%20fill='none'%20stroke='%23adafb8'%20stroke-width='1'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x 0 100% / 5px 5px, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='5'%20height='5'%20viewBox='0%200%205%205'%3E%3Cpath%20d='M4.5%200%20L.5%202.5%20L4.5%205'%20fill='none'%20stroke='rgba(33,34,37,.45)'%20stroke-width='1.05'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform='translate(.5%200)'/%3E%3Cpath%20d='M4.5%200%20L.5%202.5%20L4.5%205'%20fill='none'%20stroke='%23adafb8'%20stroke-width='1'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") repeat-y 0 0 / 5px 5px, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='5'%20height='5'%20viewBox='0%200%205%205'%3E%3Cpath%20d='M4.5%200%20L.5%202.5%20L4.5%205'%20fill='none'%20stroke='rgba(33,34,37,.45)'%20stroke-width='1.05'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform='translate(.5%200)'/%3E%3Cpath%20d='M4.5%200%20L.5%202.5%20L4.5%205'%20fill='none'%20stroke='%23adafb8'%20stroke-width='1'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") repeat-y 100% 0 / 5px 5px, linear-gradient(115deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.6) 20%, rgba(255,255,255,0) 36%, rgba(255,255,255,.4) 60%, rgba(255,255,255,0) 76%, rgba(255,255,255,.28) 92%, rgba(255,255,255,0) 100%), radial-gradient(ellipse 90% 70% at 50% 0, rgba(255,255,255,.09) 0%, rgba(255,255,255,0) 40%, rgba(6,13,24,.15) 100%) fixed, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='300'%20height='300'%3E%3Cfilter%20id='f'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.85'%20numOctaves='4'%20seed='7'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='matrix'%20values='.33%20.33%20.33%200%200%20%20.33%20.33%20.33%200%200%20%20.33%20.33%20.33%200%200%20%200%200%200%200%201'/%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type='linear'%20slope='.45'%20intercept='.275'/%3E%3CfeFuncG%20type='linear'%20slope='.45'%20intercept='.275'/%3E%3CfeFuncB%20type='linear'%20slope='.45'%20intercept='.275'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect%20width='300'%20height='300'%20filter='url(%23f)'/%3E%3C/svg%3E") 0 0 / 300px 300px, #adafb8; box-shadow: 0 8px 18px rgba(0,0,0,.3), 0 1px 3px rgba(0,0,0,.28); background-origin: border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box; background-blend-mode: normal, normal, normal, normal, normal, normal, overlay, normal; }
+/* gold middle: gold thread down the middle of the band */
+/* gold middle: gold thread down the middle of the band */
+#view-detail .dl-gold { inset: calc(-10.5px * var(--tw, 1)); padding: 4.5px; border-radius: 3px; background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='5'%20height='5'%20viewBox='0%200%205%205'%3E%3Cpath%20d='M0%204.5%20L2.5%20.5%20L5%204.5'%20fill='none'%20stroke='rgba(92,14,22,.5)'%20stroke-width='1.05'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform='translate(0%20.5)'/%3E%3Cpath%20d='M0%204.5%20L2.5%20.5%20L5%204.5'%20fill='none'%20stroke='%23b61d31'%20stroke-width='1'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x 0 0 / 5px 5px, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='5'%20height='5'%20viewBox='0%200%205%205'%3E%3Cpath%20d='M0%204.5%20L2.5%20.5%20L5%204.5'%20fill='none'%20stroke='rgba(92,14,22,.5)'%20stroke-width='1.05'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform='translate(0%20.5)'/%3E%3Cpath%20d='M0%204.5%20L2.5%20.5%20L5%204.5'%20fill='none'%20stroke='%23b61d31'%20stroke-width='1'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x 0 100% / 5px 5px, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='5'%20height='5'%20viewBox='0%200%205%205'%3E%3Cpath%20d='M4.5%200%20L.5%202.5%20L4.5%205'%20fill='none'%20stroke='rgba(92,14,22,.5)'%20stroke-width='1.05'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform='translate(.5%200)'/%3E%3Cpath%20d='M4.5%200%20L.5%202.5%20L4.5%205'%20fill='none'%20stroke='%23b61d31'%20stroke-width='1'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") repeat-y 0 0 / 5px 5px, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='5'%20height='5'%20viewBox='0%200%205%205'%3E%3Cpath%20d='M4.5%200%20L.5%202.5%20L4.5%205'%20fill='none'%20stroke='rgba(92,14,22,.5)'%20stroke-width='1.05'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform='translate(.5%200)'/%3E%3Cpath%20d='M4.5%200%20L.5%202.5%20L4.5%205'%20fill='none'%20stroke='%23b61d31'%20stroke-width='1'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") repeat-y 100% 0 / 5px 5px, radial-gradient(ellipse 90% 70% at 50% 0, rgba(255,255,255,.09) 0%, rgba(255,255,255,0) 40%, rgba(92,14,22,.15) 100%) fixed, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='300'%20height='300'%3E%3Cfilter%20id='f'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.85'%20numOctaves='4'%20seed='7'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='matrix'%20values='.33%20.33%20.33%200%200%20%20.33%20.33%20.33%200%200%20%20.33%20.33%20.33%200%200%20%200%200%200%200%201'/%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type='linear'%20slope='.45'%20intercept='.275'/%3E%3CfeFuncG%20type='linear'%20slope='.45'%20intercept='.275'/%3E%3CfeFuncB%20type='linear'%20slope='.45'%20intercept='.275'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect%20width='300'%20height='300'%20filter='url(%23f)'/%3E%3C/svg%3E") 0 0 / 300px 300px, #b61d31; box-shadow: 0 2px 4px rgba(0,0,0,.34); }
+/* white top: cream thread, 6px in from the edge */
+#view-detail .dl-white { inset: 0; padding: 6px; border-radius: 2px; background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='5'%20height='5'%20viewBox='0%200%205%205'%3E%3Cpath%20d='M0%204.5%20L2.5%20.5%20L5%204.5'%20fill='none'%20stroke='rgba(70,72,80,.3)'%20stroke-width='1.05'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform='translate(0%20.5)'/%3E%3Cpath%20d='M0%204.5%20L2.5%20.5%20L5%204.5'%20fill='none'%20stroke='%23fbfaf4'%20stroke-width='1'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x 0 0 / 5px 5px, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='5'%20height='5'%20viewBox='0%200%205%205'%3E%3Cpath%20d='M0%204.5%20L2.5%20.5%20L5%204.5'%20fill='none'%20stroke='rgba(70,72,80,.3)'%20stroke-width='1.05'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform='translate(0%20.5)'/%3E%3Cpath%20d='M0%204.5%20L2.5%20.5%20L5%204.5'%20fill='none'%20stroke='%23fbfaf4'%20stroke-width='1'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x 0 100% / 5px 5px, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='5'%20height='5'%20viewBox='0%200%205%205'%3E%3Cpath%20d='M4.5%200%20L.5%202.5%20L4.5%205'%20fill='none'%20stroke='rgba(70,72,80,.3)'%20stroke-width='1.05'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform='translate(.5%200)'/%3E%3Cpath%20d='M4.5%200%20L.5%202.5%20L4.5%205'%20fill='none'%20stroke='%23fbfaf4'%20stroke-width='1'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") repeat-y 0 0 / 5px 5px, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='5'%20height='5'%20viewBox='0%200%205%205'%3E%3Cpath%20d='M4.5%200%20L.5%202.5%20L4.5%205'%20fill='none'%20stroke='rgba(70,72,80,.3)'%20stroke-width='1.05'%20stroke-linecap='round'%20stroke-linejoin='round'%20transform='translate(.5%200)'/%3E%3Cpath%20d='M4.5%200%20L.5%202.5%20L4.5%205'%20fill='none'%20stroke='%23fbfaf4'%20stroke-width='1'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") repeat-y 100% 0 / 5px 5px, radial-gradient(ellipse 90% 70% at 50% 0, rgba(255,255,255,.09) 0%, rgba(255,255,255,0) 40%, rgba(6,13,24,.15) 100%) fixed, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='300'%20height='300'%3E%3Cfilter%20id='f'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.85'%20numOctaves='4'%20seed='7'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='matrix'%20values='.33%20.33%20.33%200%200%20%20.33%20.33%20.33%200%200%20%20.33%20.33%20.33%200%200%20%200%200%200%200%201'/%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type='linear'%20slope='.45'%20intercept='.275'/%3E%3CfeFuncG%20type='linear'%20slope='.45'%20intercept='.275'/%3E%3CfeFuncB%20type='linear'%20slope='.45'%20intercept='.275'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect%20width='300'%20height='300'%20filter='url(%23f)'/%3E%3C/svg%3E") 0 0 / 300px 300px, #fbfaf4; box-shadow: 0 1px 3px rgba(33,34,37,.32); }
+/* details column 25% narrower; the photo area grows into the space */
+@media (min-width: 769px) {
+  #view-detail .detail-layout { gap: calc(45.33px + var(--stack-out, 21px)); }
+  #view-detail .detail-panel { width: 27%; flex: none; } /* two columns: the photo gets 15% more room */
+  #view-detail .detail-imgs { width: auto; flex: 1 1 0; min-width: 0; }
+}
+/* red plastic call-to-action, same treatment as the For Sale tab */
+html[data-theme="dark"] #view-detail #detail-panel .cta-buy {
+  color: #fff; background-color: #c3182f; background-image: linear-gradient(180deg, #e01d37 0%, #c5182f 40%, #9d1326 100%);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.26), inset 0 0 0 1px rgba(0,0,0,.28), inset 0 -2px 4px rgba(0,0,0,.14), 0 1px 0 rgba(255,255,255,.16);
+  text-shadow: 0 -1px 0 rgba(0,0,0,.26), 0 1px 0 rgba(255,255,255,.1);
+}
+html[data-theme="dark"] #view-detail #detail-panel .dp-contact a.cta-buy { color: #fff; }
+html[data-theme="dark"] #view-detail #detail-panel .cta-buy:hover { background-color: #ce1a32; background-image: linear-gradient(180deg, #e52a43 0%, #cf1a32 40%, #aa1529 100%); }
+/* layer order is always silver (outside), red, white (inside) */
+/* phones & tablets: the button hugs its text */
+@media (max-width: 768px) {
+  html[data-theme="dark"] #view-detail #detail-panel .dp-contact-cta { width: auto; text-align: center; }
+  html[data-theme="dark"] #view-detail #detail-panel .cta-buy { display: inline-block; width: auto; padding: 12px 22px; border-radius: 999px; font-size: 13px; letter-spacing: .04em; }
+}
+/* room under the card for the footer */
+#view-detail { padding-bottom: 48px; }
+
+/* image selector sits below the hero image */
+#view-detail .detail-imgs { flex-direction: column-reverse; gap: 12px; }
+#view-detail .detail-thumbs { flex: none; }
+#view-detail .detail-thumbs-in { position: static; flex-direction: row; overflow-x: auto; overflow-y: hidden; gap: 6.67px; padding: 5px; margin: -5px; }
+#view-detail .detail-thumb { width: 84px; }
+#view-detail .detail-main { flex: none; width: 100%; }
+@media (max-width: 768px) { #view-detail .detail-thumb { width: 64px; } }
+
+/* dark type on the white card */
+html[data-theme="dark"] #view-detail .dp-contact { color: var(--muted); }
+html[data-theme="dark"] #view-detail .cta-buy { box-shadow: 0 0 0 1px rgba(35,44,58,.18), 0 5px 12px rgba(35,44,58,.28); }
+html[data-theme="dark"] #view-detail .detail-main { box-shadow: 0 1px 2px rgba(35,44,58,.16), 0 5px 14px rgba(35,44,58,.1), 0 14px 28px -10px rgba(35,44,58,.09); }
+/* straight (running) stitch sewn round the hero photo */
+html[data-theme="dark"] #view-detail .detail-main::after {
+  content: ''; position: absolute; inset: 1px; pointer-events: none; border-radius: 1px;
+  background:
+    repeating-linear-gradient(90deg, rgba(247,242,228,.6) 0 3px, transparent 3px 5px) 0 0 / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, rgba(247,242,228,.6) 0 3px, transparent 3px 5px) 0 100% / 100% 1px no-repeat,
+    repeating-linear-gradient(180deg, rgba(247,242,228,.6) 0 3px, transparent 3px 5px) 0 0 / 1px 100% no-repeat,
+    repeating-linear-gradient(180deg, rgba(247,242,228,.6) 0 3px, transparent 3px 5px) 100% 0 / 1px 100% no-repeat;
+  filter: drop-shadow(0 .5px 0 rgba(0,0,0,.18));
+}
+html[data-theme="dark"] #view-detail .detail-thumb { box-shadow: 0 1px 2px rgba(35,44,58,.16), 0 3px 8px rgba(35,44,58,.1); }
+/* the same running stitch on the picker thumbnails; the blue selected ring stays */
+html[data-theme="dark"] #view-detail .detail-thumb::before {
+  content: ''; display: block; position: absolute; inset: 1px; z-index: 1; pointer-events: none; padding: 0; border-radius: 1px; opacity: 1; -webkit-mask: none; mask: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(247,242,228,.6) 0 3px, transparent 3px 5px) 0 0 / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, rgba(247,242,228,.6) 0 3px, transparent 3px 5px) 0 100% / 100% 1px no-repeat,
+    repeating-linear-gradient(180deg, rgba(247,242,228,.6) 0 3px, transparent 3px 5px) 0 0 / 1px 100% no-repeat,
+    repeating-linear-gradient(180deg, rgba(247,242,228,.6) 0 3px, transparent 3px 5px) 100% 0 / 1px 100% no-repeat;
+  filter: drop-shadow(0 .5px 0 rgba(0,0,0,.18));
+}
+html[data-theme="dark"] #view-detail .detail-thumb.on::before { inset: 4.94px; }
+@media (max-width: 768px) { #view-detail .detail-layout { margin: calc(24px + var(--stack-out-768, 22px)) 38.5px 38.5px; flex-direction: column; align-items: stretch; gap: calc(52px + var(--stack-out-768, 16.5px)); } #view-detail .detail-panel { width: 100%; padding: 0; min-height: 0; } #view-detail #detail-panel .dp-tag { margin: 0 auto; } #view-detail .detail-wrap { padding: 11px; } #view-detail .dl-gold { inset: -8.25px; padding: 3.5px; } #view-detail .dl-blue { inset: -16.5px; padding: 3.5px; } }
+@media (max-width: 600px) { #view-detail .detail-layout { margin: calc(24px + var(--stack-out-600, 18px)) 31.5px 31.5px; gap: calc(44px + var(--stack-out-600, 13.5px)); } #view-detail .detail-wrap { padding: 9px; } #view-detail .dl-gold { inset: -6.75px; padding: 2.5px; } #view-detail .dl-blue { inset: -13.5px; padding: 2.5px; } }
+
+/* jersey pages: space between the header and the photo */
+/* phones and touch screens: cards don't react to hover (no flip, lift, tilt or glow) */
+@media (max-width: 768px), (hover: none) {
+  .card:hover { transform: none; box-shadow: none; z-index: auto; }
+  .card.has-back:hover .card-flip { transform: none; }
+  html[data-theme="dark"] .card:hover .card-tilt { scale: none; transform: none; }
+  html[data-theme="dark"] .card:hover::before { opacity: 1; transition: none; }
+  html[data-theme="dark"] .card:hover::after { opacity: 0; transition: none; }
+  html[data-theme="dark"] .card:hover .card-front, html[data-theme="dark"] .card:hover .card-back { box-shadow: inset 1px 1px 0 rgba(255,255,255,.22), inset -1px -1px 0 rgba(120,170,255,.24), inset 0 0 38px rgba(70,135,255,.3); }
+  .card:hover .card-img:not(.skeleton) img.card-img-alt { opacity: 0; }
+}
+/* phones: the MeiGray tag runs as wide as the photo container, outer twill edge to edge */
+@media (max-width: 768px) { html[data-theme="dark"] #view-detail #detail-panel .dp-tag { width: auto; max-width: none; margin: 0 calc(-1 * var(--stack-out-768, 22px)); } }
+@media (max-width: 600px) { html[data-theme="dark"] #view-detail #detail-panel .dp-tag { margin: 0 calc(-1 * var(--stack-out-600, 18px)); } }
+/* phones: the name and number are a third smaller */
+/* mobile name/number are back at full size (no zoom) */
+/* nav trim: 3/4 of the original on web, 2/3 on mobile (rows scale with it) */
+@media (min-width: 769px) { html[data-theme="dark"] header::after { bottom: -6px !important; height: 6px !important; background-size: 100% 3px, 100% 3px !important; } }
+@media (max-width: 768px) { html[data-theme="dark"] header::after { bottom: -5.33px !important; height: 5.33px !important; background-size: 100% 2.67px, 100% 2.67px !important; } }
+/* mobile: the space at the bottom of the pages is halved */
+@media (max-width: 768px) { #view-detail { padding-bottom: 24px; } #view-detail .detail-layout { margin-bottom: 19.25px; } #view-gallery { padding-bottom: 12px; } .gallery-contact { padding-top: 32px; margin-bottom: 6px; } }
+@media (max-width: 600px) { #view-detail .detail-layout { margin-bottom: 15.75px; } }
+/* web: the gap from the nav to the grid is 3/4 of what it was (48px -> 36px) */
+@media (min-width: 769px) { #view-gallery { padding-top: calc(var(--top) + 36px); } }
+/* grid: double the space under the last row of cards (web 24px -> 48px; mobile 12px -> 24px) */
+#view-gallery { padding-bottom: 48px; }
+@media (max-width: 768px) { #view-gallery { padding-bottom: 24px; } }
+/* mobile: the number and the MeiGray tag are exactly as wide as the twill stack round the photo */
+@media (max-width: 768px) {
+  html[data-theme="dark"] #view-detail #detail-panel > div.dp-num svg { max-width: none !important; width: calc(100% + 2 * var(--stack-out-768, 22px)); margin: 0 calc(-1 * var(--stack-out-768, 22px)) !important; flex: none; }
+  html[data-theme="dark"] #view-detail #detail-panel .dp-tag { margin: 0 calc(-1 * var(--stack-out-768, 22px)); }
+}
+@media (max-width: 600px) {
+  html[data-theme="dark"] #view-detail #detail-panel > div.dp-num svg { width: calc(100% + 2 * var(--stack-out-600, 18px)); margin: 0 calc(-1 * var(--stack-out-600, 18px)) !important; }
+  html[data-theme="dark"] #view-detail #detail-panel .dp-tag { margin: 0 calc(-1 * var(--stack-out-600, 18px)); }
+}
+/* mobile: the name plate hugs its lettering (centred even if it is wider than the column) */
+@media (max-width: 768px) {
+  html[data-theme="dark"] #view-detail #detail-panel > div.dp-name.dp-name-tw { align-self: flex-start; position: relative; left: 50%; transform: translateX(-50%); width: fit-content; max-width: none !important; margin-left: 0; margin-right: 0; }
+  html[data-theme="dark"] #view-detail #detail-panel > div.dp-name.dp-name-tw svg { max-width: none !important; }
+}
+/* phones and touch screens: flatten the cards. No 3D flip means no per-card GPU layers, hidden back faces or perspective, so fast scrolling doesn't run the browser out of memory */
+@media (max-width: 768px), (hover: none) {
+  html[data-theme="dark"] .card-tilt, html[data-theme="dark"] .card-flip { perspective: none; transform-style: flat; -webkit-transform-style: flat; will-change: auto; transition: none; transform: none; }
+  html[data-theme="dark"] .card-back, html[data-theme="dark"] .card-edge { display: none !important; }
+  html[data-theme="dark"] .card-face, html[data-theme="dark"] .card-face *, html[data-theme="dark"] .card-face::before, html[data-theme="dark"] .card-face::after { -webkit-backface-visibility: visible; backface-visibility: visible; }
+  html[data-theme="dark"] .card-front { transform: none; }
+  html[data-theme="dark"] .card::after { display: none; }
+  html[data-theme="dark"] .card-img.skeleton { animation: none; }
+}
+/* phones: a lighter blur on the nav keeps scrolling smooth */
+@media (max-width: 768px) { html[data-theme="dark"] header { -webkit-backdrop-filter: blur(12px) saturate(1.6); backdrop-filter: blur(12px) saturate(1.6); } }
+/* photo prev/next: white arrow on a 30% black glass circle, half on the photo and half off; hidden where there is no further photo */
+html[data-theme="dark"] #view-detail .dm-nav { position: absolute; top: 50%; z-index: 4; width: 25px; height: 25px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #fff; cursor: pointer; border: 1px solid rgba(255,255,255,.18); background: linear-gradient(180deg, rgba(0,0,0,.56) 0%, rgba(0,0,0,.36) 100%); box-shadow: 0 1px 3px rgba(0,0,0,.2), 0 0 0 .5px rgba(0,0,0,.08); -webkit-tap-highlight-color: transparent; }
+html[data-theme="dark"] #view-detail .dm-nav[hidden] { display: none; }
+html[data-theme="dark"] #view-detail .dm-nav svg { display: block; width: 12px; height: 12px; }
+html[data-theme="dark"] #view-detail .dm-prev { left: 0; transform: translate(-50%, -50%); }
+html[data-theme="dark"] #view-detail .dm-next { right: 0; --dx: 50%; transform: translate(50%, -50%); }
+html[data-theme="dark"] #view-detail .dm-nav:hover { background: linear-gradient(180deg, rgba(0,0,0,.64) 0%, rgba(0,0,0,.44) 100%); }
+html[data-theme="dark"] #view-detail .dm-nav:active { transform: translate(var(--dx, -50%), -50%) scale(.94); }
+/* back button: 50% larger, its left edge on the outermost twill layer of the stack */
+html[data-theme="dark"] .hdr-back { width: 31px; height: 31px; left: var(--back-left, max(48px, calc(50% - 582px))); }
+html[data-theme="dark"] .hdr-back-chevron { height: 11px; }
+html[data-theme="dark"] .hdr-back-chevron svg { width: 13.3px; height: 11.1px; }
+/* one column: the spotlight on the name plate is much softer */
+@media (max-width: 768px) { #view-detail .dl.dl-patch::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: rgba(2,6,18,.62); } }
+/* maximise icon on the main photo, and the full-screen viewer */
+html[data-theme="dark"] #view-detail .dm-max { position: absolute; right: 10px; bottom: 10px; z-index: 4; width: 25px; height: 25px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #fff; cursor: pointer; border: 1px solid rgba(255,255,255,.18); background: linear-gradient(180deg, rgba(0,0,0,.56) 0%, rgba(0,0,0,.36) 100%); box-shadow: 0 1px 3px rgba(0,0,0,.2), 0 0 0 .5px rgba(0,0,0,.08); -webkit-tap-highlight-color: transparent; }
+html[data-theme="dark"] #view-detail .dm-max:hover { background: linear-gradient(180deg, rgba(0,0,0,.64) 0%, rgba(0,0,0,.44) 100%); }
+html[data-theme="dark"] #view-detail .dm-max svg { display: block; width: 12px; height: 12px; }
+.lightbox { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.94); }
+.lightbox.on { display: flex; }
+.lightbox > img { width: min(85vw, calc(85vh * var(--ar, 1.3333))); aspect-ratio: var(--ar, 1.3333); height: auto; object-fit: contain; display: block; border-radius: 2px; box-shadow: 0 10px 40px rgba(0,0,0,.5); } /* always the same 85% letterbox, whichever size file is showing (--ar is set from the photo) */
+.lb-btn { position: absolute; width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border: none; border-radius: 50%; background: none; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lb-btn[hidden] { display: none; }
+.lb-btn svg { display: block; width: 20px; height: 20px; }
+.lb-btn:hover { background: rgba(255,255,255,.14); }
+.lb-close { top: 16px; right: 16px; }
+.lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+html.lb-open, html.lb-open body { overflow: hidden; }
+@media (max-width: 768px) { .lb-prev { left: 6px; } .lb-next { right: 6px; } .lb-close { top: 10px; right: 10px; } }
+/* phones: smooth scrolling on jersey pages. Fixed-attachment backgrounds repaint on every scroll frame on iOS, and the stitched SVG lettering is expensive to redraw, so lighting is attached to each element and the heavy pieces are rasterised once and just composited while scrolling */
+@media (max-width: 768px), (hover: none) {
+  #view-detail .dl, #view-detail .dl::after { background-attachment: scroll !important; }
+  html[data-theme="dark"] #view-detail #detail-panel .dp-num svg, html[data-theme="dark"] #view-detail #detail-panel .dp-name svg, html[data-theme="dark"] #view-detail #detail-panel .dp-tag, #view-detail .dl, #view-detail .detail-main { will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+}
+/* black scrim + loader while a jersey page is built */
+#page-loader { position: fixed; inset: 0; z-index: 900; display: none; align-items: center; justify-content: center; background: #000; opacity: 1; transition: opacity .4s ease; touch-action: none; }
+#page-loader.on { display: flex; }
+#page-loader.out { opacity: 0; pointer-events: none; }
+.pl-spin { width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.16); border-top-color: rgba(255,255,255,.75); animation: plFade .3s .3s both, plSpin .8s linear infinite; }
+@keyframes plSpin { to { transform: rotate(360deg); } }
+@keyframes plFade { from { opacity: 0; } to { opacity: 1; } }
+/* photo controls: previous / next / full screen sit together in one row in the bottom-right corner of the photo */
+html[data-theme="dark"] #view-detail .dm-ctrls { position: absolute; right: 10px; bottom: 10px; z-index: 4; display: flex; flex-direction: row; align-items: center; gap: 6px; }
+html[data-theme="dark"] #view-detail .dm-ctrls .dm-nav, html[data-theme="dark"] #view-detail .dm-ctrls .dm-max { position: static; left: auto; right: auto; top: auto; bottom: auto; transform: none; flex: none; }
+html[data-theme="dark"] #view-detail .dm-ctrls .dm-nav:active, html[data-theme="dark"] #view-detail .dm-ctrls .dm-max:active { transform: scale(.94); }
+/* previous / next jersey above the name and number: the nav bar's own button style, one on each side */
+html[data-theme="dark"] #view-detail .dp-jnav { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 330px; margin: 0 auto; }
+html[data-theme="dark"] #view-detail .dp-jnav .hdr-filter { display: inline-flex !important; align-items: center; gap: 7px; flex: none; position: static; font-size: 12px; }
+html[data-theme="dark"] #view-detail .dp-jnav .hdr-filter svg { display: block; flex: none; }
+@media (max-width: 768px) { html[data-theme="dark"] #view-detail .dp-jnav { max-width: none; margin: 22px 38.5px -10px; width: auto; } }
+@media (max-width: 600px) { html[data-theme="dark"] #view-detail .dp-jnav { margin: 18px 31.5px -8px; } }
+/* on jersey pages the style dropdown stays hidden until the S key is pressed */
+#style-select { display: none !important; }
+html.show-style #style-select { display: block !important; }
+/* on the home grid the style dropdown is always visible (as before; phones still hide it there); only the jersey pages wait for S */
+@media (min-width: 769px) { .hdr-left:not(.detail) ~ .hdr-right #style-select { display: block !important; } }
+/* previous / next jersey: in the nav bar (after the style dropdown) on wider screens, above the image container in the single-column layout */
+.hdr-filter.jn-hdr { display: none; }
+@media (min-width: 769px) {
+  .hdr-left.detail ~ .hdr-right .hdr-filter.jn-hdr { display: inline-flex !important; align-items: center; gap: 7px; font-size: 12px; flex: none; }
+  .hdr-left.detail ~ .hdr-right .hdr-filter.jn-hdr svg { display: block; flex: none; }
+  html[data-theme="dark"] #view-detail .dp-jnav { display: none !important; }
+}
+@media (min-width: 769px) and (max-width: 1100px) { .hdr-left.detail ~ .hdr-right .hdr-filter.jn-hdr span { display: none; } }
+/* back button: an arrow with the word "All" */
+html[data-theme="dark"] .hdr-back { width: auto; min-width: 31px; padding: 0 14px 0 11px; gap: 6px; border-radius: 999px; font-size: 12px; }
+html[data-theme="dark"] .hdr-back-label { display: block; line-height: 1; }
+/* detail-page buttons use the home page's button metrics (the home page's pills are the reference): 10px type, .5px tracking, 7px 13px padding, 9px gaps */
+html[data-theme="dark"] .hdr-back { width: auto; height: auto; min-width: 0; padding: 7px 13px; gap: 6px; font-size: 10px; letter-spacing: .5px; line-height: 10px; }
+html[data-theme="dark"] .hdr-back-chevron { height: 10px; }
+html[data-theme="dark"] .hdr-back-chevron svg { width: 12px; height: 10px; }
+@media (min-width: 769px) { .hdr-left.detail ~ .hdr-right .hdr-filter.jn-hdr { font-size: 10px; gap: 6px; } }
+.hdr-filter.jn-hdr svg, html[data-theme="dark"] #view-detail .dp-jnav .hdr-filter svg { width: 12px; height: 10px; }
+html[data-theme="dark"] #view-detail .dp-jnav .hdr-filter { font-size: 10px; gap: 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-top">
+    <div class="hdr-left">
+      <img class="logo" id="logo" src="images/Frame 1 color.png" alt="Canucks Jerseys">
+      <button class="hdr-back" id="btn-back" aria-label="Back to all jerseys" title="Back to all jerseys"><span class="hdr-back-chevron"><svg viewBox="0 0 12 10" width="12" height="10" aria-hidden="true"><path d="M11.2 5H1.4M5.2 1L1.2 5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hdr-back-label">All</span></button>
+    </div>
+    <div class="hdr-filters">
+      <button class="hdr-filter active" data-filter="all">All</button>
+      <button class="hdr-filter" data-filter="canucks">Canucks</button>
+      <button class="hdr-filter" data-filter="canada">Canada</button>
+      <button class="hdr-filter" data-filter="other">Other</button>
+      <button class="hdr-filter hdr-filter-sale" data-filter="sale">For Sale</button>
+      <select class="hdr-filter-select" id="filter-select">
+        <option value="all">All</option>
+        <option value="canucks">Canucks</option>
+        <option value="canada">Canada</option>
+        <option value="other">Other</option>
+        <option value="sale">For Sale</option>
+      </select>
+    </div>
+    <div class="hdr-right">
+      <select id="style-select" class="hdr-sort" aria-label="Style"></select>
+      <button type="button" class="hdr-filter jn-btn jn-hdr" data-dir="-1" aria-label="Previous jersey"><svg viewBox="0 0 12 10" width="13" height="11" aria-hidden="true"><path d="M11.2 5H1.4M5.2 1L1.2 5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Previous</span></button><button type="button" class="hdr-filter jn-btn jn-hdr" data-dir="1" aria-label="Next jersey"><span>Next</span><svg viewBox="0 0 12 10" width="13" height="11" aria-hidden="true"><path d="M0.8 5H10.6M6.8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <select id="sort-select" class="hdr-sort">
+        <option value="default" selected>Default</option>
+        <option value="newest">Newest</option>
+        <option value="oldest">Oldest</option>
+        <option value="player">Player</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main class="view on" id="view-gallery">
+  <div class="grid" id="grid"></div>
+</main>
+
+<main class="view" id="view-detail">
+  <div class="dp-jnav dp-jnav-top"><button type="button" class="hdr-filter jn-btn" data-dir="-1" aria-label="Previous jersey"><svg viewBox="0 0 12 10" width="13" height="11" aria-hidden="true"><path d="M11.2 5H1.4M5.2 1L1.2 5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Previous</span></button><button type="button" class="hdr-filter jn-btn" data-dir="1" aria-label="Next jersey"><span>Next</span><svg viewBox="0 0 12 10" width="13" height="11" aria-hidden="true"><path d="M0.8 5H10.6M6.8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="detail-layout">
+    <div class="detail-wrap">
+      <i class="dl dl-blue"></i><i class="dl dl-gold"></i><i class="dl dl-white"></i>
+      <div class="detail-imgs" id="detail-imgs"></div>
+    </div>
+    <div class="detail-panel" id="detail-panel"></div>
+  </div>
+</main>
+
+<script>
+var ph = function(c) { return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="' + c + '"/></svg>'); };
+var fillColors = ['#edebe7', '#d6cfc7', '#c9ddd4', '#e8d6c3'];
+var fillImgs = fillColors.map(ph);
+
+/* the inventory is the Google Sheet (columns A-M): a snapshot paints first, the live sheet replaces it when it arrives; the admin's saved order decides the default sort */
+var GALLERY_ORDER_IDS = typeof GALLERY_ORDER !== 'undefined' ? GALLERY_ORDER : [];
+var S = { products: applyOrder(rowsToProducts(SNAPSHOT_ROWS), GALLERY_ORDER_IDS), view: 'gallery', sort: 'default', filter: 'all' };
+
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function latestYear(p) {
+  var years = String(p.year || '').match(/\d{4}/g);
+  if (!years) return null;
+  return Math.max.apply(null, years.map(Number));
+}
+
+function firstYear(p) {
+  var years = String(p.year || '').match(/\d{4}/g);
+  if (!years) return null;
+  return Math.min.apply(null, years.map(Number));
+}
+
+function playerName(p) {
+  var parts = String(p.player || '').trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return { first: '', last: '' };
+  var last = parts[parts.length - 1];
+  var first = parts.slice(0, -1).join(' ');
+  return { first: first, last: last };
+}
+
+/* the jersey-specific styles (and Canada) are only offered on jersey pages, not on the home page */
+var HOME_STYLES = ['orca', 'rink', 'skate', 'current'];
+function syncStyleOptions() {
+  var sel = document.getElementById('style-select'); if (!sel) return;
+  /* Canada is offered on the home page only while the Canada filter is on, and Other only while the Other or For Sale filter is on (both are always in the full picker on jersey pages) */
+  var keys = S.view === 'detail' ? Object.keys(STYLES) : (S.filter === 'canada' ? ['orca', 'rink', 'canada', 'skate', 'current'] : (S.filter === 'other' || S.filter === 'sale') ? ['orca', 'rink', 'other', 'skate', 'current'] : HOME_STYLES);
+  if (sel.options.length === keys.length && Array.prototype.every.call(sel.options, function(o, i) { return o.value === keys[i]; })) { sel.value = STY.key; return; }
+  sel.innerHTML = keys.map(function(k) { return '<option value="' + k + '">' + STYLES[k].label + '</option>'; }).join('');
+  sel.value = STY.key;
+}
+function show(name) {
+  S.view = name;
+  document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('on'); });
+  document.getElementById('view-' + name).classList.add('on');
+  var og = name === 'gallery';
+  document.querySelector('.hdr-left').classList.toggle('detail', !og);
+  /* the home page is always Orca (Canada while the Canada filter is on), however it's reached */
+  if (og && typeof applyStyle === 'function') { var homeStyle = S.filter === 'canada' ? 'canada' : (S.filter === 'other' || S.filter === 'sale') ? 'other' : 'orca'; if (STY.key !== homeStyle) applyStyle(homeStyle); }
+  syncStyleOptions();
+  alignBack();
+  window.scrollTo(0,0);
+}
+/* the back button's left edge sits on the outermost twill layer round the photo (whichever layers this style shows) */
+function alignBack() {
+  var rs = document.documentElement.style;
+  if (S.view !== 'detail') { rs.removeProperty('--back-left'); return; }
+  rs.removeProperty('--back-left');
+  var left = Infinity;
+  document.querySelectorAll('#view-detail .detail-wrap > .dl-blue, #view-detail .detail-wrap > .dl-gold, #view-detail .detail-wrap > .dl-white').forEach(function(e) {
+    if (getComputedStyle(e).display === 'none') return;
+    left = Math.min(left, e.getBoundingClientRect().left);
+  });
+  if (isFinite(left)) rs.setProperty('--back-left', Math.max(0, left).toFixed(1) + 'px');
+}
+window.addEventListener('resize', function() { alignBack(); if (S.view === 'detail') { cancelAnimationFrame(window.__nnRaf); window.__nnRaf = requestAnimationFrame(fitName); } });
+
+function renderGallery() {
+  var g = document.getElementById('grid');
+  var list = S.products.filter(function(p) { return p.status !== 'Draft'; });
+  if (S.filter !== 'all') {
+    list = list.filter(function(p) {
+      return S.filter === 'sale' ? !!p.onSale : p.category === S.filter; /* Team column; For Sale = State "Sell" (column U) */
+    });
+  }
+  if (S.sort === 'newest' || S.sort === 'oldest') {
+    list = list.slice().sort(function(a, b) {
+      var ya = firstYear(a), yb = firstYear(b);
+      if (ya === null && yb === null) return 0;
+      if (ya === null) return 1;
+      if (yb === null) return -1;
+      return S.sort === 'newest' ? yb - ya : ya - yb;
+    });
+  } else if (S.sort === 'player') {
+    list = list.slice().sort(function(a, b) {
+      var na = playerName(a), nb = playerName(b);
+      if (!na.last && !nb.last) return 0;
+      if (!na.last) return 1;
+      if (!nb.last) return -1;
+      var c = na.last.localeCompare(nb.last);
+      if (c !== 0) return c;
+      c = na.first.localeCompare(nb.first);
+      if (c !== 0) return c;
+      var ya = latestYear(a), yb = latestYear(b);
+      if (ya === null && yb === null) return 0;
+      if (ya === null) return 1;
+      if (yb === null) return -1;
+      return ya - yb;
+    });
+  }
+  if (!list.length) { g.innerHTML = '<div class="empty"><div class="empty-hed">Nothing here yet.</div></div>'; return; }
+  var sale = S.filter === 'sale';
+  g.innerHTML = list.map(function(p, i) {
+    /* card photos are the small sizes (the browser picks 360 / 800 / 1200 / 1800px by card width and screen density); the full file only loads in the lightbox */
+    var GRID_SIZES = '(max-width: 600px) 100vw, (max-width: 924px) 50vw, (max-width: 1180px) 33vw, 25vw';
+    var cardImg = function(src, cls) {
+      var set = photoSrcset(src, ['th', 'sm', 'md', 'lg']);
+      return '<img' + (cls ? ' class="' + cls + '"' : '') + ' loading="lazy" decoding="async" src="' + photoSize(src, 'sm') + '"' + (set ? ' srcset="' + set + '" sizes="' + GRID_SIZES + '"' : '') + ' alt="' + esc(p.player) + '">';
+    };
+    var img = (p.images && p.images.length) ? p.images[0] : fillImgs[0];
+    var img2 = (p.images && p.images.length > 1) ? p.images[1] : null;
+    var sub  = [p.manufacturer, p.year].filter(Boolean).join(' · ');
+    var info = (p.team   ? '<div class="card-team">'   + esc(p.team)        + '</div>' : '') +
+      '<div class="card-title">' + esc(shownTitle(p.title) || '—') + '</div>' +
+      (p.player ? '<div class="card-player">' + esc(p.player)      + '</div>' : '') +
+      (sub      ? '<div class="card-sub">'    + esc(sub)           + '</div>' : '');
+    return '<div class="card' + (img2 ? ' has-back' : '') + '" data-id="' + esc(p.id) + '" tabindex="0" role="button" style="animation-delay:' + (i * 40) + 'ms">' +
+      '<div class="card-tilt"><div class="card-flip"><div class="card-face card-front">' +
+      '<div class="card-img skeleton">' + cardImg(img) + '</div><div class="card-info">' + info +
+      '</div></div>' +
+      (img2 ? '<div class="card-face card-back"><div class="card-img">' + cardImg(img2, 'loaded') + '</div><div class="card-info" aria-hidden="true">' + info + '</div></div>' : '') +
+      '<i class="card-edge e-l"></i><i class="card-edge e-r"></i><i class="card-edge e-t"></i><i class="card-edge e-b"></i>' +
+      '</div></div></div>';
+  }).join('');
+  g.querySelectorAll('.card').forEach(function(c) {
+    c.addEventListener('click', function(e) { if (e.target.closest('.card-cta')) return; openDetail(c.dataset.id); });
+    c.addEventListener('keydown', function(e) { if (e.target.closest('.card-cta')) return; if (e.key==='Enter'||e.key===' ') { e.preventDefault(); openDetail(c.dataset.id); } });
+  });
+  g.querySelectorAll('.card').forEach(function(card) {
+    var img = card.querySelector('.card-img img:not(.card-img-alt)');
+    var reveal = function() {
+      if (img) img.classList.add('loaded');
+      card.querySelector('.card-img').classList.remove('skeleton');
+      card.classList.add('loaded');
+    };
+    if (!img || img.complete) reveal();
+    else { img.addEventListener('load', reveal); img.addEventListener('error', reveal); }
+  });
+}
+
+/* the year is listed under the title, so the title doesn't repeat it */
+function shownTitle(t) { return String(t || '').trim(); } /* titles are shown exactly as they are in the sheet */
+/* the tag's title also drops the Home / Away / Alt designation */
+function tagTitle(t) { return shownTitle(t); }
+/* the style a jersey's page opens in, from the sheet's Team and Style (name) columns */
+function jerseyStyle(p) {
+  var t = String(p.title || '').toLowerCase(), team = String(p.team || ''), yr = firstYear(p) || 0;
+  if (/knicks/i.test(team)) return /statement/.test(t) ? 'knicksstatement' : 'knicks'; /* Icon and Association = Knicks */
+  if (/montreal|canadiens/i.test(team)) return 'montreal';
+  if (/blasty/.test(t)) return 'blasty';
+  if (/flames/i.test(team)) return 'flames';
+  if (/millionaires/.test(t)) return 'millionaires';
+  if (/flying v/.test(t)) return 'flyingv';
+  if (/reverse retro/.test(t)) return 'rr';
+  if (/canada/i.test(team) || /olympics/.test(t)) return 'canada';
+  if (/modern skate/.test(t)) return 'mskate';
+  if (/throwback skate/.test(t)) return 'throwbackskate';
+  if (/skate/.test(t)) return 'skate';
+  if (/orca/.test(t) && /gradient/.test(t)) return 'orcagradient';
+  if (/40th anniversary/.test(t)) return 'rink'; /* the 40th Anniversary jersey is plain Stick-in-Rink */
+  if (/stick (in|and) rink/.test(t)) return yr >= 2010 ? 'modernrink' : 'rink'; /* the Reebok / Adidas-era ones are Modern Stick in Rink */
+  if (/orca/.test(t)) return 'orca';
+  if (/modern/.test(t)) return 'current';
+  if (/wordmark/.test(t) && yr && yr < 2010) return 'orca'; /* the 2007 Wordmark is the Orca look */
+  return 'current';
+}
+/* Knicks jerseys get an NBA jersey tag in place of the Mei Grey tag: size where the "52" is, team and title in the top box, year / brand / model / type in the second box, patches and notes in the white box */
+var NBA_LOGO_SVG = '<svg viewBox="0 0 205 400" aria-hidden="true"><defs><clipPath id="nbaClip"><rect width="205" height="400" rx="46"/></clipPath></defs><g clip-path="url(#nbaClip)"><rect width="205" height="400" fill="#1d428a"/><path d="M104 0H205V400H112C132 300 116 140 104 0Z" fill="#c8102e"/></g><g fill="#fff"><ellipse cx="122" cy="44" rx="23" ry="27"/><path d="M98 66C72 70 54 86 46 112L30 172L38 198C56 162 68 134 82 116C94 154 96 192 84 234C68 278 46 302 38 324C54 324 72 308 90 292C106 278 124 264 142 264L150 322C148 348 142 368 146 376C160 370 170 342 174 320C178 296 170 276 162 254C152 224 148 196 150 170C154 142 152 112 142 86C136 68 120 60 98 66Z"/><path d="M142 86C152 122 160 160 168 190L182 186C172 150 162 112 152 82Z"/><circle cx="174" cy="220" r="30"/></g><text x="102" y="392" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="800" font-size="74" letter-spacing="-3" fill="#fff" stroke="#fff" stroke-width="1.5">NBA</text></svg>';
+var NIKE_SVG = '<svg viewBox="20 195 560 215" aria-hidden="true"><path d="M98 212C60 255 25 310 38 355C55 400 110 400 165 380C280 340 420 270 570 204C440 238 300 268 160 314C118 314 85 290 85 255C85 240 90 226 98 212Z" fill="#fff"/></svg>';
+/* the real logo files win when they are in the project (images/nba-logo.svg|png, images/nike-logo.svg|png); the SVG drawings above are the fallback */
+function logoImg(base, fallbackSvg) {
+  var tries = [base + '.svg', base + '.png'];
+  return '<img alt="" src="' + tries[0] + '" onerror="if(this.src.indexOf(\'.svg\')>-1){this.src=\'' + tries[1] + '\'}else{this.outerHTML=window.NBA_FALLBACK[\'' + base + '\']}">';
+}
+window.NBA_FALLBACK = { 'images/nba-logo': NBA_LOGO_SVG, 'images/nike-logo': NIKE_SVG };
+function nbaTagHtml(p, o) {
+  var size = String(p.size || '').replace(/Goalie Cut/i, 'GC').replace(/^(\d+)\s*G$/i, '$1 GC');
+  var hand = [o.patches.length ? 'Patches: ' + o.patches.join(', ') : '', p.notes ? 'Notes: ' + p.notes : ''].filter(Boolean);
+  return '<div class="dp-tag-nba">' +
+    '<div class="dp-tag-nba-logo">' + logoImg('images/nba-logo') + '<span class="dp-tag-nba-vert">AUTHENTICS</span></div>' +
+    '<div class="dp-tag-nba-size">' + esc(size) + '</div>' +
+    '<div class="dp-tag-nba-info"><div class="dp-tag-nba-top">' + (p.team ? '<div class="dp-tag-nba-team">' + esc(p.team) + '</div>' : '') + '<div class="dp-tag-nba-title">' + esc([tagTitle(p.title || ''), o.type, o.meta].filter(Boolean).join(' · ')) + '</div></div>' +
+      '<div class="dp-tag-nba-second"><span class="dp-tag-nba-bars"><i></i><i></i></span><div class="dp-tag-nba-code" role="text" aria-label="KNICKSIN5">' + 'KNICKSIN5'.split('').map(function(c) { return '<span>' + c + '</span>'; }).join('') + '</div></div></div>' +
+    '<div class="dp-tag-nba-nike">' + logoImg('images/nike-logo') + '</div>' +
+    '<div class="dp-tag-nba-len"><span class="dp-tag-nba-vert">LENGTH +2</span></div>' +
+    '<div class="dp-tag-nba-hand">' + hand.map(function(h) { return '<div>' + esc(h) + '</div>'; }).join('') + '</div>' +
+  '</div>';
+}
+function nameHtml(n) {
+  return '<div class="dp-name dp-name-tw" data-t="' + esc(n) + '"><i class="dl dl-patch"></i><div class="nt"></div></div>';
+}
+/* full-screen photo viewer: the photo letterboxed at 85% on a semi-opaque black, close top right, arrows mid-left / mid-right where there is another photo */
+var LB = { imgs: [], go: null, get: null, el: null, i: 0, tok: 0 };
+function lightboxShow(i) {
+  var el = LB.el, img = el.querySelector('img'); LB.i = i;
+  /* the 1800px photo (already loaded on the page) shows at once; the full-size file replaces it as soon as it has downloaded */
+  var full = LB.imgs[i], quick = photoSize(full, 'lg'), tok = ++LB.tok;
+  img.onload = function() { if (img.naturalWidth) img.style.setProperty('--ar', (img.naturalWidth / img.naturalHeight).toFixed(4)); };
+  img.src = quick;
+  if (quick !== full) {
+    var big = new Image();
+    big.onload = function() { if (LB.tok === tok) img.src = full; };
+    big.src = full;
+  }
+  var multi = LB.imgs.length > 1;
+  el.querySelector('.lb-prev').hidden = !multi; el.querySelector('.lb-next').hidden = !multi;
+  if (LB.go) LB.go(i); /* keep the page's photo and thumbnails in step */
+}
+function closeLightbox() {
+  if (!LB.el || !LB.el.classList.contains('on')) return;
+  LB.el.classList.remove('on'); document.documentElement.classList.remove('lb-open');
+}
+function openLightbox(i) {
+  if (!LB.el) {
+    var el = document.createElement('div'); el.className = 'lightbox'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Photo viewer');
+    var chev = function(d) { return '<svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
+    el.innerHTML = '<img alt=""><button type="button" class="lb-btn lb-close" aria-label="Close">' + chev('M3.5 3.5l9 9M12.5 3.5l-9 9') + '</button><button type="button" class="lb-btn lb-prev" aria-label="Previous photo">' + chev('M10 3L5 8l5 5') + '</button><button type="button" class="lb-btn lb-next" aria-label="Next photo">' + chev('M6 3l5 5-5 5') + '</button>';
+    el.addEventListener('click', function(e) {
+      if (e.target.closest('.lb-close') || e.target === el) closeLightbox();
+      else if (e.target.closest('.lb-prev')) lightboxShow((LB.i - 1 + LB.imgs.length) % LB.imgs.length);
+      else if (e.target.closest('.lb-next')) lightboxShow((LB.i + 1) % LB.imgs.length);
+    });
+    document.addEventListener('keydown', function(e) {
+      if (!el.classList.contains('on')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && LB.imgs.length > 1) lightboxShow((LB.i + (e.key === 'ArrowRight' ? 1 : -1) + LB.imgs.length) % LB.imgs.length);
+    });
+    document.body.appendChild(el); LB.el = el;
+  }
+  LB.el.classList.add('on'); document.documentElement.classList.add('lb-open');
+  lightboxShow(i);
+}
+
+/* jersey pages open behind a black scrim with a small loader. Everything (fonts, photos, stitched name and number) is built and painted first, then the scrim fades away */
+var LOAD = { n: 0, el: null, timer: 0 };
+function pageLoadStart() {
+  if (!LOAD.el) {
+    var el = document.createElement('div'); el.id = 'page-loader'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = '<div class="pl-spin"></div>';
+    document.body.appendChild(el); LOAD.el = el;
+  }
+  clearTimeout(LOAD.timer);
+  LOAD.el.classList.remove('out'); LOAD.el.classList.add('on');
+  return ++LOAD.n;
+}
+function pageLoadEnd(tok) {
+  if (tok !== LOAD.n || !LOAD.el) return;
+  LOAD.el.classList.add('out');
+  LOAD.timer = setTimeout(function() { if (tok === LOAD.n) LOAD.el.classList.remove('on', 'out'); }, 450);
+}
+function pageLoadReady(tok, di) {
+  var frame = function() { return new Promise(function(r) { requestAnimationFrame(function() { requestAnimationFrame(r); }); }); };
+  var pause = function(ms) { return new Promise(function(r) { setTimeout(r, ms); }); };
+  var waits = [].map.call(di.querySelectorAll('img'), function(img) { return img.decode ? img.decode().catch(function() {}) : Promise.resolve(); });
+  if (document.fonts && document.fonts.load) waits.push(document.fonts.load('100px ' + STY.font).catch(function() {}));
+  if (document.fonts && document.fonts.ready) waits.push(document.fonts.ready.catch(function() {}));
+  /* never keep the page hidden for more than a few seconds */
+  return Promise.race([Promise.all(waits), pause(6000)]).then(function() {
+    if (tok !== LOAD.n) return;
+    tightenNumber(); fitName(); alignBack();
+    return frame();
+  }).then(function() {
+    if (tok !== LOAD.n) return;
+    /* scroll through the whole page behind the scrim so every part of it is painted before it is shown */
+    var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight), step = Math.max(200, innerHeight * .8);
+    var chain = Promise.resolve();
+    for (var y = step; y < h + step; y += step) (function(yy) { chain = chain.then(function() { if (tok !== LOAD.n) return; window.scrollTo(0, yy); return frame(); }); })(y);
+    return chain.then(function() { if (tok !== LOAD.n) return; window.scrollTo(0, 0); return frame(); });
+  }).then(function() { pageLoadEnd(tok); });
+}
+
+/* previous / next jersey through the default order (the grid's Default sort); the last wraps to the first and the first to the last */
+function stepJersey(dir) {
+  var list = S.products.filter(function(x) { return x.status !== 'Draft'; });
+  if (list.length < 2) return;
+  var i = 0; list.forEach(function(x, k) { if (x.id === S.curId) i = k; });
+  openDetail(list[(i + dir + list.length) % list.length].id);
+}
+/* the listing page photo: 1200px on phones, 1800px on larger or sharper screens (the full-size file is only for the lightbox) */
+var DETAIL_SIZES = '(max-width: 768px) 100vw, 62vw';
+function mainSet(src) {
+  var set = photoSrcset(src, ['md', 'lg']);
+  return set ? ' srcset="' + set + '" sizes="' + DETAIL_SIZES + '"' : '';
+}
+function openDetail(id, skipPush) {
+  var p = S.products.filter(function(x) { return x.id === id; })[0];
+  if (!p) return;
+  var loadTok = pageLoadStart();
+  if (!skipPush) history.pushState({ id: id }, '', '#' + encodeURIComponent(id));
+  var want = jerseyStyle(p);
+  if (want && STYLES[want] && STY.key !== want) applyStyle(want);
+  var imgs = (p.images && p.images.length) ? p.images : fillImgs;
+  var di = document.getElementById('detail-imgs');
+  var navBtn = function(dir) { return '<button type="button" class="dm-nav dm-' + dir + '" aria-label="' + (dir === 'prev' ? 'Previous' : 'Next') + ' photo"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="' + (dir === 'prev' ? 'M10 3L5 8l5 5' : 'M6 3l5 5-5 5') + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'; };
+  di.innerHTML = (imgs.length > 1 ? '<div class="detail-thumbs"><div class="detail-thumbs-in">' + imgs.map(function(src, i) {
+      return '<button type="button" class="detail-thumb' + (i === 0 ? ' on' : '') + '" data-i="' + i + '" aria-label="Photo ' + (i + 1) + '"><img decoding="async" src="' + photoSize(src, 'th') + '" alt=""></button>';
+    }).join('') + '</div></div>' : '') +
+    '<div class="detail-main"><img decoding="async" src="' + photoSize(imgs[0], 'lg') + '"' + mainSet(imgs[0]) + ' alt="' + esc(p.player) + '"><div class="dm-ctrls">' + (imgs.length > 1 ? navBtn('prev') + navBtn('next') : '') + '<button type="button" class="dm-max" aria-label="View full screen"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5L9 7M2.5 13.5L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>';
+  var cur = 0, thumbs = di.querySelectorAll('.detail-thumb'), prevB = di.querySelector('.dm-prev'), nextB = di.querySelector('.dm-next');
+  /* show photo i; the arrows only appear where there is another photo in that direction */
+  var showPhoto = function(i) {
+    cur = i;
+    var mi = di.querySelector('.detail-main img');
+    mi.src = photoSize(imgs[i], 'lg');
+    if (photoSrcset(imgs[i], ['md', 'lg'])) { mi.srcset = photoSrcset(imgs[i], ['md', 'lg']); mi.sizes = DETAIL_SIZES; } else { mi.removeAttribute('srcset'); mi.removeAttribute('sizes'); }
+    thumbs.forEach(function(x, j) { x.classList.toggle('on', j === i); });
+    var strip = di.querySelector('.detail-thumbs-in'), t = thumbs[i];
+    if (strip && t) { var l = t.offsetLeft - strip.offsetLeft; if (l < strip.scrollLeft) strip.scrollLeft = l - 5; else if (l + t.offsetWidth > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = l + t.offsetWidth - strip.clientWidth + 5; }
+  };
+  thumbs.forEach(function(t) { t.addEventListener('click', function() { showPhoto(+t.dataset.i); }); });
+  /* the arrows are always live (when there is more than one photo) and wrap round: past the last photo is the first */
+  if (prevB) prevB.addEventListener('click', function() { showPhoto((cur - 1 + imgs.length) % imgs.length); });
+  if (nextB) nextB.addEventListener('click', function() { showPhoto((cur + 1) % imgs.length); });
+  LB.imgs = imgs; LB.go = showPhoto; LB.get = function() { return cur; };
+  di.querySelector('.dm-max').addEventListener('click', function() { openLightbox(cur); });
+  var patches = p.patches || [];
+  /* the tag drops "On-Ice Authentic" and spells out Team Issued / Game Worn */
+  var tagType = { 'On-Ice Authentic MiC': '', 'Team Issued MiC': 'Team Issued', 'Game Worn': 'Game Worn' };
+  var jt = Object.prototype.hasOwnProperty.call(tagType, p.jerseyType) ? tagType[p.jerseyType] : String(p.jerseyType || '').replace(/\s*MiC$/, '');
+  var sz = p.size ? 'Size ' + String(p.size).replace(/Goalie Cut/i, 'GC').replace(/^(\d+)\s*G$/i, '$1 GC') : '';
+  var madeIn = /MiC$/.test(p.jerseyType || '') ? 'Made in Canada' : '';
+  /* year, brand, model, type, size, Made in Canada, patches and notes all run on one line */
+  var mfr = [p.year, p.manufacturer, p.model, jt, sz, madeIn, patches.length ? 'Patches: ' + patches.join(', ') : '', p.notes ? 'Notes: ' + p.notes : ''].filter(Boolean).join(' · ');
+  var condText = { NWOT: 'New without tags', NWT: 'New with tags' }[p.condition] || p.condition;
+  /* the name patch is the Player column as written (e.g. "H. Sedin") */
+  var lastName = (p.player || '').trim();
+  S.curName = lastName;
+  /* the 40th Anniversary jersey has no name on its page (no name, no name bar) */
+  var nameLine = lastName && !/\b40th anniversary\b/i.test(p.title || '') ? nameHtml(lastName) : '';
+  var numLine = p.number ? '<div class="dp-num" role="img" aria-label="' + esc(p.number) + '" data-n="' + esc(p.number) + '"></div>' : '';
+  /* previous / next jersey sit above the name and number, one each side, in the same default order as the grid (wraps round) */
+  var html = nameLine + numLine + '<div class="dp-tag">' +
+    (p.team   ? '<div class="dp-team">'   + esc(p.team)     + '</div>' : '') +
+    (p.title  ? '<div class="dp-title">'  + esc(tagTitle(p.title)) + '</div>' : '') +
+    (mfr  ? '<div class="dp-meta">'   + esc(mfr)     + '</div>' : '') +
+    '</div>';
+  if (/knicks/i.test(p.team || '')) {
+    var tagStart = html.indexOf('<div class="dp-tag">');
+    html = html.slice(0, tagStart) + nbaTagHtml(p, { patches: patches, meta: [p.year, p.manufacturer, p.model, madeIn].filter(Boolean).join(' · '), type: jt });
+  }
+  document.getElementById('detail-panel').innerHTML = html;
+  S.curId = p.id;
+  show('detail');
+  tightenNumber(); fitName();
+  pageLoadReady(loadTok, di);
+}
+
+/* ---- styles: Orca is the baseline; every other style remaps its colours (and a few structural bits) ---- */
+var STY = { key: 'orca', layers: ['#adafb8', '#b61d31', '#fbfaf4'], font: "'NHL Vancouver'", gap: 39, bold: 0, track: 0, band: 4, nameTwill: false, nameLayers: null };
+function rgb2hsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, h = 0, s = 0, d = mx - mn;
+  if (d) { s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; }
+  return [h, s, l];
+}
+function hsl2rgb(h, s, l) {
+  h = ((h % 360) + 360) % 360 / 360; s = Math.max(0, Math.min(1, s)); l = Math.max(0, Math.min(1, l));
+  var q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+  var f = function(t) { t = (t + 1) % 1; return Math.round(255 * (t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p)); };
+  return s === 0 ? [Math.round(l * 255), Math.round(l * 255), Math.round(l * 255)] : [f(h + 1 / 3), f(h), f(h - 1 / 3)];
+}
+/* which colour family a token belongs to */
+function colourClass(h, s, l) {
+  if (l >= .93 || l <= .025) return 'n';
+  if (s > .4 && h >= 190 && h <= 262) return l < .13 ? 'navy' : 'royal';
+  if (s > .35 && (h <= 16 || h >= 338) && l > .15 && l < .75) return 'red';
+  if (s <= .25 && l >= .3) return 'silver';
+  return 'n';
+}
+/* silver/red/royal/navy -> [h, s, l] for each style; 'ink' is the royal on the paper tag, 'outer' the silver of the bottom twill layer */
+var STYLES = {
+  orca: { label: 'Orca', numGap: 27.3 },
+  rink: {
+    label: 'Stick-in-Rink', layers: ['#f3f3f0', '#2fa30f', '#fbfaf4'], ring: 'g',
+    map: { royal: function(h, s, l) { return [104, s * .9, l]; }, red: function(h, s, l) { return [104, .78, l]; }, silver: function(h, s, l) { return [220, .04, .45 + .55 * l]; } },
+    bgRoyal: false, ink: [104, .75, .36]
+  },
+  canada: {
+    label: 'Canada', layers: ['#0d0e10', '#fbfaf4'], hideMiddle: true, stackOut: 10.5, stackPinned: true,
+    map: { navy: function(h, s, l) { return [355, 1, l < .045 ? l * 2.4 : Math.min(.41, .27 + (l - .05) * 3.6)]; }, royal: function(h, s, l) { return [210, .14, .5 + .5 * l]; }, red: function(h, s, l) { return [355, .95, l]; }, silver: function(h, s, l) { return [36, .62, .18 + .62 * l]; } },
+    outer: function(h, s, l) { return [220, .06, l * .12]; },
+    outerSheen: .35,
+    ctx: {
+      nav: { royal: function(h, s, l) { return [0, 0, l * .045, 4.4]; } },
+      glow: { royal: function(h, s, l) { return [0, 0, 0, 1.6]; } },
+      btn: { royal: function(h, s, l) { return [220, .05, Math.min(.13, l * .32)]; } }
+    },
+    numGap: 13,
+    bgRoyal: function(h, s, l) { return [355, .75, .38 + .4 * l]; }, ink: [355, .9, .42],
+    felt: ['.42', '.29']
+  },
+  skate: {
+    label: 'Skate', layers: ['#fbfaf4', '#d3222c', '#ffe84a'],
+    outer: function(h, s, l) { return [220, .04, .45 + .55 * l]; },
+    top: function(h, s, l) { return l > .6 ? [50, 1, .62 + .03 * l] : [38, .9, l]; },
+    map: { navy: function(h, s, l) { return [220, .05, Math.min(.105, l * 1.15)]; }, royal: function(h, s, l) { return [1, 1, Math.min(.64, l * 1.95), 2.1]; }, red: function(h, s, l) { return [1, 1, Math.max(l, .55)]; }, silver: function(h, s, l) { return [50, 1, .37 + .45 * l]; } },
+    ctx: {
+      mid: { red: function(h, s, l) { return [357, .82, l * .95]; } },
+      btn: { royal: function(h, s, l) { return [220, .05, Math.min(.13, l * .32)]; }, red: function(h, s, l) { return [358, .92, Math.max(l * .88, .43)]; } }
+    },
+    bgRoyal: function(h, s, l) { return [220, .04, Math.min(.8, l), .85]; }, ink: [1, 1, .55]
+  },
+  current: {
+    label: 'Modern', layers: ['#fbfaf4'], font: "'NHL Edge Vancouver'",
+    map: null, base: 'rink'
+  }
+};
+var RINK_MAP = STYLES.rink.map;
+STYLES.current.map = {
+  royal: RINK_MAP.royal, red: RINK_MAP.red, silver: RINK_MAP.silver,
+  navy: function(h, s, l) { return [220, .74, l < .045 ? l * 2 : Math.min(.4, .2 + (l - .05) * 4.2)]; }
+};
+STYLES.current.ink = STYLES.rink.ink; STYLES.current.bgRoyal = false;
+STYLES.current.ctx = {
+  nav: { royal: function(h, s, l) { return [136, 1, Math.min(.5, l * 1.7), 2.2]; } },
+  card: { royal: function(h, s, l) { return [210, .12, .55 + .45 * l]; } },
+  btn: { royal: false },
+  mid: { red: function(h, s, l) { return [217, .62, l * .95]; } }
+};
+STYLES.current.extra = (function() {
+  var g = hsl2rgb(136, 1, .3), gc = 'rgb(' + g.join(',') + ')', sel = 'html[data-theme="dark"] .hdr-filter.hdr-filter-sale';
+  return sel + ', ' + sel + '.active, ' + sel + ':active { color: ' + gc + ' !important; background-color: #f2f5f2 !important; background-image: linear-gradient(180deg, #ffffff 0%, #f1f4f1 45%, #dfe6df 100%) !important; }\n' +
+    sel + ':hover:not(.active) { background-image: linear-gradient(180deg, #ffffff 0%, #f7faf7 45%, #e8eee8 100%) !important; }\n' +
+    sel + '.active, ' + sel + ':active, ' + sel + ':hover:not(.active):active { background-image: linear-gradient(180deg, #d3dad3 0%, #e4e9e4 100%) !important; background-color: #dde3dd !important; }';
+})();
+/* Stick-in-Rink is Current's colour treatment with the original NHL Vancouver lettering */
+STYLES.rink = Object.assign({}, STYLES.current, { label: 'Stick-in-Rink', layers: ['#fbfaf4'], font: undefined });
+/* ...with a warmer, less cold green */
+/* Stick-in-Rink green: the deep emerald jersey green (about #008054) */
+STYLES.rink.ctx = Object.assign({}, STYLES.current.ctx, { nav: { royal: function(h, s, l) { return [113, 1, Math.min(.36, l * 1.05), 2.5]; } } });
+STYLES.rink.map = Object.assign({}, STYLES.current.map, { royal: function(h, s, l) { return [159, 1, l]; }, red: function(h, s, l) { return [159, 1, l]; },
+  /* the royal-blue page, a little darker than Modern's */
+  navy: function(h, s, l) { return [220, .74, l < .045 ? l * 1.7 : Math.min(.33, .165 + (l - .05) * 3.4)]; } });
+STYLES.rink.ink = [159, 1, .27];
+/* the For Sale button is a green button with white type here */
+/* photo twill: white, dark navy, white */
+STYLES.rink.ctx.mid = { red: function(h, s, l) { return [224, .72, l * .5]; } };
+STYLES.rink.ctx.glow = { royal: function(h, s, l) { return [118, 1, l]; } };
+STYLES.rink.ctx.btn = { royal: false, red: function(h, s, l) { return [157, 1, l * .62]; } };
+/* photo container: one white twill layer, sitting where the middle layer would */
+STYLES.rink.stackOut = 14;
+STYLES.rink.extra = '#view-detail .dl-blue, #view-detail .dl-gold { display: none !important; }\n#view-detail .dl-white { inset: calc(-14px * var(--tw, 1)) !important; box-shadow: 0 8px 18px rgba(0,0,0,.3), 0 1px 3px rgba(0,0,0,.28) !important; }\n@media (max-width: 768px) { #view-detail .dl-white { inset: -11px !important; } }\n@media (max-width: 600px) { #view-detail .dl-white { inset: -9px !important; } }';
+/* a heavier, blockier number */
+STYLES.rink.numBold = 11;
+STYLES.rink.numGap = 19.5;
+/* Current: Stick-in-Rink's green, a dark navy nav glass, and Stick-in-Rink's green For Sale button */
+STYLES.current.ctx = Object.assign({}, STYLES.current.ctx, {
+  nav: { royal: function(h, s, l) { return [224, .8, l * .42, 2.6]; } },
+  glow: { royal: false },
+  btn: STYLES.rink.ctx.btn,
+  mid: { red: function(h, s, l) { return [224, .72, l * .5]; } }
+});
+STYLES.current.map = STYLES.rink.map;
+STYLES.current.ink = STYLES.rink.ink;
+/* Modern's photo container is one white twill layer, like Stick-in-Rink's */
+STYLES.current.extra = STYLES.rink.extra;
+STYLES.current.stackOut = 14;
+STYLES.current.nameTrack = .8;
+STYLES.current.numGap = 8;
+/* Modern Stick in Rink: Stick-in-Rink's colours and chrome, with Modern's twill / name / number treatment (Edge lettering, tight name, lighter number) */
+STYLES.modernrink = Object.assign({}, STYLES.rink, { label: 'Modern Stick in Rink', font: STYLES.current.font, nameTrack: STYLES.current.nameTrack, numGap: STYLES.current.numGap, numBold: STYLES.current.numBold });
+STYLES.skate.numGap = 35;
+/* the red and white bands of the number are 50% thicker */
+STYLES.skate.numBand = 6;
+/* Reverse Retro 1.0: Modern, but with Stick-in-Rink's nav glass and lettering, and a white / blue / white number */
+STYLES.rr = Object.assign({}, STYLES.current, { label: 'Reverse Retro 1.0', font: undefined, nameTrack: 0, numGap: 0, layers: ['#fbfaf4', '#2a58b0', '#fbfaf4'] });
+STYLES.rr.ctx = Object.assign({}, STYLES.current.ctx, { nav: STYLES.rink.ctx.nav, glow: STYLES.rink.ctx.glow });
+/* ...and the white twill (photo container, name, number) is metallic silver instead */
+STYLES.rr.map = Object.assign({}, STYLES.current.map);
+STYLES.rr.outer = function(h, s, l) { return [h, s, Math.min(.93, .5 + .55 * l)]; };
+STYLES.rr.top = function(h, s, l) { return l > .6 ? [225, .05, .8 + .08 * l] : [225, .1, l]; };
+STYLES.rr.layers = ['#d3d6dd', '#2a58b0', '#d3d6dd'];
+STYLES.rr.extra = 'html[data-theme="dark"] #view-detail #detail-panel > div.dp-name { color: #e2e5eb; }\n/* the page runs from navy (top) to green (bottom), like the Orca Gradient style with green in place of red */\nhtml[data-theme="dark"]::before { background: var(--grain), radial-gradient(ellipse 60% 35% at 50% 200px, rgba(70,110,210,.45), rgba(70,110,210,0) 100%), linear-gradient(180deg, #02071a 0%, #0a1838 44%, #0a4240 64%, #00805a 90%) !important; background-blend-mode: overlay, normal, normal !important; }';
+STYLES.rr.stackOut = 21;
+/* the container's top and bottom twill are Orca's sparkly outer silver */
+STYLES.rr.orcaSilver = true;
+/* Modern Skate: Skate with Modern's lettering, and a two-layer (red, yellow) number and photo twill */
+STYLES.mskate = Object.assign({}, STYLES.skate, {
+  label: 'Modern Skate', font: STYLES.current.font, nameTrack: STYLES.current.nameTrack, numGap: STYLES.current.numGap + 12,
+  layers: ['#d3222c', '#ffe84a']
+});
+STYLES.skate.extra = 'html[data-theme="dark"] #view-detail #detail-panel > div.dp-name { color: #ffe84a; }\n/* the yellow nav trim as glass: vivid and glowing, with an inner highlight, still see-through, fading out at both ends */\nhtml[data-theme="dark"] header::after { -webkit-mask: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); mask: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); opacity: .85; filter: saturate(1.7) brightness(1.12); box-shadow: 0 0 12px 1px rgba(255,205,0,.5), inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 3px rgba(255,150,0,.55), inset 0 0 8px rgba(255,235,120,.55); }';
+STYLES.mskate.stackOut = 10.5;
+STYLES.mskate.stackPinned = true;
+STYLES.mskate.extra = STYLES.skate.extra + '\n#view-detail .dl-blue { display: none !important; }';
+
+/* Flying V: Skate with a marigold yellow, and two-layer twill (orange-red under marigold) on the container, number and name */
+STYLES.flyingv = Object.assign({}, STYLES.skate, {
+  label: 'Flying V', layers: ['#e8431a', '#ffb81c'], nameLayers: ['#e8431a', '#ffb81c'], nameTwill: true, stackOut: 10.5, numBand: 4.5
+});
+STYLES.flyingv.numGap = STYLES.skate.numGap * .75; /* number digits 1/4 closer than Skate */
+STYLES.flyingv.map = Object.assign({}, STYLES.skate.map, { silver: function(h, s, l) { return [41, 1, .34 + .46 * l]; } });
+STYLES.flyingv.top = function(h, s, l) { return l > .6 ? [40, 1, .52 + .04 * l] : [38, .9, l]; };
+STYLES.flyingv.ctx = Object.assign({}, STYLES.skate.ctx, { mid: { red: function(h, s, l) { return [14, .85, l * .95]; } } });
+/* Skate only (set after Modern Skate and Flying V copy it): 4px more space between the name's letters */
+STYLES.skate.nameExtra = 4;
+STYLES.rink.nameBold = 4; /* regular Stick-in-Rink: bolder name (set after Modern Stick in Rink copied it, so that one is unchanged) */
+STYLES.flyingv.extra = STYLES.skate.extra.split('rgba(255,205,0').join('rgba(255,170,0').split('rgba(255,235,120').join('rgba(255,200,90').split('rgba(255,150,0').join('rgba(255,120,0') + '\n#view-detail .dl-blue { display: none !important; }\n/* the bottom (orange-red) layer is half as thick */\n#view-detail .dl-gold { inset: calc(-10.5px * var(--tw, 1)) !important; }\n@media (max-width: 768px) { #view-detail .dl-gold { inset: -8.25px !important; } }\n@media (max-width: 600px) { #view-detail .dl-gold { inset: -6.75px !important; } }';
+/* Skate and Modern Skate: the glass cards are white, same as Modern (set after Flying V has copied Skate, so Flying V keeps its own) */
+var SKATE_CARD = { card: STYLES.current.ctx.card };
+STYLES.skate.ctx = Object.assign({}, STYLES.skate.ctx, SKATE_CARD);
+STYLES.mskate.ctx = Object.assign({}, STYLES.mskate.ctx, SKATE_CARD);
+/* Throwback Skate: exactly Skate, with bold name lettering (Millionaires also gets a bolder name) */
+STYLES.throwbackskate = Object.assign({}, STYLES.skate, { label: 'Throwback Skate', nameBold: 4 });
+
+/* Millionaires: maroon (about #5e1d32) glass and background, warm cream chrome, one cream twill layer on the photo and the number, Stick-in-Rink's lettering */
+var MAROON = 342;
+STYLES.millionaires = {
+  label: 'Millionaires', layers: ['#f1e6cf'],
+  map: {
+    navy: function(h, s, l) { return [MAROON, .55, l < .045 ? l * 2 : Math.min(.215, .11 + (l - .05) * 2.6)]; },
+    royal: function(h, s, l) { return [MAROON, .55, l]; },
+    red: function(h, s, l) { return [MAROON, .6, l]; },
+    silver: function(h, s, l) { return [41, .42, .45 + .5 * l]; }
+  },
+  top: function(h, s, l) { return l > .6 ? [41, .5, .78 + .1 * l] : [MAROON, .4, l]; },
+  bgRoyal: function(h, s, l) { return [MAROON + 3, .5, .42 + .3 * l]; },
+  ctx: {
+    nav: { royal: function(h, s, l) { return [MAROON, .62, l * .8, 2.8]; } },
+    glow: { royal: function(h, s, l) { return [MAROON + 2, .6, l * .65, 1]; } },
+    card: STYLES.current.ctx.card,
+    btn: { royal: function(h, s, l) { return [MAROON, .55, l * .6]; }, red: function(h, s, l) { return [41, .45, Math.min(.9, l * 1.6)]; } }
+  }
+};
+STYLES.millionaires.nameBold = 4;
+STYLES.millionaires.stackOut = 14;
+STYLES.millionaires.numBold = 11;
+STYLES.millionaires.numGap = 13;
+STYLES.millionaires.extra = '#view-detail .dl-blue, #view-detail .dl-gold { display: none !important; }\n#view-detail .dl-white { inset: calc(-14px * var(--tw, 1)) !important; box-shadow: 0 8px 18px rgba(0,0,0,.3), 0 1px 3px rgba(0,0,0,.28) !important; }\n@media (max-width: 768px) { #view-detail .dl-white { inset: -11px !important; } }\n@media (max-width: 600px) { #view-detail .dl-white { inset: -9px !important; } }\nhtml[data-theme="dark"] #view-detail #detail-panel > div.dp-name { color: #f1e6cf; }\nhtml[data-theme="dark"] .hdr-filter.hdr-filter-sale, html[data-theme="dark"] .hdr-filter.hdr-filter-sale.active, html[data-theme="dark"] .hdr-filter.hdr-filter-sale:active { color: #5e1d32 !important; }';
+
+/* ---- Knicks, Flames, Blasty ---- */
+var KN_ORANGE = '#ff7a12', KN_BLUE = '#1965c8', KN_WHITE = '#fbfaf4', KN_GREY = '#d4d3d4';
+var FL_YELLOW = '#ffd23f', FL_RED = '#c8102e';
+var kn = function(f) { return function(h, s, l) { return f(l); }; };
+
+/* Knicks (Icon and Association jerseys): blue page, orange glass, white trim, blue buttons; number white on orange, name a single white layer (no name bar), photo stack white / blue / orange */
+STYLES.knicks = Object.assign({}, STYLES.skate, {
+  label: 'Knicks', font: "'NBA Bulls'", nameTrack: 0, numGap: 13 * 1.5, nameArch: true, nameExtra: -2, holes: true,
+  numMul: [1.5], numShrink: .5,   /* number: the outer layer is 50% thicker; the top layer is pulled in by the same amount so the overall size is unchanged */
+  layers: [KN_WHITE, KN_ORANGE],              /* number: orange on white */
+  nameLayers: [KN_WHITE],                      /* name: a single white layer */
+  stackLayers: [KN_GREY, KN_WHITE, KN_ORANGE]   /* photo stack: grey outer, white second layer, orange on top */
+});
+STYLES.knicks.map = {
+  navy: kn(function(l) { return [214, .78, l < .045 ? l * 2 : Math.min(.4, .19 + (l - .05) * 4.2)]; }),
+  royal: kn(function(l) { return [27, 1, Math.min(.58, l * 1.9), 2.1]; }),
+  red: kn(function(l) { return [27, 1, Math.max(l, .5)]; }),
+  silver: kn(function(l) { return [0, 0, l]; })
+};
+STYLES.knicks.outer = kn(function(l) { return [0, 0, .72 + .2 * l]; });    /* bottom twill layer of the photo stack: grey */
+STYLES.knicks.top = function(h, s, l) { return l > .6 ? [27, 1, .55] : [27, 1, l * .8]; }; /* top layer: orange */
+STYLES.knicks.bgRoyal = function(h, s, l) { return [214, .78, Math.min(.8, l), .9]; }  /* the page is Knicks blue */
+STYLES.knicks.ink = [27, 1, .5];
+STYLES.knicks.ctx = {
+  mid: { red: kn(function(l) { return [0, 0, .86 + .14 * l]; }) },             /* second layer: white */
+  nav: { silver: kn(function(l) { return [0, 0, .55 + .45 * l]; }) },        /* the nav trim is white */
+  card: { royal: kn(function(l) { return [27, 1, Math.min(.58, l * 1.9), 2.1]; }) },
+  btn: { royal: kn(function(l) { return [214, .78, Math.min(.55, l * 1.25)]; }), red: kn(function(l) { return [27, 1, Math.max(l * .88, .43), 1]; }) }  /* buttons are Knicks blue */
+};
+STYLES.knicks.extra = STYLES.skate.extra.split('rgba(255,205,0').join('rgba(255,255,255').split('rgba(255,235,120').join('rgba(255,255,255').split('rgba(255,150,0').join('rgba(180,185,200').split('#ffe84a').join(KN_WHITE) + '\n/* no name bar: the white name sits straight on the page */\n#view-detail .dl.dl-patch { display: none !important; }';
+
+/* Knicks Statement is built from this: orange glass, blue trim, blue buttons; number and name orange on blue, photo stack orange on blue on white (not a theme of its own) */
+var KN_ASSOC = Object.assign({}, STYLES.knicks, {
+  label: 'Knicks Statement',
+  layers: [KN_BLUE, KN_ORANGE], nameLayers: [KN_BLUE, KN_ORANGE], stackLayers: [KN_WHITE, KN_BLUE, KN_ORANGE]
+});
+KN_ASSOC.outer = kn(function(l) { return [0, 0, .9 + .1 * l]; });                 /* bottom layer of the stack: white */
+KN_ASSOC.top = function(h, s, l) { return l > .6 ? [27, 1, .55] : [27, 1, l * .8]; }; /* top layer: orange */
+KN_ASSOC.ctx = Object.assign({}, STYLES.knicks.ctx, { mid: { red: kn(function(l) { return [214, .78, l * .93]; }) }, nav: { silver: kn(function(l) { return [214, .78, .22 + .5 * l]; }) } }); /* blue nav trim */
+KN_ASSOC.extra = STYLES.skate.extra.split('rgba(255,205,0').join('rgba(25,101,200').split('rgba(255,235,120').join('rgba(120,160,215').split('rgba(255,150,0').join('rgba(22,54,105').split('#ffe84a').join(KN_BLUE) + '\n/* white page, and no name bar */\nhtml[data-theme="dark"]::before { background: #fff !important; }\nhtml[data-theme="dark"] body { background-color: #fff !important; }\n#view-detail .dl.dl-patch { display: none !important; }';
+
+/* Knicks Statement: black page, orange glass, blue trim; number and name orange on blue, photo stack orange on blue on white */
+STYLES.knicksstatement = Object.assign({}, KN_ASSOC, { nameLayers: [KN_ORANGE], stackLayers: ['#0d0e10', KN_BLUE, KN_ORANGE], outer: kn(function(l) { return [0, 0, l * .12]; }) }); /* photo stack: black outer, blue, orange on top */ /* the name is a single orange layer (the number stays orange on blue) */
+STYLES.knicksstatement.map = Object.assign({}, STYLES.knicks.map, { navy: kn(function(l) { return [0, 0, Math.min(.07, l * .8)]; }) });
+STYLES.knicksstatement.bgRoyal = STYLES.skate.bgRoyal;
+STYLES.knicksstatement.extra = KN_ASSOC.extra.replace('html[data-theme="dark"]::before { background: #fff !important; }\nhtml[data-theme="dark"] body { background-color: #fff !important; }\n', '').replace('/* white page, and no name bar */', '/* no name bar */');
+
+/* Montreal (the Canadiens, e.g. the Subban Away): Skate's build with the colours swapped. Red page, royal blue nav glass, white nav trim, white text; the number and the photo stack are two-layer twill, white on blue */
+var MTL_BLUE = '#1f48b8';
+var ident = function(h, s, l) { return [h, s, l]; };   /* leave a colour as it is */
+STYLES.montreal = Object.assign({}, STYLES.skate, {
+  label: 'Montreal',
+  layers: [MTL_BLUE, KN_WHITE],        /* number and photo stack: white on a blue under-layer */
+  nameLayers: [KN_WHITE],              /* the name is plain white text */
+  hideMiddle: true, stackOut: 10.5, stackPinned: true   /* photo stack: two layers */
+});
+STYLES.montreal.map = {
+  navy: kn(function(l) { return [354, .8, l < .045 ? .15 + l * 2.2 : Math.min(.4, .26 + (l - .05) * 3.4)]; }),   /* the page is red */
+  royal: ident,                                                                                           /* blue stays blue (nav glass, accents) */
+  red: kn(function(l) { return [354, .85, Math.max(l, .5)]; }),
+  silver: kn(function(l) { return [0, 0, l]; })
+};
+STYLES.montreal.outer = kn(function(l) { return [224, .72, .27 + .3 * l]; });   /* bottom layer of the photo stack: blue */
+STYLES.montreal.top = undefined;                                                 /* top layer stays white */
+STYLES.montreal.bgRoyal = function(h, s, l) { return [354, .78, .36 + .34 * l]; };   /* the red page */
+STYLES.montreal.ink = [224, .8, .5];
+STYLES.montreal.ctx = {
+  nav: { royal: function(h, s, l) { return [222, .85, Math.min(.46, l * 1.7), 5.4]; }, navy: ident, silver: kn(function(l) { return [0, 0, .55 + .45 * l]; }) },   /* royal glass (its dark shading stays blue, not red), white trim */
+  glow: { royal: ident, navy: ident },
+  top: { navy: kn(function(l) { return [0, 0, l]; }) },       /* the photo stack's shading stays neutral so the white layer is white... */
+  outer: { navy: kn(function(l) { return [0, 0, l]; }) },     /* ...and the blue layer is blue, not tinted by the red page */
+  card: STYLES.skate.ctx.card,
+  btn: { royal: function(h, s, l) { return [224, .72, Math.min(.5, l * 1.2)]; }, red: function(h, s, l) { return [224, .72, Math.min(.5, l * 1.2)]; } }
+};
+STYLES.montreal.extra = STYLES.skate.extra.split('rgba(255,205,0').join('rgba(255,255,255').split('rgba(255,235,120').join('rgba(255,255,255').split('rgba(255,150,0').join('rgba(180,185,200').split('#ffe84a').join(KN_WHITE);
+
+/* Orca Gradient (the Canucks alt): Orca with a navy-to-red page, red nav glass, a plain silver nav trim, a silver / red / silver twill stack and a silver name */
+var ORCA_SILVER = '#adafb8', ORCA_RED = '#b61d31';
+var ORCA_SPARK = (function() {
+  var src = Array.prototype.map.call(document.querySelectorAll('style'), function(e) { return e.textContent; }).join('\n');
+  var m = src.match(/^html\[data-style="orca"\] #view-detail \.dl-blue::after[^\n]*$/m);
+  return m ? m[0] : '';
+})();
+STYLES.orcagradient = Object.assign({}, STYLES.orca, {
+  label: 'Orca Gradient',
+  layers: [ORCA_SILVER, ORCA_RED, ORCA_SILVER], nameLayers: [ORCA_SILVER], sparkle: true,
+  ctx: {
+    nav: { royal: function(h, s, l) { return [352, .75, Math.min(.5, l * 1.6), 3.4]; } },   /* the nav glass is Orca red */
+    glow: { royal: function(h, s, l) { return [352, .8, Math.min(.62, l), 1.2]; } }
+  }
+});
+STYLES.orcagradient.extra = (ORCA_SPARK ? ORCA_SPARK.split('html[data-style="orca"]').join('html[data-style="orcagradient"]') + '\n' + ORCA_SPARK.split('html[data-style="orca"]').join('html[data-style="orcagradient"]').replace('.dl-blue::after', '.dl-white::after') + '\n' : '') +
+  '/* the page runs from Orca navy (top) to Orca red (bottom) */\nhtml[data-theme="dark"]::before { background: var(--grain), radial-gradient(ellipse 60% 35% at 50% 200px, rgba(70,110,210,.45), rgba(70,110,210,0) 100%), linear-gradient(180deg, #02071a 0%, #0a1838 44%, #4a1030 64%, #b61d31 90%) !important; background-blend-mode: overlay, normal, normal !important; }';
+
+
+/* Other (the page for the Other and For Sale filters; in the home dropdown only while those filters are on): Canada's black nav glass and white glass cards, Orca's silver nav chrome, and the Knicks Statement's black page */
+STYLES.other = Object.assign({}, STYLES.canada, { label: 'Other' });
+STYLES.other.map = { navy: STYLES.knicksstatement.map.navy, royal: STYLES.canada.map.royal, red: STYLES.canada.map.red }; /* no silver mapping: the nav chrome stays Orca's silver */
+STYLES.other.bgRoyal = STYLES.knicksstatement.bgRoyal;
+STYLES.other.ctx = STYLES.canada.ctx;
+
+/* Flames: red page, black glass, yellow trim, double twill (red on top, yellow at the bottom) */
+STYLES.flames = Object.assign({}, STYLES.canada, {
+  label: 'Flames', font: "'NHL Calgary'",
+  layers: [FL_YELLOW, KN_WHITE, '#0d0e10'],   /* number: black on white on yellow */
+  nameLayers: ['#0d0e10', KN_WHITE],           /* name: white on black */
+  hideMiddle: false, stackOut: undefined, stackPinned: false, /* photo stack: the same triple twill as the number */
+  numMul: [.67, 1.33], nameMul: [.67],                         /* number: outer layer 1/3 thinner, middle layer 1/3 thicker; name: back layer 1/3 thinner */
+  nameGapMul: .5 * .9 * .5, numGap: 13 * .2,                             /* name letters half as far apart */
+  numClear: { seen: 13 * .2, mul: .25 * 1.15 * 2 }                        /* number: the clear space between the digit shapes is 1/4 of what it was */
+});
+STYLES.flames.map = Object.assign({}, STYLES.canada.map, { silver: kn(function(l) { return [43, 1, .4 + .42 * l]; }) });
+STYLES.flames.outer = kn(function(l) { return [43, .95, .45 + .25 * l]; });   /* bottom layer of the photo stack: yellow */
+STYLES.flames.top = function(h, s, l) { return [0, 0, l * .1]; }; /* top layer: black */
+STYLES.flames.outerSheen = undefined;
+STYLES.flames.ctx = Object.assign({}, STYLES.canada.ctx, {
+  card: { royal: kn(function(l) { return [0, 0, l * .07, 2.4]; }) },
+  mid: { red: kn(function(l) { return [0, 0, .86 + .14 * l]; }) },           /* middle layer: white */
+  nav: Object.assign({}, STYLES.canada.ctx.nav, { silver: kn(function(l) { return [0, 0, .55 + .45 * l]; }) }) /* the nav trim is white */
+});
+
+/* Blasty: black page, red glass, yellow trim, triple twill (white on top, red, yellow at the bottom) */
+STYLES.blasty = Object.assign({}, STYLES.skate, {
+  label: 'Blasty', font: "'NHL Calgary'", nameTrack: STYLES.current.nameTrack, numGap: STYLES.current.numGap + 12,
+  layers: [FL_YELLOW, FL_RED, KN_WHITE], nameLayers: [FL_RED, KN_WHITE], /* the name is a two-layer twill: white on red */
+  numMul: [.67, 1.33], nameMul: [.67],
+  nameGapMul: .5 * .9 * .5, numGap: (STYLES.current.numGap + 12) * .2,
+  numClear: { seen: (STYLES.current.numGap + 12) * .2, mul: .25 * 1.15 * 2 }
+});
+/* photo stack: the middle layer is 1/3 thicker and the outer layer 1/3 thinner (same overall depth) */
+var FL_STACK = '\n#view-detail .dl-gold { inset: calc(-14px * var(--tw, 1)) !important; }\n@media (max-width: 768px) { #view-detail .dl-gold { inset: -11px !important; } }\n@media (max-width: 600px) { #view-detail .dl-gold { inset: -9px !important; } }';
+STYLES.flames.extra = (STYLES.flames.extra || '') + FL_STACK;
+STYLES.blasty.extra = (STYLES.blasty.extra || '') + FL_STACK;
+
+STYLES.blasty.outer = STYLES.flames.outer;   /* bottom layer: yellow */
+STYLES.blasty.top = undefined;               /* top layer stays white; the middle layer is Skate's red */
+STYLES.blasty.ctx = Object.assign({}, STYLES.skate.ctx, { card: { royal: STYLES.skate.map.royal } });
+
+function remapCss(css, st) {
+  /* the other styles remap Orca's original background stops, not its darker deep-navy ones */
+  /* ...and the other styles remap Orca's original glass blues */
+  css = css.split('rgba(8,58,150,0.24)').join('rgba(7,45,109,0.182)').split('rgba(12,64,164,0.2)').join('rgba(10,51,125,0.14)').split('rgba(6,48,128,0.26)').join('rgba(5,38,98,0.189)').split('rgba(70,135,255,').join('rgba(87,141,239,').split('rgba(85,150,255,').join('rgba(103,154,245,');
+  css = css.split('rgba(3,5,16,.36)').join('rgba(3,5,16,0)').split('rgba(3,5,16,.46)').join('rgba(3,5,16,.14)').split('rgba(3,5,16,.7)').join('rgba(3,5,16,.4)').split('rgba(3,5,16,.94)').join('rgba(3,5,16,.78)');
+  css = css.split('#02071a').join('#050f2c').split('#01030f').join('#020718').split('#000105').join('#000208');
+  var keep = { '#9a9aa0': '@@M1@@', '#6e6e73': '@@M2@@' };
+  Object.keys(keep).forEach(function(k) { css = css.split(k).join(keep[k]); });
+  /* returns [r, g, b, alphaMultiplier] for a token, or null to leave it alone */
+  var conv = function(r, g, b, mode) {
+    var hsl = rgb2hsl(r, g, b), cls = colourClass(hsl[0], hsl[1], hsl[2]), out = null, fn;
+    var cm = st.ctx && st.ctx[mode];
+    if (cls === 'royal' && mode === 'bg' && 'bgRoyal' in st) out = st.bgRoyal ? st.bgRoyal(hsl[0], hsl[1], hsl[2]) : null;
+    else if (cls === 'royal' && mode === 'ink') out = st.ink;
+    else if (mode === 'top' && st.top) out = st.top(hsl[0], hsl[1], hsl[2]);
+    else if (mode === 'outer' && st.outerSheen && hsl[2] > .9) out = [hsl[0], hsl[1], hsl[2], st.outerSheen];
+    else if (cls === 'silver' && mode === 'outer' && st.outer) out = st.outer(hsl[0], hsl[1], hsl[2]);
+    else if (cm && cls in cm) fn = cm[cls];
+    else if (st.map && st.map[cls]) fn = st.map[cls];
+    if (fn) out = fn(hsl[0], hsl[1], hsl[2]);
+    if (!out) return null;
+    var rgb = hsl2rgb(out[0], out[1], out[2]);
+    return [rgb[0], rgb[1], rgb[2], out[3] || 1];
+  };
+  var hex = function(n) { return ('0' + n.toString(16)).slice(-2); };
+  var sel = '';
+  css = css.split('\n').map(function(line) {
+    /* rules can run over several lines: classify by the line that opened the block */
+    var head = line.indexOf('{') >= 0 ? line : sel + ' ' + line;
+    if (line.indexOf('{') >= 0 && line.indexOf('}') < 0) sel = line;
+    else if (line.indexOf('}') >= 0) sel = '';
+    /* the MeiGray tag keeps its Orca colours in every style */
+    if (/\.dp-tag|\.dp-team/.test(head)) return line;
+    /* ...and so does the selected-photo ring on the image picker */
+    if (/\.detail-thumb\.on|--ring:/.test(head)) return line;
+    var mode = /^(html\[data-theme="dark"\]::before |#view-detail \.dl\.dl-patch )/.test(head) ? 'bg'
+      : /\.detail-thumb\.on|--ring:/.test(head) ? 'ink'
+      : /^#view-detail \.dl-blue /.test(head) ? 'outer'
+      : /^#view-detail \.dl-white /.test(head) ? 'top'
+      : /^#view-detail \.dl-gold /.test(head) ? 'mid'
+      : /\.card\b|\.card-|--hdr:|--card:/.test(head) ? 'card'
+      : /\.hdr-filter|\.hdr-sort|\.hdr-back/.test(head) ? 'btn'
+      : /^html\[data-theme="dark"\] header::before/.test(head) ? 'glow'
+      : /(^|[ ,])header\b/.test(head) ? 'nav' : 'g';
+    if (mode === 'bg' && st.felt) line = line.split("slope='.15'%20intercept='.425'").join("slope='" + st.felt[0] + "'%20intercept='" + st.felt[1] + "'");
+    line = line.replace(/(#|%23)([0-9a-fA-F]{6})\b/g, function(m, pre, h6) {
+      var c = conv(parseInt(h6.slice(0, 2), 16), parseInt(h6.slice(2, 4), 16), parseInt(h6.slice(4, 6), 16), mode);
+      return c ? pre + hex(c[0]) + hex(c[1]) + hex(c[2]) : m;
+    });
+    return line.replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)/g, function(m, r, g, b, a) {
+      var c = conv(+r, +g, +b, mode);
+      if (!c) return m;
+      return a === undefined ? 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')' : 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + Math.min(1, +a * c[3]).toFixed(3) + ')';
+    });
+  }).join('\n');
+  Object.keys(keep).forEach(function(k) { css = css.split(keep[k]).join(k); });
+  return css;
+}
+/* the photo stack's twill (fabric and stitching) uses exactly the theme's twill colours, the same values as the number and the name */
+function unifyStack(css, st) {
+  var vis = ['blue', 'gold', 'white'], ex = st.extra || '';
+  if (st.hideMiddle) vis = vis.filter(function(v) { return v !== 'gold'; });
+  if (/\.dl-blue, #view-detail \.dl-gold \{ display: none/.test(ex)) vis = ['white'];
+  else if (/\.dl-blue \{ display: none/.test(ex)) vis = vis.filter(function(v) { return v !== 'blue'; });
+  var layers = st.stackLayers || st.layers || ['#adafb8', '#b61d31', '#fbfaf4'];
+  if (vis.length !== layers.length) return css;
+  vis.forEach(function(name, i) {
+    var hex = layers[i].replace('#', '');
+    css = css.replace(new RegExp('(^#view-detail \\.dl-' + name + ' \\{ inset:[^\\n]*$)', 'm'), function(line) {
+      return line.replace(/%23[0-9a-fA-F]{6}/g, '%23' + hex).replace(/,\s*#[0-9a-fA-F]{6}(?=; box-shadow)/, ', #' + hex);
+    });
+  });
+  return css;
+}
+function applyStyle(key) {
+  var st = STYLES[key] || STYLES.orca; if (!STYLES[key]) key = 'orca';
+  var old = document.getElementById('theme-style');
+  if (old) old.remove();
+  document.documentElement.setAttribute('data-style', key);
+  /* how far the outer twill layer sticks out of the photo card, so the gap under the nav is a true 48px on desktop */
+  var so = st.stackOut || 21, rs = document.documentElement.style;
+  rs.setProperty('--stack-out', so + 'px');
+  /* narrower screens shrink the twill layers, except where a style pins them to 14px */
+  rs.setProperty('--stack-out-768', (st.stackPinned ? so : so * 11 / 14) + 'px');
+  rs.setProperty('--stack-out-600', (st.stackPinned ? so : so * 9 / 14) + 'px');
+  STY = { key: key, base: key, layers: st.layers || ['#adafb8', '#b61d31', '#fbfaf4'], font: st.font || "'NHL Vancouver'", gap: st.numGap || 39, bold: st.numBold || 0, track: st.nameTrack || 0, band: st.numBand || 4, nameTwill: !!st.nameTwill, nameLayers: st.nameLayers || null, nameExtra: st.nameExtra || 0, sparkle: !!st.sparkle, nameArch: !!st.nameArch, nameBold: st.nameBold || 0, numMul: st.numMul || null, nameMul: st.nameMul || null, nameGapMul: st.nameGapMul != null ? st.nameGapMul : null, numClear: st.numClear || null, holes: !!st.holes, numShrink: st.numShrink || 0 };
+  if (key !== 'orca') {
+    var src = Array.prototype.map.call(document.querySelectorAll('style:not(#theme-style)'), function(e) { return e.textContent; }).join('\n');
+    var css = unifyStack(remapCss(src, st), st);
+    if (st.hideMiddle) css += '\n#view-detail .dl-gold { display: none !important; } #view-detail .dl-blue { inset: calc(-10.5px * var(--tw, 1)) !important; }';
+    if (st.extra) css += '\n' + st.extra;
+    if (st.orcaSilver) {
+      var ob = src.match(/^#view-detail \.dl-blue \{ inset: -28px[^\n]*$/m), osp = src.match(/^html\[data-style="orca"\] #view-detail \.dl-blue::after[^\n]*$/m);
+      if (ob && osp) {
+        var od = ob[0].replace(/^[^{]*\{\s*inset: -28px; padding: 4\.5px; border-radius: 4px;\s*/, '').replace(/\s*\}\s*$/, '');
+        css += '\n#view-detail .dl-blue { ' + od + ' }';
+        css += '\n#view-detail .dl-white { ' + od.replace(/box-shadow:[^;]*;/, 'box-shadow: 0 1px 3px rgba(33,34,37,.32);') + ' }';
+        var osr = osp[0].replace('html[data-style="orca"]', 'html[data-style="' + key + '"]');
+        css += '\n' + osr + '\n' + osr.replace('.dl-blue::after', '.dl-white::after');
+      }
+    }
+    css += '\nhtml[data-theme="dark"] #view-detail #detail-panel > div.dp-name { font-family: ' + STY.font + ', Impact, "Arial Narrow Bold", sans-serif; }';
+    var el = document.createElement('style'); el.id = 'theme-style'; el.textContent = css; document.head.appendChild(el);
+  }
+  try { localStorage.setItem('cj-style', key); } catch (e) {}
+  syncStyleOptions();
+  if (typeof alignBack === 'function') alignBack();
+  tightenNumber(); fitName();
+  if (document.fonts && document.fonts.load) document.fonts.load('100px ' + STY.font).then(function() { tightenNumber(); fitName(); });
+}
+
+/* the name is stitched twill like the number: drawn as SVG on its patch, shrunk if it would be wider than the column */
+if (window.matchMedia) window.matchMedia('(max-width: 768px)').addEventListener('change', function() { fitName(); });
+/* the NBA tag's heights are locked to the logo; if a device's font wraps the text onto more lines than expected, shrink it until it fits instead of clipping it */
+function fitNbaTag() {
+  var tag = document.querySelector('#detail-panel .dp-tag-nba');
+  if (!tag) return;
+  function shrink(box, prop) {
+    if (!box) return;
+    tag.style.setProperty(prop, '1');
+    var k = 1, n = 0;
+    while (box.scrollHeight > box.clientHeight + 0.5 && k > 0.5 && n++ < 30) { k -= 0.03; tag.style.setProperty(prop, k.toFixed(2)); }
+  }
+  shrink(tag.querySelector('.dp-tag-nba-top'), '--tf');
+  shrink(tag.querySelector('.dp-tag-nba-hand'), '--hf');
+}
+function fitName() {
+  fitNbaTag();
+  var box = document.querySelector('#detail-panel .dp-name');
+  if (!box) return;
+  if (S.curName && !box.classList.contains('dp-name-tw')) {
+    var tmp = document.createElement('div'); tmp.innerHTML = nameHtml(S.curName); box.replaceWith(tmp.firstChild); box = document.querySelector('#detail-panel .dp-name');
+  }
+  renderNameTwill(box);
+}
+
+/* stacked twill drawn in the shape of some text: o = { texts, W, H, layers, BAND, BOLD, RING, FONT, FS, p (id prefix), spark } */
+/* the number and name twill is flat colour; only silver twill keeps its fabric texture (and sparkle) */
+function isSilverTwill(hex) {
+  var h = String(hex || '').replace('#', ''); if (h.length !== 6) return false;
+  var hs = rgb2hsl(parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16));
+  return hs[1] < .15 && hs[2] > .55 && hs[2] < .92;
+}
+function twillMarkup(o) {
+  var W = o.W, H = o.H, layers = o.layers, K = layers.length, BAND = o.BAND, BOLD = o.BOLD, RING = o.RING, p = o.p;
+  var rim = function(j) { return BAND * ((o.mul && o.mul[j]) || 1); };
+  var rimFrom = function(i) { var t = 0; for (var j = i; j < K - 1; j++) t += rim(j); return t; };
+  var SH = K > 1 ? (o.shrinkTop || 0) : 0; /* the top layer is pulled in by SH (px) while the outer layer grows by the same, so the overall size stays */
+  var OUT = rimFrom(0) - SH + BOLD / 2;
+  var fr = 'filterUnits="userSpaceOnUse" x="-40" y="-40" width="' + (W + 80) + '" height="' + (H + 80) + '"';
+  /* zig-zag thread sewn right to the edge of a layer: the ring just inside its silhouette, filled with a small diagonal lattice */
+  var ring = function(id, col, shr) {
+    var tile = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="3" height="3"><path d="M0 0L3 3M3 0L0 3" stroke="' + col + '" stroke-width=".9" fill="none"/></svg>');
+    return '<filter id="' + id + '" ' + fr + ' color-interpolation-filters="sRGB">' +
+      (shr ? '<feMorphology in="SourceAlpha" operator="erode" radius="' + shr + '" result="s0"/>' : '') +
+      '<feMorphology in="' + (shr ? 's0' : 'SourceAlpha') + '" operator="erode" radius="' + RING + '" result="e"/><feComposite in="' + (shr ? 's0' : 'SourceAlpha') + '" in2="e" operator="out" result="r"/>' +
+      '<feImage href="' + tile + '" x="0" y="0" width="3" height="3" result="t"/><feTile in="t" result="lat"/><feComposite in="lat" in2="r" operator="in"/></filter>';
+  };
+  var layer = function(fill, sw, extra) { return '<g fill="' + fill + '" stroke="' + fill + '" stroke-width="' + sw + '" stroke-linejoin="miter" stroke-miterlimit="2" ' + (extra || '') + '>' + o.texts + '</g>'; };
+  var defs = '<defs><filter id="' + p + 'Tex" ' + fr + ' color-interpolation-filters="sRGB">' +
+      '<feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7" result="n"/>' +
+      '<feColorMatrix in="n" type="matrix" values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 0 1" result="g"/>' +
+      '<feComponentTransfer in="g" result="g2"><feFuncR type="linear" slope=".2" intercept=".4"/><feFuncG type="linear" slope=".2" intercept=".4"/><feFuncB type="linear" slope=".2" intercept=".4"/></feComponentTransfer>' +
+      '<feBlend in="SourceGraphic" in2="g2" mode="overlay" result="b"/><feComposite in="b" in2="SourceAlpha" operator="in"/></filter>' +
+    '<filter id="' + p + 'Spark" ' + fr + ' color-interpolation-filters="sRGB">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="3" result="n"/>' +
+      '<feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  16 0 0 0 -10.4" result="sp"/><feComposite in="sp" in2="SourceAlpha" operator="in"/></filter>' +
+    ring(p + 'rD', 'rgba(0,0,0,.55)') + layers.map(function(f, i) { return ring(p + 'r' + i, f); }).join('') +
+    (SH ? ring(p + 'rDs', 'rgba(0,0,0,.55)', SH) + ring(p + 'r' + (K - 1) + 's', layers[K - 1], SH) + '<filter id="' + p + 'Er" ' + fr + '><feMorphology in="SourceGraphic" operator="erode" radius="' + SH + '"/></filter>' : '') +
+    '<filter id="' + p + 'Shadow" ' + fr + '><feGaussianBlur stdDeviation="' + (p === 'm' ? 1 : 2) + '"/></filter>' +
+    /* o.holes (the Knicks number only): perforation holes punched through the lettering (the page shows through), kept clear of the edges */
+    (o.holes ? '<pattern id="' + p + 'Pat" patternUnits="userSpaceOnUse" width="' + o.holes.pitch + '" height="' + o.holes.pitch + '"><g fill="#000"><circle cx="0" cy="0" r="' + o.holes.r + '"/><circle cx="' + o.holes.pitch + '" cy="0" r="' + o.holes.r + '"/><circle cx="0" cy="' + o.holes.pitch + '" r="' + o.holes.r + '"/><circle cx="' + o.holes.pitch + '" cy="' + o.holes.pitch + '" r="' + o.holes.r + '"/><circle cx="' + (o.holes.pitch / 2) + '" cy="' + (o.holes.pitch / 2) + '" r="' + o.holes.r + '"/></g></pattern>' +
+      '<mask id="' + p + 'Hm" maskUnits="userSpaceOnUse" x="-40" y="-40" width="' + (W + 80) + '" height="' + (H + 80) + '"><rect x="-40" y="-40" width="' + (W + 80) + '" height="' + (H + 80) + '" fill="#fff"/><g fill="url(#' + p + 'Pat)" stroke="none">' + o.texts + '</g><g fill="none" stroke="#fff" stroke-width="' + (o.holes.edge != null ? o.holes.edge * 2 : o.holes.r * 2 + 1.5) + '" stroke-linejoin="round">' + o.texts + '</g></mask>' : '') +
+    '</defs>';
+  var so = p === 'n' ? ' opacity=".667"' : ''; /* the number's stitching is a third fainter */
+  /* o.plain: lettering with no stitching and no drop shadow */
+  var body = (o.plain ? '' : '<g transform="translate(0 3)" opacity=".32" filter="url(#' + p + 'Shadow)">' + layer('#000', 2 * OUT) + '</g>') +
+    layers.map(function(f, i) {
+      var top = SH && i === K - 1, sw = 2 * (rimFrom(i) - (i < K - 1 ? SH : 0)) + BOLD;
+      return layer(f, sw, isSilverTwill(f) ? 'filter="url(#' + p + 'Tex)"' : (top ? 'filter="url(#' + p + 'Er)"' : '')) + ((i === 0 || (o.sparkMatch && f === layers[0])) && o.spark ? layer('#fff', sw, 'filter="url(#' + p + 'Spark)"') : '') + (o.plain ? '' : '<g transform="translate(0 .7)">' + layer('#000', sw, 'filter="url(#' + p + (top ? 'rDs' : 'rD') + ')"' + so) + '</g>' + layer('#000', sw, 'filter="url(#' + p + 'r' + i + (top ? 's' : '') + ')"' + so));
+    }).join('');
+  if (o.holes) body = '<g mask="url(#' + p + 'Hm)">' + body + '</g>';
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" aria-hidden="true" style="display:block;max-width:100%;margin:0 auto;overflow:visible;font-family:' + o.FONT + ';font-size:' + o.FS + 'px">' + defs + body + '</svg>';
+}
+
+/* glyph metrics read straight from the two font files (em units: advance, left, right, ascent, descent; left is negative where the ink starts right of the origin), so the name/number layout never depends on how a browser's canvas measures text */
+var FONT_METRICS = {"NHL Edge Vancouver":{"0":[0.804,-0.18,0.625,0.8,0.2],"1":[0.567,-0.164,0.387,0.8,0.2],"2":[0.803,-0.18,0.625,0.8,0.2],"3":[0.804,-0.18,0.625,0.8,0.2],"4":[0.795,-0.134,0.635,0.8,0.2],"5":[0.804,-0.18,0.625,0.8,0.2],"6":[0.804,-0.18,0.625,0.8,0.2],"7":[0.784,-0.17,0.615,0.8,0.2],"8":[0.804,-0.18,0.625,0.8,0.2],"9":[0.804,-0.18,0.625,0.8,0.2],"A":[0.811,-0.151,0.655,0.8,0.2],"B":[0.817,-0.181,0.638,0.8,0.2],"C":[0.818,-0.18,0.639,0.8,0.2],"D":[0.822,-0.181,0.645,0.8,0.2],"E":[0.729,-0.181,0.552,0.8,0.2],"F":[0.716,-0.181,0.549,0.8,0.2],"G":[0.82,-0.18,0.64,0.8,0.2],"H":[0.83,-0.181,0.649,0.8,0.2],"I":[0.517,-0.181,0.336,0.8,0.2],"J":[0.777,-0.154,0.597,0.8,0.2],"K":[0.834,-0.181,0.66,0.8,0.2],"L":[0.689,-0.181,0.533,0.8,0.2],"M":[0.946,-0.181,0.766,0.8,0.2],"N":[0.844,-0.181,0.664,0.8,0.2],"O":[0.828,-0.18,0.648,0.8,0.2],"P":[0.809,-0.181,0.635,0.8,0.2],"Q":[0.875,-0.18,0.705,0.8,0.2],"R":[0.836,-0.181,0.664,0.8,0.2],"S":[0.813,-0.18,0.634,0.8,0.2],"T":[0.771,-0.166,0.602,0.8,0.2],"U":[0.829,-0.18,0.648,0.8,0.2],"V":[0.828,-0.163,0.661,0.8,0.2],"W":[1.05,-0.165,0.881,0.8,0.2],"X":[0.855,-0.174,0.681,0.8,0.2],"Y":[0.832,-0.161,0.669,0.8,0.2],"Z":[0.763,-0.176,0.587,0.8,0.2]," ":[0.72,0,0,0,0]},"NHL Vancouver":{"0":[0.479,0,0.397,0.8,0],"1":[0.323,0,0.252,0.8,0],"2":[0.463,0,0.397,0.8,0],"3":[0.479,0,0.398,0.8,0],"4":[0.477,0,0.402,0.8,0],"5":[0.464,0,0.398,0.8,0],"6":[0.467,0,0.397,0.8,0],"7":[0.467,0,0.398,0.8,0],"8":[0.478,0,0.397,0.8,0],"9":[0.479,0,0.398,0.8,0],"A":[0.469,0,0.396,0.8,0],"B":[0.438,0,0.356,0.8,0],"C":[0.407,0,0.353,0.8,0],"D":[0.438,0,0.356,0.8,0],"E":[0.404,0,0.352,0.8,0],"F":[0.399,0,0.352,0.8,0],"G":[0.426,0,0.355,0.8,0],"H":[0.438,0,0.355,0.8,0],"I":[0.189,0,0.106,0.8,0],"J":[0.438,0,0.355,0.8,0],"K":[0.42,0,0.35,0.8,0],"L":[0.392,0,0.35,0.8,0],"M":[0.451,0,0.368,0.8,0],"N":[0.438,0,0.355,0.8,0],"O":[0.437,0,0.355,0.8,0],"P":[0.413,0,0.355,0.8,0],"Q":[0.437,0,0.355,0.8,0.063],"R":[0.437,0,0.356,0.8,0],"S":[0.427,0,0.356,0.8,0],"T":[0.448,0,0.386,0.8,0],"U":[0.437,0,0.355,0.8,0],"V":[0.429,0,0.359,0.8,0],"W":[0.459,0,0.381,0.8,0],"X":[0.425,0,0.35,0.8,0],"Y":[0.427,0,0.362,0.8,0],"Z":[0.446,0,0.383,0.8,0]," ":[0.5,0,0,0,0]},"NHL Calgary":{" ":[0.5,0,0,0,0],"0":[0.606,-0.001,0.65,0.8,0],"1":[0.36,0,0.386,0.8,0],"2":[0.626,0,0.67,0.8,0],"3":[0.607,0,0.65,0.8,0],"4":[0.595,0,0.638,0.8,0],"5":[0.625,0,0.67,0.8,0],"6":[0.607,-0.001,0.651,0.8,0],"7":[0.555,0,0.595,0.8,0],"8":[0.606,-0.001,0.65,0.8,0],"9":[0.607,0,0.649,0.8,0],"A":[0.619,0,0.586,0.8,0],"B":[0.544,0,0.582,0.8,0],"C":[0.528,0,0.565,0.8,0],"D":[0.546,0,0.585,0.8,0],"E":[0.518,0,0.555,0.8,0],"F":[0.518,0,0.555,0.8,0],"G":[0.529,0,0.567,0.8,0],"H":[0.563,0,0.603,0.8,0],"I":[0.334,0,0.358,0.8,0],"J":[0.545,0,0.584,0.8,0],"K":[0.566,0,0.606,0.8,0],"L":[0.416,0,0.373,0.8,0],"M":[0.688,0,0.711,0.8,0],"N":[0.564,0,0.604,0.8,0],"O":[0.529,0,0.567,0.8,0],"P":[0.545,0,0.584,0.8,0],"Q":[0.53,0,0.568,0.8,0.034],"R":[0.545,0,0.584,0.8,0],"S":[0.528,0,0.565,0.8,0],"T":[0.43,0,0.461,0.8,0],"U":[0.544,0,0.582,0.8,0],"V":[0.494,0,0.529,0.8,0],"W":[0.664,0,0.711,0.8,0],"X":[0.596,0,0.639,0.8,0],"Y":[0.492,0,0.528,0.8,0],"Z":[0.56,0,0.6,0.8,0]},"NBA Bulls":{" ":[0.5,0,0,0,0],"0":[0.583,0,0.5,0.8,0],"1":[0.386,0,0.31,0.8,0],"2":[0.575,0,0.499,0.8,0],"3":[0.58,0,0.498,0.8,0],"4":[0.612,0,0.536,0.8,0],"5":[0.57,0,0.499,0.8,0],"6":[0.577,0,0.502,0.8,0],"7":[0.57,0,0.502,0.8,0],"8":[0.582,0,0.5,0.8,0],"9":[0.583,0,0.5,0.8,0],"A":[0.522,0,0.452,0.8,0],"B":[0.507,0,0.424,0.8,0],"C":[0.431,0,0.375,0.8,0],"D":[0.508,0,0.424,0.8,0],"E":[0.484,0,0.424,0.8,0],"F":[0.473,0,0.424,0.8,0],"G":[0.449,0,0.375,0.8,0],"H":[0.526,0,0.445,0.8,0],"I":[0.277,0,0.196,0.8,0],"J":[0.504,0,0.426,0.8,0],"K":[0.521,0,0.449,0.8,0],"L":[0.47,0,0.424,0.8,0],"M":[0.635,0,0.554,0.8,0],"N":[0.58,0,0.501,0.8,0],"O":[0.483,0,0.4,0.8,0],"P":[0.487,0,0.424,0.8,0],"Q":[0.484,0,0.4,0.8,0.066],"R":[0.505,0,0.424,0.8,0],"S":[0.448,0,0.375,0.8,0],"T":[0.466,0,0.4,0.8,0],"U":[0.553,0,0.475,0.8,0],"V":[0.522,0,0.452,0.8,0],"W":[0.59,0,0.517,0.8,0],"X":[0.517,0,0.445,0.8,0],"Y":[0.509,0,0.445,0.8,0],"Z":[0.448,0,0.375,0.8,0]}};
+/* glyph ink bounds measured from the rendered pixels: Safari's canvas actualBoundingBox values are unreliable for this font, so the name/number layout does not depend on them */
+/* per-digit outline profiles (leftmost and rightmost ink at heights every .02em above the baseline, in 1/1000 em) so digits can be spaced by their actual shapes, not their bounding boxes (slanted lettering leaves a wide gap between the boxes' corners) */
+var FONT_PROFILE = {"NHL Calgary":{"0":[[61,221],[18,421],[5,446],[3,462],[8,470],[13,477],[19,482],[24,488],[29,493],[35,498],[40,504],[45,509],[51,515],[56,520],[62,525],[67,531],[72,536],[78,542],[83,547],[88,552],[94,558],[99,563],[104,568],[110,574],[115,579],[121,585],[126,590],[131,595],[137,601],[142,606],[147,611],[153,617],[158,622],[163,628],[169,633],[174,638],[180,644],[190,649],[205,645],[228,632],[561,593]],"1":[[0,165],[5,170],[11,176],[16,181],[22,187],[27,192],[33,198],[38,203],[44,209],[50,214],[55,220],[61,226],[66,231],[72,237],[77,242],[83,248],[88,253],[94,259],[99,264],[105,270],[110,275],[116,281],[122,287],[127,292],[133,298],[138,303],[144,309],[149,314],[155,320],[160,325],[166,331],[171,336],[177,342],[182,348],[83,353],[89,359],[94,364],[100,370],[105,375],[111,381],[117,386]],"2":[[0,469],[5,475],[11,480],[16,486],[22,491],[28,497],[33,502],[39,204],[44,209],[50,218],[55,238],[63,274],[75,310],[89,346],[113,381],[146,417],[180,453],[214,489],[247,525],[281,548],[315,565],[348,579],[382,589],[416,597],[435,602],[441,608],[446,614],[452,619],[458,625],[464,630],[167,636],[173,642],[178,647],[183,653],[189,658],[194,664],[200,670],[210,670],[227,666],[249,653],[580,612]],"3":[[61,221],[18,422],[5,445],[0,462],[3,470],[8,477],[13,483],[19,488],[24,494],[30,499],[35,505],[344,510],[350,516],[355,521],[361,527],[366,532],[372,538],[377,543],[265,546],[270,543],[276,531],[282,523],[287,552],[293,571],[298,582],[422,588],[427,594],[433,599],[439,605],[444,610],[145,616],[151,621],[157,627],[162,632],[168,638],[174,643],[179,648],[190,650],[205,646],[228,633],[278,592]],"4":[[251,415],[256,421],[261,426],[267,432],[272,438],[277,443],[1,497],[6,502],[12,507],[18,513],[23,518],[29,524],[34,529],[40,488],[46,493],[52,499],[67,505],[83,510],[98,516],[113,521],[128,527],[143,532],[159,538],[174,544],[189,549],[204,555],[220,560],[235,566],[250,571],[265,577],[280,583],[296,588],[311,594],[326,599],[341,605],[356,611],[372,616],[387,622],[402,627],[417,633],[433,638]],"5":[[57,370],[16,423],[4,444],[0,460],[1,469],[7,476],[12,481],[18,486],[23,491],[29,496],[34,501],[344,506],[349,511],[354,516],[360,521],[365,526],[371,531],[376,536],[382,541],[387,546],[89,551],[95,556],[100,561],[106,566],[112,567],[117,553],[123,510],[128,294],[134,299],[139,304],[145,310],[150,315],[156,321],[161,326],[167,637],[172,642],[178,648],[183,654],[189,659],[194,665],[200,670]],"6":[[57,218],[16,422],[4,446],[3,462],[8,471],[13,477],[19,483],[24,488],[29,494],[35,499],[40,505],[45,510],[51,516],[56,521],[62,527],[67,532],[72,538],[78,543],[83,549],[88,554],[94,560],[99,561],[104,556],[110,542],[115,279],[121,284],[126,290],[131,295],[137,300],[142,306],[147,617],[153,622],[158,628],[163,633],[169,639],[174,644],[180,650],[190,651],[205,646],[229,632],[563,592]],"7":[[0,174],[6,180],[13,186],[20,193],[28,199],[35,206],[43,214],[51,221],[60,229],[69,237],[78,246],[88,255],[97,264],[108,274],[118,284],[129,295],[141,306],[152,317],[164,329],[177,341],[190,353],[203,366],[217,380],[232,394],[246,409],[262,424],[277,439],[294,455],[310,472],[328,490],[69,508],[75,527],[81,546],[86,557],[92,563],[98,568],[103,574],[109,579],[114,585],[120,590],[126,595]],"8":[[58,218],[16,421],[4,447],[2,462],[8,471],[13,477],[18,483],[23,488],[28,494],[33,499],[38,505],[43,510],[48,516],[53,521],[59,527],[64,532],[69,538],[74,543],[83,546],[97,542],[121,529],[139,524],[119,554],[113,572],[114,583],[120,589],[125,594],[130,600],[136,605],[141,610],[147,616],[152,621],[158,627],[163,632],[169,637],[174,643],[181,648],[190,650],[206,645],[229,632],[559,590]],"9":[[57,79],[16,423],[4,445],[0,461],[2,471],[7,477],[12,482],[18,488],[23,493],[29,498],[34,504],[345,509],[351,514],[356,520],[362,525],[367,530],[151,536],[107,541],[94,546],[89,552],[90,557],[96,562],[101,568],[107,573],[112,578],[118,584],[123,589],[129,594],[134,600],[140,605],[145,610],[151,616],[156,621],[162,626],[168,632],[173,637],[180,642],[191,647],[205,646],[229,632],[587,592]]}};
+var INK_CACHE = {};
+function inkMeasure(fs, family, ch) {
+  var fam = (/'([^']+)'/.exec(family) || [])[1], fm = fam && FONT_METRICS[fam], gm = fm && fm[ch];
+  if (gm) return { width: gm[0] * fs, actualBoundingBoxLeft: gm[1] * fs, actualBoundingBoxRight: gm[2] * fs, actualBoundingBoxAscent: gm[3] * fs, actualBoundingBoxDescent: gm[4] * fs };
+  var key = fs.toFixed(2) + '|' + family + '|' + ch;
+  if (INK_CACHE[key]) return INK_CACHE[key];
+  var out, cv = document.createElement('canvas'), x = cv.getContext('2d');
+  var W = Math.ceil(fs * 2), H = Math.ceil(fs * 2), x0 = Math.ceil(fs * .5), y0 = Math.ceil(fs * 1.3);
+  cv.width = W; cv.height = H;
+  x.font = fs + 'px ' + family; x.textBaseline = 'alphabetic'; x.textAlign = 'left'; x.fillStyle = '#000';
+  var adv = x.measureText(ch).width;
+  try {
+    x.fillText(ch, x0, y0);
+    var d = x.getImageData(0, 0, W, H).data, minX = W, maxX = -1, minY = H, maxY = -1;
+    for (var yy = 0; yy < H; yy++) {
+      for (var xx = 0; xx < W; xx++) {
+        if (d[(yy * W + xx) * 4 + 3] > 24) { if (xx < minX) minX = xx; if (xx > maxX) maxX = xx; if (yy < minY) minY = yy; if (yy > maxY) maxY = yy; }
+      }
+    }
+    if (maxX >= 0) out = { width: adv, actualBoundingBoxLeft: x0 - minX, actualBoundingBoxRight: maxX + 1 - x0, actualBoundingBoxAscent: y0 - minY, actualBoundingBoxDescent: maxY + 1 - y0 };
+  } catch (e) {}
+  if (!out) { var m = x.measureText(ch); out = { width: adv, actualBoundingBoxLeft: m.actualBoundingBoxLeft, actualBoundingBoxRight: m.actualBoundingBoxRight, actualBoundingBoxAscent: m.actualBoundingBoxAscent, actualBoundingBoxDescent: m.actualBoundingBoxDescent }; }
+  /* only cache once the real font is in use (not a fallback measured before it loaded) */
+  if (!document.fonts || !document.fonts.check || document.fonts.check(fs + 'px ' + family)) INK_CACHE[key] = out;
+  return out;
+}
+
+/* the jersey number is drawn as stacked twill in the shape of its digits (layers come from the style), stitched at each layer's edge */
+function tightenNumber() {
+  var el = document.querySelector('#detail-panel .dp-num');
+  if (!el) return;
+  var digits = (el.getAttribute('data-n') || '').split('');
+  if (!digits.length) return;
+  var SC = 1.169, FS = 231 * SC, BOLD = STY.bold * SC, GAP = STY.gap * SC + BOLD, BAND = STY.band, PAD = 18 + (STY.band - 4) * 2, RING = 2.4, W = 330, FONT = STY.font + ", Impact, 'Arial Narrow Bold', sans-serif";
+  var layers = STY.layers, K = layers.length, OUT = BAND * (STY.numMul ? STY.numMul.reduce(function(a, b) { return a + b; }, 0) : K - 1) + BOLD / 2 - (K > 1 && STY.numShrink ? STY.numShrink * BAND : 0);
+  var c = document.createElement('canvas').getContext('2d');
+  c.font = FS + 'px ' + FONT;
+  var m = digits.map(function(d) { return inkMeasure(FS, FONT, d); });
+  var asc = Math.max.apply(null, m.map(function(x) { return x.actualBoundingBoxAscent; }));
+  var desc = Math.max.apply(null, m.map(function(x) { return x.actualBoundingBoxDescent; }));
+  var x = [], cur = 0, total;
+  var prof = STY.numClear && FONT_PROFILE[(/'([^']+)'/.exec(STY.font) || [])[1]];
+  if (prof) {
+    /* shape-aware spacing: STY.numClear.seen is the box gap the lettering used to have, and the clear space between the digit shapes is cut to STY.numClear.mul of what that looked like */
+    x[0] = m[0].actualBoundingBoxLeft;
+    for (var di = 1; di < digits.length; di++) {
+      var PA = prof[digits[di - 1]], PB = prof[digits[di]], dSeen = m[di - 1].actualBoundingBoxRight + STY.numClear.seen * SC + m[di].actualBoundingBoxLeft, step = dSeen;
+      if (PA && PB) {
+        var minD = Infinity;
+        for (var rr = 0; rr < PA.length; rr++) if (PA[rr] && PB[rr]) minD = Math.min(minD, PB[rr][0] - PA[rr][1]);
+        if (isFinite(minD)) { var mPx = minD * FS / 1000, c0 = mPx + dSeen; step = STY.numClear.mul * c0 - mPx; }
+      }
+      x[di] = x[di - 1] + step;
+    }
+    total = x[digits.length - 1] + m[digits.length - 1].actualBoundingBoxRight;
+  } else {
+    m.forEach(function(mm, i) {
+      x[i] = cur + mm.actualBoundingBoxLeft;
+      cur += mm.actualBoundingBoxLeft + mm.actualBoundingBoxRight + GAP;
+    });
+    total = cur - GAP;
+  } W = Math.max(W, Math.ceil(total + 2 * (PAD + 14)));
+  var off = (W - total) / 2, H = Math.ceil(asc + desc + 2 * PAD), base = PAD + asc;
+  var texts = digits.map(function(d, i) { return '<text x="' + (x[i] + off).toFixed(1) + '" y="' + base.toFixed(1) + '">' + esc(d) + '</text>'; }).join('');
+  /* the gap between the silver edge and the tag is 50px */
+  el.style.marginBottom = (50 - (H - (base + desc + OUT))) + 'px';
+  el.dataset.topInk = (PAD - OUT).toFixed(2); /* where the number's outline starts below its svg top (svg units) */
+  el.innerHTML = twillMarkup({ texts: texts, W: W, H: H, layers: layers, BAND: BAND, BOLD: BOLD, RING: RING, FONT: FONT, FS: FS, p: 'n', spark: STY.base === 'orca' || !!STY.sparkle, sparkMatch: !!STY.sparkle, mul: STY.numMul, shrinkTop: K > 1 && STY.numShrink ? STY.numShrink * BAND : 0, holes: STY.holes ? { r: FS * .0085 * .25, pitch: FS * .042 * .4 * 1.2 * 1.5 * .5 * (4 / 3) * 2 * .5 * 1.5, edge: FS * .8 * .045 } : null });
+}
+
+/* the name is drawn as twill too: letters sewn like the number, on the felt plate */
+function renderNameTwill(box) {
+  var text = (box.getAttribute('data-t') || '').toUpperCase(), tgt = box.querySelector('.nt');
+  if (!text || !tgt) return;
+  var FONT = STY.font + ", Impact, 'Arial Narrow Bold', sans-serif", fixedGap = !!STY.nameTwill, layers = STY.nameLayers || [getComputedStyle(box).color], K = layers.length;
+  var BAND = STY.band, OUT = BAND * (STY.nameMul ? STY.nameMul.reduce(function(a, b) { return a + b; }, 0) : K - 1), PAD = OUT + 12 + (STY.nameBold || 0) / 2, RING = 2.4, LETTER_GAP = 8, SPACE = .28, DOT = .15;
+  var panelW = document.getElementById('detail-panel').clientWidth, c = document.createElement('canvas').getContext('2d');
+  /* phones: the name may be as wide as the twill stack round the photo */
+  if (window.innerWidth <= 768) panelW += 2 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue(window.innerWidth <= 600 ? '--stack-out-600' : '--stack-out-768')) || 0);
+  var chars = text.split('');
+  /* Flying V sets its letters a fixed 8px apart; every other style keeps the natural letter-spacing (pulled in by the style's name tracking) */
+  var lsEm = .03, avg = 0;
+  if (!fixedGap && (STY.track || STY.nameGapMul != null)) {
+    c.font = '75.4px ' + FONT; c.letterSpacing = '0px';
+    var gs = 0, gn = 0;
+    for (var gi = 0; gi < text.length - 1; gi++) {
+      if (text[gi] === ' ' || text[gi + 1] === ' ') continue;
+      var ma = inkMeasure(75.4, FONT, text[gi]), mb = inkMeasure(75.4, FONT, text[gi + 1]);
+      gs += (ma.width - ma.actualBoundingBoxRight) - mb.actualBoundingBoxLeft; gn++;
+    }
+    avg = gn ? gs / gn : 0;
+    if (STY.track) lsEm = ((1 - STY.track) * (avg + 75.4 * .03) - avg) / 75.4;
+  }
+  /* some styles open the name up by a fixed number of px (at the 75.4px web size) */
+  if (!fixedGap && STY.nameExtra) lsEm += STY.nameExtra / 75.4;
+  if (!fixedGap && STY.nameBold) lsEm += STY.nameBold / 75.4; /* bolder letters keep the gap they had */
+  /* some styles scale the whole gap between the letters (1 = as is, .5 = half) */
+  if (!fixedGap && STY.nameGapMul != null) lsEm = (STY.nameGapMul * (avg + lsEm * 75.4) - avg) / 75.4;
+  var DOTPAD = .1; /* extra room either side of the full stop */
+  var layout = function(fs) {
+    c.font = fs + 'px ' + FONT; c.letterSpacing = '0px';
+    var cur = 0, xs = [], ys = [], inkW = [], asc = 0, desc = 0, first = true, minL = Infinity, maxR = -Infinity;
+    chars.forEach(function(ch, i) {
+      if (ch === ' ') { cur += fixedGap ? fs * SPACE : (inkMeasure(fs, FONT, ' ').width + fs * lsEm) * (chars[i - 1] === '.' ? .5 : 1); xs[i] = null; return; }
+      /* neither font has a full stop, so it is drawn as a small square sitting on the baseline */
+      var m = ch === '.' ? { width: fs * DOT, actualBoundingBoxLeft: 0, actualBoundingBoxRight: fs * DOT, actualBoundingBoxAscent: fs * DOT - inkMeasure(fs, FONT, 'H').actualBoundingBoxDescent, actualBoundingBoxDescent: inkMeasure(fs, FONT, 'H').actualBoundingBoxDescent } : inkMeasure(fs, FONT, ch);
+      if (ch === '.') cur += fs * DOTPAD;
+      if (fixedGap) {
+        if (!first) cur += LETTER_GAP;
+        xs[i] = cur + m.actualBoundingBoxLeft;
+        minL = Math.min(minL, cur); maxR = Math.max(maxR, cur + m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
+        cur += m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
+      } else {
+        xs[i] = cur;
+        minL = Math.min(minL, cur - m.actualBoundingBoxLeft); maxR = Math.max(maxR, cur + m.actualBoundingBoxRight);
+        cur += m.width + fs * lsEm;
+      }
+      if (ch === '.') cur += fs * DOTPAD;
+      /* a full stop sits on the baseline, level with the bottom of the capitals */
+      ys[i] = 0; inkW[i] = [m.actualBoundingBoxLeft, m.actualBoundingBoxRight];
+      asc = Math.max(asc, m.actualBoundingBoxAscent); desc = Math.max(desc, m.actualBoundingBoxDescent + ys[i]); first = false;
+    });
+    /* the classic (non-Modern) lettering sits tighter round the full stop: halve the ink gap either side of it */
+    if (!/Edge/.test(FONT)) {
+      var idx = []; chars.forEach(function(ch, i) { if (xs[i] !== null) idx.push(i); });
+      var shiftFrom = function(k, dx) { for (var q = k; q < chars.length; q++) if (xs[q] !== null) xs[q] -= dx; };
+      idx.forEach(function(i, n) {
+        if (chars[i] !== '.') return;
+        var pv = idx[n - 1], nx = idx[n + 1];
+        if (pv !== undefined) shiftFrom(i, (xs[i] - inkW[i][0] - (xs[pv] + inkW[pv][1])) / 2);
+        if (nx !== undefined) shiftFrom(nx, (xs[nx] - inkW[nx][0] - (xs[i] + inkW[i][1])) / 2);
+      });
+      minL = Infinity; maxR = -Infinity;
+      idx.forEach(function(i) { minL = Math.min(minL, xs[i] - inkW[i][0]); maxR = Math.max(maxR, xs[i] + inkW[i][1]); });
+      xs = xs.map(function(x) { return x === null ? null : x - minL; });
+      return { xs: xs, ys: ys, inkW: inkW, w: maxR - minL, asc: asc, desc: desc };
+    }
+    xs = xs.map(function(x) { return x === null ? null : x - (fixedGap ? 0 : minL); });
+    return { xs: xs, ys: ys, inkW: inkW, w: fixedGap ? cur : maxR - minL, asc: asc, desc: desc };
+  };
+  /* the name and the number always scale together, at the same rate, as the window is resized */
+  var webScale = 1, numSvg = document.querySelector('#detail-panel .dp-num svg'), numW = numSvg && numSvg.viewBox && numSvg.viewBox.baseVal.width || 0, FS, L;
+  if (window.innerWidth <= 768) {
+    /* phones: the number fills the stack width, so the name (20% larger lettering at a 390px-wide phone) follows the same width */
+    var so6 = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stack-out-600')) || 0;
+    FS = 75.4 * 1.2; L = layout(FS); webScale = panelW / (327 + 2 * so6);
+    if (numSvg) numSvg.style.width = '';
+  } else {
+    /* web: one shared scale, 1 until the details column is narrower than the wider of the two */
+    var nat = layout(75.4).w + 2 * PAD, sc = panelW > 0 ? Math.min(1, panelW / Math.max(nat, numW)) : 1;
+    FS = 75.4; L = layout(FS); webScale = sc; /* the name is drawn at full size and the whole plate (padding and stitching too) is scaled with the number */
+    if (numSvg) { numSvg.style.maxWidth = 'none'; numSvg.style.width = (numW * sc).toFixed(2) + 'px'; }
+  }
+  var W = Math.ceil(L.w + 2 * PAD), H = Math.ceil(L.asc + L.desc + 2 * PAD), base = PAD + L.asc, off = (W - L.w) / 2;
+  if (panelW > 0 && W * webScale > panelW) webScale = panelW / W; /* a very long name never outgrows the column */
+  var texts = chars.map(function(ch, i) { if (L.xs[i] === null) return ''; if (ch === '.') { var ds = FS * DOT; return '<rect x="' + (L.xs[i] + PAD).toFixed(1) + '" y="' + (base + inkMeasure(FS, FONT, 'H').actualBoundingBoxDescent - ds).toFixed(1) + '" width="' + ds.toFixed(1) + '" height="' + ds.toFixed(1) + '"/>'; } return '<text x="' + (L.xs[i] + PAD).toFixed(1) + '" y="' + (base + L.ys[i]).toFixed(1) + '">' + esc(ch) + '</text>'; }).join('');
+  /* arched name (Knicks): the letters keep their spacing along the arc, each standing on it and turned to follow it */
+  var archSag = 0;
+  if (STY.nameArch && L.inkW) {
+    var cs = [], first = null, lastC = null;
+    chars.forEach(function(ch, i) { if (L.xs[i] === null) return; var iw0 = L.inkW[i], c0 = L.xs[i] + (iw0[1] - iw0[0]) / 2; if (first === null) first = c0; lastC = c0; });
+    /* letters are set at perfectly even steps along the arc, centred on the middle of the name */
+    var nL = 0; chars.forEach(function(ch, i) { if (L.xs[i] !== null) nL++; });
+    var stepC = nL > 1 ? (lastC - first) / (nL - 1) : 0, k = 0;
+    var R = L.w * .725, pts = [], minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, hDot = inkMeasure(FS, FONT, 'H').actualBoundingBoxDescent;
+    chars.forEach(function(ch, i) {
+      if (L.xs[i] === null) return;
+      var iw = L.inkW[i], oc = (iw[1] - iw[0]) / 2, th = ((k++) - (nL - 1) / 2) * stepC / R, hw = (iw[0] + iw[1]) / 2;
+      var bx = R * Math.sin(th), by = R * (1 - Math.cos(th)), c = Math.cos(th), sn = Math.sin(th);
+      [[-hw, -L.asc], [hw, -L.asc], [-hw, L.desc], [hw, L.desc]].forEach(function(q) {
+        var x = bx + q[0] * c - q[1] * sn, y = by + q[0] * sn + q[1] * c;
+        minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+      });
+      archSag = Math.max(archSag, by);
+      pts.push({ ch: ch, bx: bx, by: by, deg: th * 180 / Math.PI, oc: oc });
+    });
+    var tx = PAD - minX, ty = PAD - minY;
+    W = Math.ceil(maxX - minX + 2 * PAD); H = Math.ceil(maxY - minY + 2 * PAD);
+    texts = pts.map(function(q) {
+      var tr = 'translate(' + (q.bx + tx).toFixed(1) + ' ' + (q.by + ty).toFixed(1) + ') rotate(' + q.deg.toFixed(2) + ')';
+      if (q.ch === '.') { var ds = FS * DOT; return '<rect transform="' + tr + '" x="' + (-ds / 2).toFixed(1) + '" y="' + (hDot - ds).toFixed(1) + '" width="' + ds.toFixed(1) + '" height="' + ds.toFixed(1) + '"/>'; }
+      return '<text transform="' + tr + '" x="' + (-q.oc).toFixed(1) + '" y="0">' + esc(q.ch) + '</text>';
+    }).join('');
+    if (panelW > 0 && W * webScale > panelW) webScale = panelW / W;
+  }
+  tgt.innerHTML = twillMarkup({ texts: texts, W: W, H: H, layers: layers, BAND: BAND, BOLD: (STY.nameBold || 0) * FS / 75.4, RING: RING, FONT: FONT, FS: FS, p: 'm', spark: false, plain: STY.base === 'canada', mul: STY.nameMul });
+  var nameSvg = tgt.querySelector('svg');
+  if (nameSvg) { nameSvg.style.maxWidth = 'none'; nameSvg.style.width = (W * webScale).toFixed(2) + 'px'; }
+  box.style.marginBottom = (4 * webScale * FS / 75.4).toFixed(2) + 'px'; /* 4px at web size, scaled with the lettering on phones */
+  if (STY.nameArch) {
+    /* the visible gap from the arch to the top of the number is cut by a third */
+    var numBox = document.querySelector('#detail-panel .dp-num'), numSv = numBox && numBox.querySelector('svg');
+    var nsc = numSv && numSv.viewBox.baseVal.width ? numSv.getBoundingClientRect().width / numSv.viewBox.baseVal.width : webScale;
+    var visGap = 4 * webScale * FS / 75.4 + PAD * webScale + (numBox ? parseFloat(numBox.dataset.topInk || 0) : 0) * nsc + archSag * webScale; /* measured from the arch's crown (middle letter) to the top of the number */
+    box.style.marginBottom = (4 * webScale * FS / 75.4 - visGap * (1 - (2 / 3) * 1.33)).toFixed(2) + 'px'; /* a third closer than the original gap, then the gap opened up 33% */
+  }
+}
+
+document.getElementById('sort-select').addEventListener('change', function(e) { S.sort = e.target.value; e.target.classList.toggle('on', e.target.value !== 'default'); renderGallery(); });
+
+function setFilter(f) {
+  S.filter = f;
+  document.querySelectorAll('.hdr-filter').forEach(function(b) {
+    b.classList.toggle('active', b.dataset.filter === f);
+  });
+  document.getElementById('filter-select').value = f;
+  /* the Canada filter brings the Canada style, and the Other and For Sale filters the Other style; leaving the filter drops back to Orca */
+  if (f === 'canada') applyStyle('canada');
+  else if (f === 'other' || f === 'sale') applyStyle('other');
+  else if (STY.key === 'canada' || STY.key === 'other') applyStyle('orca');
+  syncStyleOptions();
+  renderGallery();
+}
+
+document.querySelectorAll('.hdr-filter:not(.jn-btn)').forEach(function(btn) {
+  btn.addEventListener('click', function() { setFilter(btn.dataset.filter); });
+});
+
+document.getElementById('filter-select').addEventListener('change', function(e) { setFilter(e.target.value); });
+
+document.querySelectorAll('.jn-hdr, .dp-jnav-top .jn-btn').forEach(function(b) { b.addEventListener('click', function() { stepJersey(+b.dataset.dir); }); });
+document.getElementById('btn-back').addEventListener('click', function() { history.pushState({}, '', location.pathname + location.search); show('gallery'); renderGallery(); });
+document.getElementById('logo').addEventListener('click', function() { if (S.view !== 'gallery') { history.pushState({}, '', location.pathname + location.search); show('gallery'); renderGallery(); } });
+document.addEventListener('keydown', function(e) { if (e.key==='Escape' && S.view==='detail') { history.pushState({}, '', location.pathname + location.search); show('gallery'); renderGallery(); } });
+window.addEventListener('popstate', function() { route(); });
+/* the style dropdown is hidden until the S key is pressed (press S again to hide it) */
+document.addEventListener('keydown', function(e) {
+  if ((e.key !== 's' && e.key !== 'S') || e.metaKey || e.ctrlKey || e.altKey) return;
+  var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+  document.documentElement.classList.toggle('show-style');
+});
+/* detail page: left / right arrow keys step through the photos (the lightbox has its own handler while it is open) */
+document.addEventListener('keydown', function(e) {
+  if (S.view !== 'detail' || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+  if (LB.el && LB.el.classList.contains('on')) return;
+  var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+  if (!LB.go || !LB.get || LB.imgs.length < 2) return;
+  var n = LB.imgs.length, i = (LB.get() + (e.key === 'ArrowRight' ? 1 : -1) + n) % n; /* cycles: past the last photo is the first */
+  e.preventDefault(); LB.go(i);
+});
+
+function route() {
+  var id = decodeURIComponent(location.hash.slice(1)).replace(/-old$/, '');
+  if (id && S.products.some(function(p) { return p.id === id && p.status !== 'Draft'; })) {
+    openDetail(id, true);
+  } else {
+    show('gallery'); renderGallery();
+  }
+}
+
+// hovered cards tilt toward the cursor (the CSS reads --mx / --my)
+(function() {
+  var cur = null, base = null;
+  document.addEventListener('mousemove', function(e) {
+    var c = e.target.closest ? e.target.closest('#grid .card') : null;
+    if (!c) return;
+    if (c !== cur) {
+      cur = c;
+      var r = c.getBoundingClientRect();
+      base = { cx: r.left + r.width / 2 + window.scrollX, cy: r.top + r.height / 2 + window.scrollY, hw: r.width / 2, hh: r.height / 2 };
+    }
+    var x = (e.clientX + window.scrollX - base.cx) / base.hw;
+    var y = (e.clientY + window.scrollY - base.cy) / base.hh;
+    c.style.setProperty('--mx', Math.max(-1, Math.min(1, x)).toFixed(3));
+    c.style.setProperty('--my', Math.max(-1, Math.min(1, y)).toFixed(3));
+  });
+  document.addEventListener('mouseout', function(e) {
+    if (cur && !(e.relatedTarget && cur.contains(e.relatedTarget))) {
+      cur.style.removeProperty('--mx'); cur.style.removeProperty('--my'); cur = null;
+    }
+  });
+})();
+
+(function() {
+  var sel = document.getElementById('style-select'), saved = 'orca';
+  try { saved = localStorage.getItem('cj-style') || 'orca'; } catch (e) {}
+  syncStyleOptions();
+  sel.addEventListener('change', function() { applyStyle(sel.value); });
+  /* the home page always opens in Orca; a link straight to a jersey keeps the last style until that jersey's own default applies */
+  var pick = saved;
+  if (!location.hash.slice(1)) pick = 'orca';
+  applyStyle(pick);
+})();
+renderGallery(); route();
+
+/* the live sheet is the source of truth: when it arrives (and differs from the snapshot) the inventory is swapped in */
+(function() {
+  var sig = function(list) { return JSON.stringify(list.map(function(p) { return [p.id, p.player, p.number, p.team, p.title, p.year, p.manufacturer, p.model, p.jerseyType, p.condition, p.size, p.designation, p.patches, p.notes, p.onSale]; })); };
+  loadInventoryLive().then(function(list) {
+    list = applyOrder(list, GALLERY_ORDER_IDS);
+    if (sig(list) === sig(S.products)) return;
+    var hadId = decodeURIComponent(location.hash.slice(1)), wasOpen = S.view === 'detail' && S.products.some(function(p) { return p.id === hadId; });
+    S.products = list;
+    if (S.view === 'gallery') { renderGallery(); if (hadId) route(); }
+    else if (!wasOpen) route();
+  }).catch(function(e) { if (window.console) console.warn('Live inventory unavailable, showing the saved snapshot.', e); });
+})();
+</script>
+</body>
+</html>

@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Canucks Jerseys</title>
+<script>
+/* add -old to the end of any address to see the previous design (-old.html): /-old for the grid, /#<jersey>-old for a jersey page */
+(function() {
+  function goOld() { if (/-old$/.test(location.hash)) location.replace('-old' + location.hash.slice(0, -4).replace(/^#$/, '')); }
+  window.addEventListener('hashchange', goOld);
+  goOld();
+})();
+</script>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <script src="data.js"></script>
 <script src="order.js"></script>

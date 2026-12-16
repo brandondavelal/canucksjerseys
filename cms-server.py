@@ -172,6 +172,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         path = urllib.parse.urlparse(self.path).path
         if path.startswith('/.git') or path.endswith('cms-server.py'):
             return self.send_error(404)
+        if path == '/-old':   # like GitHub Pages, serve -old.html (the previous design) without the extension
+            self.path = '/-old.html'
         if path == '/api/ping':
             if not self.local_only():
                 return self.send_json({'ok': False}, 403)
