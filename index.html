@@ -154,8 +154,6 @@ html[data-theme="dark"][data-style="orca"], html[data-theme="dark"][data-style="
 html[data-theme="dark"][data-style="orca"] header, html[data-theme="dark"][data-style="other"][data-view="gallery"] header { background: var(--grain), var(--shade), linear-gradient(180deg, rgba(58,58,58,.2), rgba(45,45,45,.26)); }
 html[data-theme="dark"][data-style="orca"]::before, html[data-theme="dark"][data-style="other"][data-view="gallery"]::before, html[data-theme="dark"][data-style="orca"] #view-detail .dl.dl-patch, html[data-theme="dark"][data-style="other"][data-view="gallery"] #view-detail .dl.dl-patch, html[data-theme="dark"][data-style="orca"] .card::after, html[data-theme="dark"][data-style="other"][data-view="gallery"] .card::after, html[data-theme="dark"][data-style="orca"] .card-face::before, html[data-theme="dark"][data-style="other"][data-view="gallery"] .card-face::before, html[data-theme="dark"][data-style="orca"] .card-face::after, html[data-theme="dark"][data-style="other"][data-view="gallery"] .card-face::after { filter: grayscale(1); }
 html[data-theme="dark"][data-style="orca"] .card-front, html[data-theme="dark"][data-style="other"][data-view="gallery"] .card-front { box-shadow: inset 0 0 38px rgba(130,130,130,.05); }
-/* the selected filter: white with black text */
-html[data-theme="dark"] .hdr-filters .hdr-filter.hdr-filter.active { background-color: #fff; background-image: none; color: #000; }
 /* the front page is flat: no shadows, gradients, vignette or lighting (blur, transparency and grain stay) */
 html[data-theme="dark"][data-view="gallery"] * { box-shadow: none !important; text-shadow: none !important; }
 html[data-theme="dark"][data-view="gallery"] *::before, html[data-theme="dark"][data-view="gallery"] *::after { box-shadow: none !important; text-shadow: none !important; }
@@ -169,6 +167,13 @@ html[data-theme="dark"][data-style="orca"][data-view="gallery"] .card-front, htm
 /* front page background: solid black */
 html[data-theme="dark"][data-style="orca"][data-view="gallery"]::before, html[data-theme="dark"][data-style="other"][data-view="gallery"]::before { background: #000; box-shadow: none; filter: none; }
 html[data-theme="dark"][data-style="orca"][data-view="gallery"] body, html[data-theme="dark"][data-style="other"][data-view="gallery"] body { background-color: #000; }
+/* nav buttons are plain text: 12px regular, 90% white, full white on hover and when selected; For Sale is orange */
+html[data-theme="dark"][data-theme] .hdr-filter, html[data-theme="dark"][data-theme] .hdr-sort, html[data-theme="dark"][data-theme] .hdr-filter-select, html[data-theme="dark"][data-theme] .hdr-back, html[data-theme="dark"][data-theme] #view-detail .dp-jnav .hdr-filter, html[data-theme="dark"][data-theme] .hdr-right .hdr-filter.jn-hdr { background-color: transparent; box-shadow: none; text-shadow: none; font-size: 12px; font-weight: 400; color: rgba(255,255,255,.9); }
+html[data-theme="dark"][data-theme] .hdr-filter.hdr-filter-sale { color: #ff791b; }
+html[data-theme="dark"][data-theme] .hdr-filter:hover, html[data-theme="dark"][data-theme] .hdr-filter:active, html[data-theme="dark"][data-theme] .hdr-filter:focus, html[data-theme="dark"][data-theme] .hdr-sort:hover, html[data-theme="dark"][data-theme] .hdr-sort:active, html[data-theme="dark"][data-theme] .hdr-sort:focus, html[data-theme="dark"][data-theme] .hdr-filter-select:hover, html[data-theme="dark"][data-theme] .hdr-filter-select:active, html[data-theme="dark"][data-theme] .hdr-filter-select:focus, html[data-theme="dark"][data-theme] .hdr-back:hover, html[data-theme="dark"][data-theme] .hdr-back:active, html[data-theme="dark"][data-theme] .hdr-back:focus, html[data-theme="dark"][data-theme] .hdr-filter.active, html[data-theme="dark"][data-theme] .hdr-sort.on, html[data-theme="dark"][data-theme] .hdr-filter.hdr-filter-sale:hover, html[data-theme="dark"][data-theme] .hdr-filter.hdr-filter-sale:active, html[data-theme="dark"][data-theme] .hdr-filter.hdr-filter-sale.active, html[data-theme="dark"][data-theme] #view-detail .dp-jnav .hdr-filter:hover { background-color: transparent; color: #fff; }
+html[data-theme="dark"][data-theme] .hdr-filters .hdr-filter:first-child { padding-left: 0; }
+html[data-theme="dark"] .hdr-right #sort-select { margin-right: -11px; }   /* its arrow lines up with the content edge */
+html[data-theme="dark"] #filter-select { padding-left: 0; }   /* phone filter menu: text starts on the content edge, clear of the logos */
 </style>
 <style id="dark-mode">
 /* ── dark theme ── */
@@ -272,7 +277,7 @@ html[data-theme="dark"] .logo { filter: drop-shadow(0 -0.5px 0 rgba(0,0,0,.14)) 
 html[data-theme="dark"] .hdr-filters, html[data-theme="dark"] .hdr-right { gap: 9px; }
 html[data-theme="dark"] .hdr-filter, html[data-theme="dark"] .hdr-sort, html[data-theme="dark"] .hdr-filter-select, html[data-theme="dark"] .hdr-back {
   border-radius: 12px; border: none;
-  background-color: #18181a;
+  background-color: transparent;
   background-image: none;
   box-shadow: none;
   font-weight: 600; letter-spacing: 0.05em;
@@ -292,15 +297,7 @@ html[data-theme="dark"] .hdr-sort, html[data-theme="dark"] .hdr-filter-select {
 }
 html[data-theme="dark"] .hdr-filter:hover:not(.active), html[data-theme="dark"] .hdr-filter.active { text-decoration: none; }
 html[data-theme="dark"] .hdr-sort:hover, html[data-theme="dark"] .hdr-filter-select:hover { border-radius: 12px; box-shadow: none; }
-html[data-theme="dark"] .hdr-filter.hdr-filter-sale, html[data-theme="dark"] .hdr-filter.hdr-filter-sale.active { color: #fff; font-weight: 600; }
-html[data-theme="dark"] .hdr-filter.hdr-filter-sale { background-color: #ce1a32; background-image: none; }
-html[data-theme="dark"] .hdr-filter.hdr-filter-sale:hover:not(.active) { background-color: #921223; background-image: none; }
-html[data-theme="dark"] .hdr-filter.hdr-filter-sale.active, html[data-theme="dark"] .hdr-filter.hdr-filter-sale:active { background-color: #81101f; background-image: none; }
-html[data-theme="dark"] .hdr-filter:hover:not(.active), html[data-theme="dark"] .hdr-sort:hover, html[data-theme="dark"] .hdr-back:hover { background-color: #0f0f11; background-image: none; }
-html[data-theme="dark"] .hdr-sort:hover, html[data-theme="dark"] .hdr-filter-select:hover { background-image: var(--arrow); }
 html[data-theme="dark"] .hdr-filter.active { text-decoration: none; }
-html[data-theme="dark"] .hdr-filter.active { background-color: #0b0b0c; background-image: none; box-shadow: none; }
-html[data-theme="dark"] .hdr-filter:active, html[data-theme="dark"] .hdr-back:active { background-color: #0b0b0c; background-image: none; box-shadow: none; }
 /* the pressed and selected looks use identical styling; both snap in at once, so a quick click shows the full recess instead of a half-faded one */
 html[data-theme="dark"] .hdr-filter:active, html[data-theme="dark"] .hdr-back:active, html[data-theme="dark"] .hdr-filter.active, html[data-theme="dark"] .hdr-sort:focus, html[data-theme="dark"] .hdr-filter-select:focus, html[data-theme="dark"] .hdr-sort.on { transition: none; }
 /* card text: a very slight etch */
@@ -385,12 +382,7 @@ html[data-theme="dark"] #view-detail #detail-panel > div.dp-num { width: 100%; m
 /* Orca: the outer silver twill glints - fine sparkle plus a stronger sheen */
 html[data-style="orca"] #view-detail .dl-blue::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%3E%3Cfilter%20id='s'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='1.3'%20numOctaves='2'%20seed='3'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='matrix'%20values='0%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%2016%200%200%200%20-10.6'/%3E%3C/filter%3E%3Crect%20width='160'%20height='160'%20filter='url(%23s)'/%3E%3C/svg%3E") 0 0 / 160px 160px, url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='220'%20height='220'%3E%3Cfilter%20id='s'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.7'%20numOctaves='2'%20seed='9'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='matrix'%20values='0%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%2014%200%200%200%20-9.2'/%3E%3C/filter%3E%3Crect%20width='220'%20height='220'%20filter='url(%23s)'/%3E%3C/svg%3E") 40px 70px / 220px 220px, linear-gradient(115deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.34) 14%, rgba(255,255,255,0) 28%, rgba(255,255,255,.28) 52%, rgba(255,255,255,0) 66%, rgba(255,255,255,.22) 84%, rgba(255,255,255,0) 100%); }
 /* the label dims a touch while a button is pressed or toggled on */
-html[data-theme="dark"] .hdr-filter.active, html[data-theme="dark"] .hdr-filter:active, html[data-theme="dark"] .hdr-back:active, html[data-theme="dark"] .hdr-sort.on, html[data-theme="dark"] .hdr-sort:focus, html[data-theme="dark"] .hdr-filter-select:focus { color: rgba(245,245,247,.74); }
-html[data-theme="dark"] .hdr-filter.hdr-filter-sale.active, html[data-theme="dark"] .hdr-filter.hdr-filter-sale:active { color: rgba(255,255,255,.76); }
 /* pressing must look exactly like the selected state: out-rank the hover fill, which is also in play while the mouse is down */
-html[data-theme="dark"] .hdr-filter:hover:not(.active):active, html[data-theme="dark"] .hdr-back:hover:active { background-color: #0b0b0c; background-image: none; box-shadow: none; }
-html[data-theme="dark"] .hdr-filter.hdr-filter-sale:hover:not(.active):active { background-color: #81101f; background-image: none; }
-html[data-theme="dark"] .hdr-sort:focus, html[data-theme="dark"] .hdr-filter-select:focus, html[data-theme="dark"] .hdr-sort.on { background-color: #0b0b0c; background-image: var(--arrow); box-shadow: none; }
 
 
 /* the header's button groups form their own layers; keep them (and their open menus) above the gold rule */
@@ -572,12 +564,12 @@ html[data-theme="dark"] #view-detail .dp-jnav .hdr-filter svg { display: block; 
 html[data-theme="dark"] .hdr-back { width: auto; min-width: 31px; padding: 0 14px 0 11px; gap: 6px; border-radius: 12px; font-size: 12px; }
 html[data-theme="dark"] .hdr-back-label { display: block; line-height: 1; }
 /* detail-page buttons use the home page's button metrics (the home page's pills are the reference): 10px type, .5px tracking, 7px 13px padding, 9px gaps */
-html[data-theme="dark"] .hdr-back { width: auto; height: auto; min-width: 0; padding: 7px 13px; gap: 6px; font-size: 10px; letter-spacing: .5px; line-height: 10px; }
+html[data-theme="dark"] .hdr-back { width: auto; height: auto; min-width: 0; padding: 7px 13px; gap: 6px; font-size: 12px; letter-spacing: .5px; line-height: 12px; }
 html[data-theme="dark"] .hdr-back-chevron { height: 10px; }
 html[data-theme="dark"] .hdr-back-chevron svg { width: 12px; height: 10px; }
-@media (min-width: 769px) { .hdr-left.detail ~ .hdr-right .hdr-filter.jn-hdr { font-size: 10px; gap: 6px; } }
+@media (min-width: 769px) { .hdr-left.detail ~ .hdr-right .hdr-filter.jn-hdr { font-size: 12px; gap: 6px; } }
 .hdr-filter.jn-hdr svg, html[data-theme="dark"] #view-detail .dp-jnav .hdr-filter svg { width: 12px; height: 10px; }
-html[data-theme="dark"] #view-detail .dp-jnav .hdr-filter { font-size: 10px; gap: 6px; }
+html[data-theme="dark"] #view-detail .dp-jnav .hdr-filter { font-size: 12px; gap: 6px; }
 </style>
 </head>
 <body>
