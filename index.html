@@ -476,9 +476,9 @@ html[data-theme="dark"] #view-detail .detail-thumb { box-shadow: 0 1px 2px rgba(
 @media (max-width: 600px) { html[data-theme="dark"] #view-detail #detail-panel .dp-tag { margin: 0 calc(-1 * var(--stack-out-600, 18px)); } }
 /* phones: the name and number are a third smaller */
 /* mobile name/number are back at full size (no zoom) */
-/* nav trim: 3/4 of the original on web, 2/3 on mobile (rows scale with it) */
-@media (min-width: 769px) { html[data-theme="dark"] header::after { bottom: -6px !important; height: 6px !important; background-size: 100% 3px, 100% 3px !important; } }
-@media (max-width: 768px) { html[data-theme="dark"] header::after { bottom: -5.33px !important; height: 5.33px !important; background-size: 100% 2.67px, 100% 2.67px !important; } }
+/* nav trim: 3px on web, 2.67px on mobile (its two rows scale with it) */
+@media (min-width: 769px) { html[data-theme="dark"] header::after { bottom: -3px !important; height: 3px !important; background-size: 100% 1.5px, 100% 1.5px !important; } }
+@media (max-width: 768px) { html[data-theme="dark"] header::after { bottom: -2.67px !important; height: 2.67px !important; background-size: 100% 1.33px, 100% 1.33px !important; } }
 /* mobile: the space at the bottom of the pages is halved */
 @media (max-width: 768px) { #view-detail { padding-bottom: 24px; } #view-detail .detail-layout { margin-bottom: 19.25px; } #view-gallery { padding-bottom: 12px; } .gallery-contact { padding-top: 32px; margin-bottom: 6px; } }
 @media (max-width: 600px) { #view-detail .detail-layout { margin-bottom: 15.75px; } }
