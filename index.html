@@ -232,12 +232,11 @@ html[data-theme="dark"] .detail-thumb::before { display: none; }
 /* phones: the three dropdowns need the room the centre logo takes on the gallery view */
 @media (max-width: 768px) { #view-gallery { padding-top: calc(var(--top) + 24px); } }
 /* phones: no style dropdown on the grid (it stays on jersey pages), so the logo has its room back */
-@media (max-width: 768px) { .hdr-left:not(.detail) ~ .hdr-right #style-select { display: none; } }
-@media (max-width: 600px) { html[data-theme="dark"] .hdr-right { gap: 9px; } #style-select { max-width: 108px; } }
+@media (max-width: 600px) { html[data-theme="dark"] .hdr-right { gap: 9px; } }
 /* the style picker stays on jersey pages; the sort menu doesn't */
 .hdr-left.detail ~ .hdr-right { display: flex; }
 .hdr-left.detail ~ .hdr-right #sort-select { display: none; }
-@media (max-width: 600px) { .logo { height: 30px; } #style-select { max-width: 96px; } }
+@media (max-width: 600px) { .logo { height: 30px; } }
 
 /* nav logos: a very slight etch into the glass */
 html[data-theme="dark"] .logo { filter: drop-shadow(0 -0.5px 0 rgba(0,0,0,.28)) drop-shadow(0 0.5px 0 rgba(255,255,255,.28)) saturate(.97); opacity: .97; }
@@ -542,12 +541,7 @@ html[data-theme="dark"] #view-detail .dp-jnav .hdr-filter { display: inline-flex
 html[data-theme="dark"] #view-detail .dp-jnav .hdr-filter svg { display: block; flex: none; }
 @media (max-width: 768px) { html[data-theme="dark"] #view-detail .dp-jnav { max-width: none; margin: 22px 38.5px -10px; width: auto; } }
 @media (max-width: 600px) { html[data-theme="dark"] #view-detail .dp-jnav { margin: 18px 31.5px -8px; } }
-/* on jersey pages the style dropdown stays hidden until the S key is pressed */
-#style-select { display: none !important; }
-html.show-style #style-select { display: block !important; }
-/* on the home grid the style dropdown is always visible (as before; phones still hide it there); only the jersey pages wait for S */
-@media (min-width: 769px) { .hdr-left:not(.detail) ~ .hdr-right #style-select { display: block !important; } }
-/* previous / next jersey: in the nav bar (after the style dropdown) on wider screens, above the image container in the single-column layout */
+/* previous / next jersey: in the nav bar on wider screens, above the image container in the single-column layout */
 .hdr-filter.jn-hdr { display: none; }
 @media (min-width: 769px) {
   .hdr-left.detail ~ .hdr-right .hdr-filter.jn-hdr { display: inline-flex !important; align-items: center; gap: 7px; font-size: 12px; flex: none; }
@@ -590,7 +584,6 @@ html[data-theme="dark"] #view-detail .dp-jnav .hdr-filter { font-size: 10px; gap
       </select>
     </div>
     <div class="hdr-right">
-      <select id="style-select" class="hdr-sort" aria-label="Style"></select>
       <button type="button" class="hdr-filter jn-btn jn-hdr" data-dir="-1" aria-label="Previous jersey"><svg viewBox="0 0 12 10" width="13" height="11" aria-hidden="true"><path d="M11.2 5H1.4M5.2 1L1.2 5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Previous</span></button><button type="button" class="hdr-filter jn-btn jn-hdr" data-dir="1" aria-label="Next jersey"><span>Next</span><svg viewBox="0 0 12 10" width="13" height="11" aria-hidden="true"><path d="M0.8 5H10.6M6.8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <select id="sort-select" class="hdr-sort">
         <option value="default" selected>Default</option>
@@ -648,16 +641,6 @@ function playerName(p) {
   return { first: first, last: last };
 }
 
-/* the jersey-specific styles (and Canada) are only offered on jersey pages, not on the home page */
-var HOME_STYLES = ['orca', 'rink', 'skate', 'current'];
-function syncStyleOptions() {
-  var sel = document.getElementById('style-select'); if (!sel) return;
-  /* Canada is offered on the home page only while the Canada filter is on, and Other only while the Other or For Sale filter is on (both are always in the full picker on jersey pages) */
-  var keys = S.view === 'detail' ? Object.keys(STYLES) : (S.filter === 'canada' ? ['orca', 'rink', 'canada', 'skate', 'current'] : (S.filter === 'other' || S.filter === 'sale') ? ['orca', 'rink', 'other', 'skate', 'current'] : HOME_STYLES);
-  if (sel.options.length === keys.length && Array.prototype.every.call(sel.options, function(o, i) { return o.value === keys[i]; })) { sel.value = STY.key; return; }
-  sel.innerHTML = keys.map(function(k) { return '<option value="' + k + '">' + STYLES[k].label + '</option>'; }).join('');
-  sel.value = STY.key;
-}
 function show(name) {
   S.view = name;
   document.documentElement.dataset.view = name;
@@ -667,7 +650,6 @@ function show(name) {
   document.querySelector('.hdr-left').classList.toggle('detail', !og);
   /* the home page is always Orca (Canada while the Canada filter is on), however it's reached */
   if (og && typeof applyStyle === 'function') { var homeStyle = S.filter === 'canada' ? 'canada' : (S.filter === 'other' || S.filter === 'sale') ? 'other' : 'orca'; if (STY.key !== homeStyle) applyStyle(homeStyle); }
-  syncStyleOptions();
   alignBack();
   window.scrollTo(0,0);
 }
@@ -1387,8 +1369,6 @@ function applyStyle(key) {
     css += '\nhtml[data-theme="dark"] #view-detail #detail-panel > div.dp-name { font-family: ' + STY.font + ', Impact, "Arial Narrow Bold", sans-serif; }';
     var el = document.createElement('style'); el.id = 'theme-style'; el.textContent = css; document.head.appendChild(el);
   }
-  try { localStorage.setItem('cj-style', key); } catch (e) {}
-  syncStyleOptions();
   if (typeof alignBack === 'function') alignBack();
   tightenNumber(); fitName();
   if (document.fonts && document.fonts.load) document.fonts.load('100px ' + STY.font).then(function() { tightenNumber(); fitName(); });
@@ -1683,7 +1663,6 @@ function setFilter(f) {
   if (f === 'canada') applyStyle('canada');
   else if (f === 'other' || f === 'sale') applyStyle('other');
   else if (STY.key === 'canada' || STY.key === 'other') applyStyle('orca');
-  syncStyleOptions();
   renderGallery();
 }
 
@@ -1698,12 +1677,6 @@ document.getElementById('btn-back').addEventListener('click', function() { histo
 document.getElementById('logo').addEventListener('click', function() { if (S.view !== 'gallery') { history.pushState({}, '', location.pathname + location.search); show('gallery'); renderGallery(); } });
 document.addEventListener('keydown', function(e) { if (e.key==='Escape' && S.view==='detail') { history.pushState({}, '', location.pathname + location.search); show('gallery'); renderGallery(); } });
 window.addEventListener('popstate', function() { route(); });
-/* the style dropdown is hidden until the S key is pressed (press S again to hide it) */
-document.addEventListener('keydown', function(e) {
-  if ((e.key !== 's' && e.key !== 'S') || e.metaKey || e.ctrlKey || e.altKey) return;
-  var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
-  document.documentElement.classList.toggle('show-style');
-});
 /* detail page: left / right arrow keys step through the photos (the lightbox has its own handler while it is open) */
 document.addEventListener('keydown', function(e) {
   if (S.view !== 'detail' || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
@@ -1724,16 +1697,8 @@ function route() {
 }
 
 
-(function() {
-  var sel = document.getElementById('style-select'), saved = 'orca';
-  try { saved = localStorage.getItem('cj-style') || 'orca'; } catch (e) {}
-  syncStyleOptions();
-  sel.addEventListener('change', function() { applyStyle(sel.value); });
-  /* the home page always opens in Orca; a link straight to a jersey keeps the last style until that jersey's own default applies */
-  var pick = saved;
-  if (!location.hash.slice(1)) pick = 'orca';
-  applyStyle(pick);
-})();
+/* every page picks its own style: Orca on the home grid, and each jersey's default on its page */
+applyStyle('orca');
 renderGallery(); route();
 
 /* the live sheet is the source of truth: when it arrives (and differs from the snapshot) the inventory is swapped in */
