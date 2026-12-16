@@ -71,7 +71,7 @@ header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: r
   .hdr-filter-select { display: block; }
 }
 
-.card { background: #f5f5f7; border-radius: 10px; overflow: hidden; cursor: pointer; opacity: 0; animation: cardIn 0.4s ease forwards; position: relative; box-shadow: 0 2px 10px rgba(0,0,0,0.16); transition: box-shadow 0.3s ease; }
+.card { background: #f5f5f7; border-radius: 6px; overflow: hidden; cursor: pointer; opacity: 0; animation: cardIn 0.4s ease forwards; position: relative; box-shadow: 0 2px 10px rgba(0,0,0,0.16); transition: box-shadow 0.3s ease; }
 .card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.3); pointer-events: none; }
 .card:hover { box-shadow: 0 8px 22px rgba(0,0,0,0.32); z-index: 2; }
 @keyframes cardIn { to { opacity: 1; } }
@@ -251,7 +251,7 @@ html[data-theme="dark"] .logo { filter: drop-shadow(0 -0.5px 0 rgba(0,0,0,.14)) 
 /* matte plastic nav buttons: flush with the bar when idle, pushed in when selected */
 html[data-theme="dark"] .hdr-filters, html[data-theme="dark"] .hdr-right { gap: 9px; }
 html[data-theme="dark"] .hdr-filter, html[data-theme="dark"] .hdr-sort, html[data-theme="dark"] .hdr-filter-select, html[data-theme="dark"] .hdr-back {
-  border-radius: 8px; border: none;
+  border-radius: 12px; border: none;
   background-color: #2e4d80;
   background-image: linear-gradient(180deg, #30538c 0%, #2d4d80 40%, #284677 100%);
   box-shadow: inset 0 1px 2px rgba(0,0,0,.043), inset 0 0 0 1px rgba(0,0,0,.046), inset 0 -2px 4px rgba(0,0,0,.023), 0 1px 0 rgba(255,255,255,.026);
@@ -262,7 +262,7 @@ html[data-theme="dark"] .hdr-filter, html[data-theme="dark"] .hdr-sort, html[dat
 }
 html[data-theme="dark"] .hdr-filter { padding: 7px 13px; }
 /* back is a round icon button: just the left arrow */
-html[data-theme="dark"] .hdr-back { width: 28px; height: 28px; padding: 0; gap: 0; justify-content: center; align-items: center; border-radius: 8px; }
+html[data-theme="dark"] .hdr-back { width: 28px; height: 28px; padding: 0; gap: 0; justify-content: center; align-items: center; border-radius: 12px; }
 html[data-theme="dark"] .hdr-back-chevron { display: flex; align-items: center; height: 10px; font-size: 0; line-height: 0; transform: none; }
 html[data-theme="dark"] .hdr-back-chevron svg { display: block; width: 12px; height: 10px; }
 html[data-theme="dark"] .hdr-sort, html[data-theme="dark"] .hdr-filter-select {
@@ -271,7 +271,7 @@ html[data-theme="dark"] .hdr-sort, html[data-theme="dark"] .hdr-filter-select {
   background-repeat: no-repeat; background-position: right 11px center, 0 0; background-size: 14px, 100% 100%;
 }
 html[data-theme="dark"] .hdr-filter:hover:not(.active), html[data-theme="dark"] .hdr-filter.active { text-decoration: none; }
-html[data-theme="dark"] .hdr-sort:hover, html[data-theme="dark"] .hdr-filter-select:hover { border-radius: 8px; box-shadow: inset 0 1px 2px rgba(0,0,0,.043), inset 0 0 0 1px rgba(0,0,0,.046), inset 0 -2px 4px rgba(0,0,0,.023), 0 1px 0 rgba(255,255,255,.026); }
+html[data-theme="dark"] .hdr-sort:hover, html[data-theme="dark"] .hdr-filter-select:hover { border-radius: 12px; box-shadow: inset 0 1px 2px rgba(0,0,0,.043), inset 0 0 0 1px rgba(0,0,0,.046), inset 0 -2px 4px rgba(0,0,0,.023), 0 1px 0 rgba(255,255,255,.026); }
 html[data-theme="dark"] .hdr-filter.hdr-filter-sale, html[data-theme="dark"] .hdr-filter.hdr-filter-sale.active { color: #fff; font-weight: 600; }
 html[data-theme="dark"] .hdr-filter.hdr-filter-sale { background-color: #ce1a32; background-image: linear-gradient(180deg, #d8243c 0%, #cc1c33 40%, #ba192f 100%); }
 html[data-theme="dark"] .hdr-filter.hdr-filter-sale:hover:not(.active) { background-color: #921223; background-image: linear-gradient(180deg, #9c1426 0%, #921223 40%, #831020 100%); }
@@ -380,18 +380,18 @@ html[data-theme="dark"] header::after { z-index: 1; }
 html[data-theme="dark"] .card, html[data-theme="dark"] .card:hover { display: block; background: none; box-shadow: none; overflow: visible; border-radius: 0; transform: none; scale: none; }
 /* outer shadow and glow sit on flat layers that never rotate (blurred shadows on turning 3D faces render as a solid slab in some browsers) */
 html[data-theme="dark"] .card { isolation: isolate; }
-html[data-theme="dark"] .card::before, html[data-theme="dark"] .card::after { content: ''; display: block; position: absolute; inset: 0; z-index: -1; border-radius: 10px; pointer-events: none; background: none; }
+html[data-theme="dark"] .card::before, html[data-theme="dark"] .card::after { content: ''; display: block; position: absolute; inset: 0; z-index: -1; border-radius: 6px; pointer-events: none; background: none; }
 html[data-theme="dark"] .card::before { box-shadow: 0 2px 10px var(--card-shadow); }
 html[data-theme="dark"] .card::after { box-shadow: 0 8px 22px var(--card-shadow), 0 0 28px 2px rgba(70,135,255,.14); opacity: 0; transition: opacity .25s ease; }
 html[data-theme="dark"] .card:hover::after { opacity: 1; box-shadow: 0 8px 22px var(--card-shadow), 0 0 28px 2px rgba(70,135,255,.14); transition: opacity .25s ease; }
-.card-face { border-radius: 10px; overflow: hidden; position: relative; }
+.card-face { border-radius: 6px; overflow: hidden; position: relative; }
 .card-front { display: flex; flex-direction: column; height: 100%; }
 html[data-theme="dark"] .card-front { transition: box-shadow .25s ease; }
 html[data-theme="dark"] .card-front { background: var(--grain), var(--shade), linear-gradient(var(--hdr), var(--hdr)); box-shadow: inset .5px .5px 0 rgba(255,255,255,.11), inset -.5px -.5px 0 rgba(120,170,255,.12), inset 0 0 38px rgba(70,135,255,.1); }
 html[data-theme="dark"] .card:hover .card-front { box-shadow: inset .5px .5px 0 rgba(255,255,255,.123), inset -.5px -.5px 0 rgba(130,180,255,.133), inset 0 0 42px rgba(85,150,255,.122); }
 /* the text on the back is the front's text seen through the card, so it reads mirrored */
 html[data-theme="dark"] .card-face::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: linear-gradient(135deg, rgba(240,247,255,.48) 0%, rgba(160,198,255,.275) 10%, rgba(105,150,235,.1) 28%, rgba(150,190,255,.19) 46%, rgba(110,155,240,.08) 62%, rgba(150,192,255,.25) 84%, rgba(236,245,255,.475) 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-html[data-theme="dark"] .card-face::before { content: ''; position: absolute; inset: 1px; padding: 1px; border-radius: 9px; pointer-events: none; z-index: 1; background: linear-gradient(135deg, rgba(170,205,255,0) 0%, rgba(80,125,215,.3) 22%, rgba(14,32,76,.225) 46%, rgba(96,145,235,.275) 74%, rgba(170,205,255,0) 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+html[data-theme="dark"] .card-face::before { content: ''; position: absolute; inset: 1px; padding: 1px; border-radius: 5px; pointer-events: none; z-index: 1; background: linear-gradient(135deg, rgba(170,205,255,0) 0%, rgba(80,125,215,.3) 22%, rgba(14,32,76,.225) 46%, rgba(96,145,235,.275) 74%, rgba(170,205,255,0) 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 
 /* matte card fill (the glow lives on the card faces) */
 html[data-theme="dark"] .card-img { flex: none; }
@@ -557,7 +557,7 @@ html[data-theme="dark"] #view-detail .dp-jnav .hdr-filter svg { display: block; 
 }
 @media (min-width: 769px) and (max-width: 1100px) { .hdr-left.detail ~ .hdr-right .hdr-filter.jn-hdr span { display: none; } }
 /* back button: an arrow with the word "All" */
-html[data-theme="dark"] .hdr-back { width: auto; min-width: 31px; padding: 0 14px 0 11px; gap: 6px; border-radius: 8px; font-size: 12px; }
+html[data-theme="dark"] .hdr-back { width: auto; min-width: 31px; padding: 0 14px 0 11px; gap: 6px; border-radius: 12px; font-size: 12px; }
 html[data-theme="dark"] .hdr-back-label { display: block; line-height: 1; }
 /* detail-page buttons use the home page's button metrics (the home page's pills are the reference): 10px type, .5px tracking, 7px 13px padding, 9px gaps */
 html[data-theme="dark"] .hdr-back { width: auto; height: auto; min-width: 0; padding: 7px 13px; gap: 6px; font-size: 10px; letter-spacing: .5px; line-height: 10px; }
