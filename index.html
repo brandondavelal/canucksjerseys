@@ -1368,6 +1368,8 @@ function unifyStack(css, st) {
   });
   return css;
 }
+/* Knicks Icon / Association: the same orange glass nav as the Statement pages. A near-black layer under the orange keeps the blue page from greying it */
+STYLES.knicks.extra += '\nhtml[data-theme="dark"][data-theme][data-view="detail"] header { background: var(--grain), var(--shade), linear-gradient(rgba(255,116,1,.294), rgba(255,116,1,.294)), linear-gradient(rgba(14,14,14,.9), rgba(14,14,14,.9)); }';
 /* --page-fill: the page's visible background colour (its base layer, under the same dimming), at 60% */
 function pageFill() {
   var root = document.documentElement;
