@@ -426,7 +426,7 @@ html[data-theme="dark"] .card-info { flex: 1 1 auto; background: none; }
   #view-detail .detail-layout { flex-direction: column; align-items: center; gap: calc(52px + var(--stack-out, 28px)); }
   #view-detail .detail-wrap { flex: none; width: 100%; max-width: 760px; }
   #view-detail .detail-imgs { width: 100%; min-width: 0; }
-  #view-detail .detail-panel { width: 100%; max-width: 420px; min-height: 0; flex: none; }
+  #view-detail .detail-panel { width: 100%; max-width: 760px; min-height: 0; flex: none; }
 }
 /* red plastic call-to-action, same treatment as the For Sale tab */
 html[data-theme="dark"] #view-detail #detail-panel .cta-buy {
@@ -499,6 +499,14 @@ html[data-theme="dark"] #view-detail .detail-thumb { box-shadow: 0 1px 2px rgba(
 }
 /* mobile: the name plate hugs its lettering (centred even if it is wider than the column) */
 @media (max-width: 768px) {
+  html[data-theme="dark"] #view-detail #detail-panel > div.dp-name.dp-name-tw { align-self: flex-start; position: relative; left: 50%; transform: translateX(-50%); width: fit-content; max-width: none !important; margin-left: 0; margin-right: 0; }
+  html[data-theme="dark"] #view-detail #detail-panel > div.dp-name.dp-name-tw svg { max-width: none !important; }
+}
+/* web: as on phones, the name, number and tag run as wide as the twill stack round the photo */
+@media (min-width: 769px) {
+  html[data-theme="dark"] #view-detail #detail-panel > div.dp-num svg { max-width: none !important; width: calc(100% + 2 * var(--stack-out, 28px)); margin: 0 calc(-1 * var(--stack-out, 28px)) !important; flex: none; }
+  html[data-theme="dark"] #view-detail #detail-panel .dp-tag { align-self: stretch; width: auto; max-width: none; margin: 0 calc(-1 * var(--stack-out, 28px)); }
+  html[data-theme="dark"] #view-detail #detail-panel .dp-tag-nba { align-self: stretch; width: auto; max-width: none; margin: 0 calc(-1 * var(--stack-out, 28px) + 5.63% + .1126 * var(--stack-out, 28px)) 0 calc(-1 * var(--stack-out, 28px)); } /* leaves room for the side tab */
   html[data-theme="dark"] #view-detail #detail-panel > div.dp-name.dp-name-tw { align-self: flex-start; position: relative; left: 50%; transform: translateX(-50%); width: fit-content; max-width: none !important; margin-left: 0; margin-right: 0; }
   html[data-theme="dark"] #view-detail #detail-panel > div.dp-name.dp-name-tw svg { max-width: none !important; }
 }
@@ -1574,8 +1582,8 @@ function renderNameTwill(box) {
   var FONT = STY.font + ", Impact, 'Arial Narrow Bold', sans-serif", fixedGap = !!STY.nameTwill, layers = STY.nameLayers || [getComputedStyle(box).color], K = layers.length;
   var BAND = STY.band, OUT = BAND * (STY.nameMul ? STY.nameMul.reduce(function(a, b) { return a + b; }, 0) : K - 1), PAD = OUT + 12 + (STY.nameBold || 0) / 2, RING = 2.4, LETTER_GAP = 8, SPACE = .28, DOT = .15;
   var panelW = document.getElementById('detail-panel').clientWidth, c = document.createElement('canvas').getContext('2d');
-  /* phones: the name may be as wide as the twill stack round the photo */
-  if (window.innerWidth <= 768) panelW += 2 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue(window.innerWidth <= 600 ? '--stack-out-600' : '--stack-out-768')) || 0);
+  /* the name may be as wide as the twill stack round the photo */
+  panelW += 2 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue(window.innerWidth <= 600 ? '--stack-out-600' : window.innerWidth <= 768 ? '--stack-out-768' : '--stack-out')) || 0);
   var chars = text.split('');
   /* Flying V sets its letters a fixed 8px apart; every other style keeps the natural letter-spacing (pulled in by the style's name tracking) */
   var lsEm = .03, avg = 0;
@@ -1638,18 +1646,10 @@ function renderNameTwill(box) {
     return { xs: xs, ys: ys, inkW: inkW, w: fixedGap ? cur : maxR - minL, asc: asc, desc: desc };
   };
   /* the name and the number always scale together, at the same rate, as the window is resized */
-  var webScale = 1, numSvg = document.querySelector('#detail-panel .dp-num svg'), numW = numSvg && numSvg.viewBox && numSvg.viewBox.baseVal.width || 0, FS, L;
-  if (window.innerWidth <= 768) {
-    /* phones: the number fills the stack width, so the name (20% larger lettering at a 390px-wide phone) follows the same width */
-    var so6 = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stack-out-600')) || 0;
-    FS = 75.4 * 1.2; L = layout(FS); webScale = panelW / (327 + 2 * so6);
-    if (numSvg) numSvg.style.width = '';
-  } else {
-    /* web: one shared scale, 1 until the details column is narrower than the wider of the two */
-    var nat = layout(75.4).w + 2 * PAD, sc = panelW > 0 ? Math.min(1, panelW / Math.max(nat, numW)) : 1;
-    FS = 75.4; L = layout(FS); webScale = sc; /* the name is drawn at full size and the whole plate (padding and stitching too) is scaled with the number */
-    if (numSvg) { numSvg.style.maxWidth = 'none'; numSvg.style.width = (numW * sc).toFixed(2) + 'px'; }
-  }
+  /* the number fills the stack width, so the name (20% larger lettering at a 390px-wide phone) follows the same width */
+  var numSvg = document.querySelector('#detail-panel .dp-num svg'), so6 = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stack-out-600')) || 0;
+  var FS = 75.4 * 1.2, L = layout(FS), webScale = panelW / (327 + 2 * so6);
+  if (numSvg) numSvg.style.width = '';
   var W = Math.ceil(L.w + 2 * PAD), H = Math.ceil(L.asc + L.desc + 2 * PAD), base = PAD + L.asc, off = (W - L.w) / 2;
   if (panelW > 0 && W * webScale > panelW) webScale = panelW / W; /* a very long name never outgrows the column */
   var texts = chars.map(function(ch, i) { if (L.xs[i] === null) return ''; if (ch === '.') { var ds = FS * DOT; return '<rect x="' + (L.xs[i] + PAD).toFixed(1) + '" y="' + (base + inkMeasure(FS, FONT, 'H').actualBoundingBoxDescent - ds).toFixed(1) + '" width="' + ds.toFixed(1) + '" height="' + ds.toFixed(1) + '"/>'; } return '<text x="' + (L.xs[i] + PAD).toFixed(1) + '" y="' + (base + L.ys[i]).toFixed(1) + '">' + esc(ch) + '</text>'; }).join('');
