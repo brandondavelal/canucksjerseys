@@ -61,8 +61,7 @@ header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: r
 .hdr-sort:focus { outline: none; }
 .hdr-sort:hover { box-shadow: 0 1px 0 0 #000000; border-radius: 0; }
 
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 16px; }
-@media (max-width: 1180px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 16px; }
 @media (max-width: 924px)  {
   .grid { grid-template-columns: repeat(2, 1fr); }
 }
@@ -744,7 +743,7 @@ function renderGallery() {
   var sale = S.filter === 'sale';
   g.innerHTML = list.map(function(p, i) {
     /* card photos are the small sizes (the browser picks 360 / 800 / 1200 / 1800px by card width and screen density); the full file only loads in the lightbox */
-    var GRID_SIZES = '(max-width: 600px) 100vw, (max-width: 924px) 50vw, (max-width: 1180px) 33vw, 25vw';
+    var GRID_SIZES = '(max-width: 600px) 100vw, (max-width: 924px) 50vw, (max-width: 1260px) 33vw, 388px';
     var cardImg = function(src, cls) {
       var set = photoSrcset(src, ['th', 'sm', 'md', 'lg']);
       return '<img' + (cls ? ' class="' + cls + '"' : '') + ' loading="lazy" decoding="async" src="' + photoSize(src, 'sm') + '"' + (set ? ' srcset="' + set + '" sizes="' + GRID_SIZES + '"' : '') + ' alt="' + esc(p.player) + '">';
