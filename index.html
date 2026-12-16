@@ -685,7 +685,7 @@ function show(name) {
   var og = name === 'gallery';
   document.querySelector('.hdr-left').classList.toggle('detail', !og);
   /* the home page is always Orca (Canada while the Canada filter is on), however it's reached */
-  if (og && typeof applyStyle === 'function') { var homeStyle = S.filter === 'canada' ? 'canada' : (S.filter === 'other' || S.filter === 'sale') ? 'other' : 'orca'; if (STY.key !== homeStyle) applyStyle(homeStyle); }
+  if (og && typeof applyStyle === 'function') { var homeStyle = (S.filter === 'other' || S.filter === 'sale') ? 'other' : 'orca'; if (STY.key !== homeStyle) applyStyle(homeStyle); }
   alignBack();
   pageFill();
   window.scrollTo(0,0);
@@ -1739,9 +1739,8 @@ function setFilter(f) {
     b.classList.toggle('active', b.dataset.filter === f);
   });
   document.getElementById('filter-select').value = f;
-  /* the Canada filter brings the Canada style, and the Other and For Sale filters the Other style; leaving the filter drops back to Orca */
-  if (f === 'canada') applyStyle('canada');
-  else if (f === 'other' || f === 'sale') applyStyle('other');
+  /* the Other and For Sale filters bring the Other style; every other filter, Canada included, uses the standard Orca grid */
+  if (f === 'other' || f === 'sale') applyStyle('other');
   else if (STY.key === 'canada' || STY.key === 'other') applyStyle('orca');
   renderGallery();
 }
