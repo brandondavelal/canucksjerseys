@@ -219,9 +219,8 @@ html[data-theme="dark"][data-view="gallery"]::before { box-shadow: inset 0 0 0 1
 /* the nav glass drops that shade for a faint lift, so it reads lighter than the page and cards */
 html[data-theme="dark"] header { --shade: linear-gradient(rgba(255,255,255,.055), rgba(255,255,255,.055)); }
 /* polished-metal strokes: header rule + card outlines */
-html[data-theme="dark"] header { border-bottom: none; box-shadow: 0 3px 12px rgba(0,0,0,.043), inset 0 1px 0 rgba(255,255,255,.106), inset 0 -1px 0 rgba(255,255,255,.02); }
+html[data-theme="dark"] header { border-bottom: none; box-shadow: 0 1px 0 rgba(255,255,255,.24), 0 3px 12px rgba(0,0,0,.043), inset 0 1px 0 rgba(255,255,255,.106), inset 0 -1px 0 rgba(255,255,255,.02); }
 html[data-theme="dark"] header::before { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.046); }
-html[data-theme="dark"] header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px; pointer-events: none; background: linear-gradient(90deg, #565862 0%, #565862 8%, #494b53 16%, #737684 24%, #999ca7 32%, #d7d8dc 40%, #ffffff 50%, #d7d8dc 60%, #999ca7 68%, #737684 76%, #494b53 84%, #565862 92%, #565862 100%) 0 0 / 100% 4px no-repeat, linear-gradient(90deg, #2e2f34 0%, #2e2f34 8%, #1f2024 18%, #494b53 28%, #737684 38%, #a8abb4 50%, #737684 62%, #494b53 72%, #1f2024 82%, #2e2f34 92%, #2e2f34 100%) 0 100% / 100% 4px no-repeat; }
 
 /* jersey pages: metal stroke round the photos; selected thumb = same stroke, 4px */
 html[data-theme="dark"] .detail-main { position: relative; }
@@ -259,7 +258,7 @@ html[data-theme="dark"] .logo { filter: drop-shadow(0 -0.5px 0 rgba(0,0,0,.14)) 
 html[data-theme="dark"] .hdr-filters, html[data-theme="dark"] .hdr-right { gap: 9px; }
 html[data-theme="dark"] .hdr-filter, html[data-theme="dark"] .hdr-sort, html[data-theme="dark"] .hdr-filter-select, html[data-theme="dark"] .hdr-back {
   border-radius: 12px; border: none;
-  background-color: #2e4d80;
+  background-color: #333336;
   background-image: none;
   box-shadow: none;
   font-weight: 600; letter-spacing: 0.05em;
@@ -283,11 +282,11 @@ html[data-theme="dark"] .hdr-filter.hdr-filter-sale, html[data-theme="dark"] .hd
 html[data-theme="dark"] .hdr-filter.hdr-filter-sale { background-color: #ce1a32; background-image: none; }
 html[data-theme="dark"] .hdr-filter.hdr-filter-sale:hover:not(.active) { background-color: #921223; background-image: none; }
 html[data-theme="dark"] .hdr-filter.hdr-filter-sale.active, html[data-theme="dark"] .hdr-filter.hdr-filter-sale:active { background-color: #81101f; background-image: none; }
-html[data-theme="dark"] .hdr-filter:hover:not(.active), html[data-theme="dark"] .hdr-sort:hover, html[data-theme="dark"] .hdr-back:hover { background-color: #162846; background-image: none; }
+html[data-theme="dark"] .hdr-filter:hover:not(.active), html[data-theme="dark"] .hdr-sort:hover, html[data-theme="dark"] .hdr-back:hover { background-color: #222224; background-image: none; }
 html[data-theme="dark"] .hdr-sort:hover, html[data-theme="dark"] .hdr-filter-select:hover { background-image: var(--arrow); }
 html[data-theme="dark"] .hdr-filter.active { text-decoration: none; }
-html[data-theme="dark"] .hdr-filter.active { background-color: #193157; background-image: none; box-shadow: none; }
-html[data-theme="dark"] .hdr-filter:active, html[data-theme="dark"] .hdr-back:active { background-color: #193157; background-image: none; box-shadow: none; }
+html[data-theme="dark"] .hdr-filter.active { background-color: #0b0b0c; background-image: none; box-shadow: none; }
+html[data-theme="dark"] .hdr-filter:active, html[data-theme="dark"] .hdr-back:active { background-color: #0b0b0c; background-image: none; box-shadow: none; }
 /* the pressed and selected looks use identical styling; both snap in at once, so a quick click shows the full recess instead of a half-faded one */
 html[data-theme="dark"] .hdr-filter:active, html[data-theme="dark"] .hdr-back:active, html[data-theme="dark"] .hdr-filter.active, html[data-theme="dark"] .hdr-sort:focus, html[data-theme="dark"] .hdr-filter-select:focus, html[data-theme="dark"] .hdr-sort.on { transition: none; }
 /* card text: a very slight etch */
@@ -375,14 +374,13 @@ html[data-style="orca"] #view-detail .dl-blue::after { content: ''; position: ab
 html[data-theme="dark"] .hdr-filter.active, html[data-theme="dark"] .hdr-filter:active, html[data-theme="dark"] .hdr-back:active, html[data-theme="dark"] .hdr-sort.on, html[data-theme="dark"] .hdr-sort:focus, html[data-theme="dark"] .hdr-filter-select:focus { color: rgba(245,245,247,.74); }
 html[data-theme="dark"] .hdr-filter.hdr-filter-sale.active, html[data-theme="dark"] .hdr-filter.hdr-filter-sale:active { color: rgba(255,255,255,.76); }
 /* pressing must look exactly like the selected state: out-rank the hover fill, which is also in play while the mouse is down */
-html[data-theme="dark"] .hdr-filter:hover:not(.active):active, html[data-theme="dark"] .hdr-back:hover:active { background-color: #193157; background-image: none; box-shadow: none; }
+html[data-theme="dark"] .hdr-filter:hover:not(.active):active, html[data-theme="dark"] .hdr-back:hover:active { background-color: #0b0b0c; background-image: none; box-shadow: none; }
 html[data-theme="dark"] .hdr-filter.hdr-filter-sale:hover:not(.active):active { background-color: #81101f; background-image: none; }
-html[data-theme="dark"] .hdr-sort:focus, html[data-theme="dark"] .hdr-filter-select:focus, html[data-theme="dark"] .hdr-sort.on { background-color: #193157; background-image: var(--arrow); box-shadow: none; }
+html[data-theme="dark"] .hdr-sort:focus, html[data-theme="dark"] .hdr-filter-select:focus, html[data-theme="dark"] .hdr-sort.on { background-color: #0b0b0c; background-image: var(--arrow); box-shadow: none; }
 
 
 /* the header's button groups form their own layers; keep them (and their open menus) above the gold rule */
 .hdr-right, .hdr-filters { z-index: 2; }
-html[data-theme="dark"] header::after { z-index: 1; }
 /* flip card: the front keeps the card look, the back shows the second photo */
 html[data-theme="dark"] .card, html[data-theme="dark"] .card:hover { display: block; background: none; box-shadow: none; overflow: visible; border-radius: 0; transform: none; scale: none; }
 /* outer shadow and glow sit on flat layers that never rotate (blurred shadows on turning 3D faces render as a solid slab in some browsers) */
@@ -472,8 +470,6 @@ html[data-theme="dark"] #view-detail .detail-thumb { box-shadow: 0 1px 2px rgba(
 /* phones: the name and number are a third smaller */
 /* mobile name/number are back at full size (no zoom) */
 /* nav trim: 4px on web, 3.56px on mobile (its two rows scale with it) */
-@media (min-width: 769px) { html[data-theme="dark"] header::after { bottom: -1.78px !important; height: 1.78px !important; background-size: 100% .89px, 100% .89px !important; } }
-@media (max-width: 768px) { html[data-theme="dark"] header::after { bottom: -1.58px !important; height: 1.58px !important; background-size: 100% .79px, 100% .79px !important; } }
 /* mobile: the space at the bottom of the pages is halved */
 @media (max-width: 768px) { #view-detail { padding-bottom: 24px; } #view-detail .detail-layout { margin-bottom: 19.25px; } #view-gallery { padding-bottom: 12px; } .gallery-contact { padding-top: 32px; margin-bottom: 6px; } }
 @media (max-width: 600px) { #view-detail .detail-layout { margin-bottom: 15.75px; } }
