@@ -151,7 +151,7 @@ header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: r
 
 /* neutral blacks and greys, not navy: page background, cards and nav glass (Orca, plus the home grid under the Other / For Sale filters) */
 html[data-theme="dark"][data-style="orca"], html[data-theme="dark"][data-style="other"][data-view="gallery"] { --bg: #030303; --hdr: rgba(54,54,54,.24); --card: rgba(13,13,13,.6); --card-hi: #222222; --pop: #141414; }
-html[data-theme="dark"][data-style="orca"] header, html[data-theme="dark"][data-style="other"][data-view="gallery"] header { background: var(--grain), var(--shade), linear-gradient(180deg, rgba(58,58,58,.2), rgba(45,45,45,.26)); }
+html[data-theme="dark"][data-style="orca"] header, html[data-theme="dark"][data-style="other"][data-view="gallery"] header { background: var(--grain), var(--shade), linear-gradient(rgba(52,52,52,.23), rgba(52,52,52,.23)); }
 html[data-theme="dark"][data-style="orca"]::before, html[data-theme="dark"][data-style="other"][data-view="gallery"]::before, html[data-theme="dark"][data-style="orca"] #view-detail .dl.dl-patch, html[data-theme="dark"][data-style="other"][data-view="gallery"] #view-detail .dl.dl-patch, html[data-theme="dark"][data-style="orca"] .card::after, html[data-theme="dark"][data-style="other"][data-view="gallery"] .card::after, html[data-theme="dark"][data-style="orca"] .card-face::before, html[data-theme="dark"][data-style="other"][data-view="gallery"] .card-face::before, html[data-theme="dark"][data-style="orca"] .card-face::after, html[data-theme="dark"][data-style="other"][data-view="gallery"] .card-face::after { filter: grayscale(1); }
 html[data-theme="dark"][data-style="orca"] .card-front, html[data-theme="dark"][data-style="other"][data-view="gallery"] .card-front { box-shadow: inset 0 0 38px rgba(130,130,130,.05); }
 /* the front page is flat: no shadows, gradients, vignette or lighting (blur, transparency and grain stay) */
@@ -199,7 +199,7 @@ html[data-theme="dark"] {
 
 
 html[data-theme="dark"] body { background-color: var(--bg); background-image: var(--bg-image); background-attachment: fixed; color: var(--text); }
-html[data-theme="dark"] header { background: var(--grain), var(--shade), linear-gradient(180deg, rgba(12,64,164,0.2), rgba(6,48,128,0.26)); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); border-bottom-color: var(--line); }
+html[data-theme="dark"] header { background: var(--grain), var(--shade), linear-gradient(rgba(12,64,164,0.2), rgba(12,64,164,0.2)); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); border-bottom-color: var(--line); }
 html[data-theme="dark"] .hdr-back { color: var(--text); }
 html[data-theme="dark"] .hdr-back:hover { color: var(--text); }
 html[data-theme="dark"] .hdr-filter, html[data-theme="dark"] .hdr-filter.active { color: var(--text); }
@@ -246,7 +246,7 @@ html[data-theme="dark"][data-view="gallery"]::before { box-shadow: inset 0 0 0 1
 /* the nav glass has its own shade, a touch lighter than the one on the cards */
 html[data-theme="dark"] header { --shade: linear-gradient(rgba(0,0,0,.16), rgba(0,0,0,.16)); }
 /* polished-metal strokes: header rule + card outlines */
-html[data-theme="dark"] header { border-bottom: none; box-shadow: 0 1px 0 rgba(255,255,255,.12), 0 3px 12px rgba(0,0,0,.014); }
+html[data-theme="dark"] header { border-bottom: none; box-shadow: 0 1px 0 rgba(255,255,255,.12); }
 
 /* jersey pages: metal stroke round the photos; selected thumb = same stroke, 4px */
 html[data-theme="dark"] .detail-main { position: relative; }
