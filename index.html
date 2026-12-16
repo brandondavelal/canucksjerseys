@@ -209,6 +209,8 @@ html[data-theme="dark"] { --shade: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.2
 html[data-theme="dark"]::before { box-shadow: inset 0 0 0 100vmax rgba(0,0,0,.2); }
 /* the home grid sits on a deeper background than the jersey pages */
 html[data-theme="dark"][data-view="gallery"]::before { box-shadow: inset 0 0 0 100vmax rgba(0,0,0,.65); }
+/* the nav glass drops that shade for a faint lift, so it reads lighter than the page and cards */
+html[data-theme="dark"] header { --shade: linear-gradient(rgba(255,255,255,.055), rgba(255,255,255,.055)); }
 /* polished-metal strokes: header rule + card outlines */
 html[data-theme="dark"] header { border-bottom: none; box-shadow: 0 3px 12px rgba(0,0,0,.043), inset 0 1px 0 rgba(255,255,255,.106), inset 0 -1px 0 rgba(255,255,255,.02); }
 html[data-theme="dark"] header::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,.034) 0%, transparent 46%); box-shadow: inset 0 0 40px rgba(70,135,255,.12), inset 0 -18px 30px -12px rgba(110,170,255,.1), inset 0 1px 0 rgba(255,255,255,.046); }
@@ -463,8 +465,8 @@ html[data-theme="dark"] #view-detail .detail-thumb { box-shadow: 0 1px 2px rgba(
 /* phones: the name and number are a third smaller */
 /* mobile name/number are back at full size (no zoom) */
 /* nav trim: 4px on web, 3.56px on mobile (its two rows scale with it) */
-@media (min-width: 769px) { html[data-theme="dark"] header::after { bottom: -4px !important; height: 4px !important; background-size: 100% 2px, 100% 2px !important; } }
-@media (max-width: 768px) { html[data-theme="dark"] header::after { bottom: -3.56px !important; height: 3.56px !important; background-size: 100% 1.78px, 100% 1.78px !important; } }
+@media (min-width: 769px) { html[data-theme="dark"] header::after { bottom: -2.67px !important; height: 2.67px !important; background-size: 100% 1.33px, 100% 1.33px !important; } }
+@media (max-width: 768px) { html[data-theme="dark"] header::after { bottom: -2.37px !important; height: 2.37px !important; background-size: 100% 1.19px, 100% 1.19px !important; } }
 /* mobile: the space at the bottom of the pages is halved */
 @media (max-width: 768px) { #view-detail { padding-bottom: 24px; } #view-detail .detail-layout { margin-bottom: 19.25px; } #view-gallery { padding-bottom: 12px; } .gallery-contact { padding-top: 32px; margin-bottom: 6px; } }
 @media (max-width: 600px) { #view-detail .detail-layout { margin-bottom: 15.75px; } }
