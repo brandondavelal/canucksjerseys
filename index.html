@@ -165,7 +165,7 @@ html[data-theme="dark"] {
 
 
 html[data-theme="dark"] body { background-color: var(--bg); background-image: var(--bg-image); background-attachment: fixed; color: var(--text); }
-html[data-theme="dark"] header { background: var(--grain), var(--shade), linear-gradient(180deg, rgba(255,255,255,.057) 0%, rgba(255,255,255,.02) 49%, rgba(0,0,0,0) 50%, rgba(0,6,14,.046) 100%), linear-gradient(180deg, rgba(12,64,164,0.2), rgba(6,48,128,0.26)); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); border-bottom-color: var(--line); }
+html[data-theme="dark"] header { background: var(--grain), var(--shade), linear-gradient(180deg, rgba(12,64,164,0.2), rgba(6,48,128,0.26)); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); border-bottom-color: var(--line); }
 html[data-theme="dark"] .hdr-back { color: var(--text); }
 html[data-theme="dark"] .hdr-back:hover { color: var(--text); }
 html[data-theme="dark"] .hdr-filter, html[data-theme="dark"] .hdr-filter.active { color: var(--text); }
@@ -213,7 +213,7 @@ html[data-theme="dark"][data-view="gallery"]::before { box-shadow: inset 0 0 0 1
 html[data-theme="dark"] header { --shade: linear-gradient(rgba(255,255,255,.055), rgba(255,255,255,.055)); }
 /* polished-metal strokes: header rule + card outlines */
 html[data-theme="dark"] header { border-bottom: none; box-shadow: 0 3px 12px rgba(0,0,0,.043), inset 0 1px 0 rgba(255,255,255,.106), inset 0 -1px 0 rgba(255,255,255,.02); }
-html[data-theme="dark"] header::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,.034) 0%, transparent 46%); box-shadow: inset 0 0 40px rgba(70,135,255,.12), inset 0 -18px 30px -12px rgba(110,170,255,.1), inset 0 1px 0 rgba(255,255,255,.046); }
+html[data-theme="dark"] header::before { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.046); }
 html[data-theme="dark"] header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px; pointer-events: none; background: linear-gradient(90deg, #565862 0%, #565862 8%, #494b53 16%, #737684 24%, #999ca7 32%, #d7d8dc 40%, #ffffff 50%, #d7d8dc 60%, #999ca7 68%, #737684 76%, #494b53 84%, #565862 92%, #565862 100%) 0 0 / 100% 4px no-repeat, linear-gradient(90deg, #2e2f34 0%, #2e2f34 8%, #1f2024 18%, #494b53 28%, #737684 38%, #a8abb4 50%, #737684 62%, #494b53 72%, #1f2024 82%, #2e2f34 92%, #2e2f34 100%) 0 100% / 100% 4px no-repeat; }
 
 /* jersey pages: metal stroke round the photos; selected thumb = same stroke, 4px */
