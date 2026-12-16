@@ -394,14 +394,14 @@ html[data-theme="dark"] .card-front, html[data-theme="dark"] .card-back { transi
 .card-edge.e-t, .card-edge.e-b { left: 3px; right: 3px; height: 10px; background: linear-gradient(180deg, #112341, #3466b7 50%, #112341); }
 .card-edge.e-t { top: -5px; transform: rotateX(90deg); }
 .card-edge.e-b { bottom: -5px; transform: rotateX(-90deg); }
-html[data-theme="dark"] .card-front { background: var(--grain), var(--hdr); box-shadow: inset 1px 1px 0 rgba(255,255,255,.22), inset -1px -1px 0 rgba(120,170,255,.24), inset 0 0 38px rgba(70,135,255,.3); }
-html[data-theme="dark"] .card-back { background: var(--grain), var(--hdr); box-shadow: inset 1px 1px 0 rgba(255,255,255,.22), inset -1px -1px 0 rgba(120,170,255,.24), inset 0 0 38px rgba(70,135,255,.3); }
-html[data-theme="dark"] .card:hover .card-front { box-shadow: inset 1px 1px 0 rgba(255,255,255,.3), inset -1px -1px 0 rgba(130,180,255,.32), inset 0 0 50px rgba(85,150,255,.5); }
-html[data-theme="dark"] .card:hover .card-back { box-shadow: inset 1px 1px 0 rgba(255,255,255,.3), inset -1px -1px 0 rgba(130,180,255,.32), inset 0 0 50px rgba(85,150,255,.5); }
+html[data-theme="dark"] .card-front { background: var(--grain), var(--hdr); box-shadow: inset .5px .5px 0 rgba(255,255,255,.22), inset -.5px -.5px 0 rgba(120,170,255,.24), inset 0 0 38px rgba(70,135,255,.3); }
+html[data-theme="dark"] .card-back { background: var(--grain), var(--hdr); box-shadow: inset .5px .5px 0 rgba(255,255,255,.22), inset -.5px -.5px 0 rgba(120,170,255,.24), inset 0 0 38px rgba(70,135,255,.3); }
+html[data-theme="dark"] .card:hover .card-front { box-shadow: inset .5px .5px 0 rgba(255,255,255,.3), inset -.5px -.5px 0 rgba(130,180,255,.32), inset 0 0 50px rgba(85,150,255,.5); }
+html[data-theme="dark"] .card:hover .card-back { box-shadow: inset .5px .5px 0 rgba(255,255,255,.3), inset -.5px -.5px 0 rgba(130,180,255,.32), inset 0 0 50px rgba(85,150,255,.5); }
 /* the text on the back is the front's text seen through the card, so it reads mirrored */
 html[data-theme="dark"] .card.loaded .card-back .card-info { opacity: .4; transform: scaleX(-1); filter: blur(0.8px); }
-html[data-theme="dark"] .card-face::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; background: linear-gradient(135deg, rgba(240,247,255,.96) 0%, rgba(160,198,255,.55) 10%, rgba(105,150,235,.2) 28%, rgba(150,190,255,.38) 46%, rgba(110,155,240,.16) 62%, rgba(150,192,255,.5) 84%, rgba(236,245,255,.95) 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-html[data-theme="dark"] .card-face::before { content: ''; position: absolute; inset: 2px; padding: 2px; border-radius: 4px; pointer-events: none; z-index: 1; background: linear-gradient(135deg, rgba(170,205,255,.0) 0%, rgba(80,125,215,.6) 22%, rgba(14,32,76,.45) 46%, rgba(96,145,235,.55) 74%, rgba(170,205,255,.0) 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+html[data-theme="dark"] .card-face::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: linear-gradient(135deg, rgba(240,247,255,.96) 0%, rgba(160,198,255,.55) 10%, rgba(105,150,235,.2) 28%, rgba(150,190,255,.38) 46%, rgba(110,155,240,.16) 62%, rgba(150,192,255,.5) 84%, rgba(236,245,255,.95) 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+html[data-theme="dark"] .card-face::before { content: ''; position: absolute; inset: 1px; padding: 1px; border-radius: 5px; pointer-events: none; z-index: 1; background: linear-gradient(135deg, rgba(170,205,255,.0) 0%, rgba(80,125,215,.6) 22%, rgba(14,32,76,.45) 46%, rgba(96,145,235,.55) 74%, rgba(170,205,255,.0) 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 
 /* matte card fill (the glow lives on the card faces) */
 html[data-theme="dark"] .card-img { flex: none; }
@@ -468,7 +468,7 @@ html[data-theme="dark"] #view-detail .detail-thumb { box-shadow: 0 1px 2px rgba(
   html[data-theme="dark"] .card:hover .card-tilt { scale: none; transform: none; }
   html[data-theme="dark"] .card:hover::before { opacity: 1; transition: none; }
   html[data-theme="dark"] .card:hover::after { opacity: 0; transition: none; }
-  html[data-theme="dark"] .card:hover .card-front, html[data-theme="dark"] .card:hover .card-back { box-shadow: inset 1px 1px 0 rgba(255,255,255,.22), inset -1px -1px 0 rgba(120,170,255,.24), inset 0 0 38px rgba(70,135,255,.3); }
+  html[data-theme="dark"] .card:hover .card-front, html[data-theme="dark"] .card:hover .card-back { box-shadow: inset .5px .5px 0 rgba(255,255,255,.22), inset -.5px -.5px 0 rgba(120,170,255,.24), inset 0 0 38px rgba(70,135,255,.3); }
   .card:hover .card-img:not(.skeleton) img.card-img-alt { opacity: 0; }
 }
 /* phones: the MeiGray tag runs as wide as the photo container, outer twill edge to edge */
