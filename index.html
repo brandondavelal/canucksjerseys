@@ -159,7 +159,7 @@ html[data-theme="dark"][data-view="gallery"] * { box-shadow: none !important; te
 html[data-theme="dark"][data-view="gallery"] *::before, html[data-theme="dark"][data-view="gallery"] *::after { box-shadow: none !important; text-shadow: none !important; }
 html[data-theme="dark"][data-view="gallery"] .logo { filter: saturate(.97); }
 /* West Coast Express jersey pages keep the original navy nav (other Orca pages are grey) */
-html[data-theme="dark"][data-style="orca"][data-view="detail"][data-wce] header { background: var(--grain), var(--shade), linear-gradient(rgba(12,64,164,0.2), rgba(12,64,164,0.2)); }
+html[data-theme="dark"][data-style="orca"][data-view="detail"][data-wce] header { background: var(--grain), linear-gradient(rgba(28,49,103,.8), rgba(28,49,103,.8)); }
 html[data-theme="dark"][data-view="gallery"]::before { background: var(--noise1) 0 0 / 300px 300px, var(--noise2) 0 0 / 260px 260px, var(--grain), linear-gradient(#081029, #081029); background-blend-mode: overlay, normal, normal, normal; }
 html[data-theme="dark"][data-view="gallery"] header { background: var(--grain), var(--shade), linear-gradient(rgba(12,64,164,0.2), rgba(12,64,164,0.2)); }
 html[data-theme="dark"][data-style="orca"][data-view="gallery"] header, html[data-theme="dark"][data-style="other"][data-view="gallery"] header { background: var(--grain), var(--shade), linear-gradient(rgba(52,52,52,.23), rgba(52,52,52,.23)); }
@@ -184,6 +184,9 @@ html[data-theme="dark"][data-theme] .hdr-right .hdr-filter.jn-hdr, html[data-the
 html[data-theme="dark"][data-theme] .hdr-right .hdr-filter.jn-hdr svg, html[data-theme="dark"][data-theme] #view-detail .dp-jnav .hdr-filter svg, html[data-theme="dark"][data-theme] .hdr-back-chevron svg { width: 5px; height: 8px; }
 html[data-theme="dark"][data-theme] .hdr-back { gap: 4px; }
 html[data-theme="dark"][data-theme] #sort-select, html[data-theme="dark"][data-theme] #filter-select { background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath fill=%22none%22 stroke=%22%23ffffff%22 stroke-opacity=%22.85%22 stroke-width=%221.3%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M4 6l4 4 4-4%22/%3E%3C/svg%3E'); background-size: 10px; background-position: right 11px center; padding-right: 23px; }
+/* jersey-page nav buttons: rounded, filled with the page's own background colour at 60%, outlined like the nav's bottom line */
+html[data-theme="dark"][data-theme][data-view="detail"] #btn-back, html[data-theme="dark"][data-theme][data-view="detail"] .hdr-right .hdr-filter.jn-hdr, html[data-theme="dark"][data-theme][data-view="detail"] #view-detail .dp-jnav .hdr-filter { background-color: var(--page-fill, rgba(16,16,17,.6)); border-radius: 999px; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+html[data-theme="dark"][data-view="detail"] .hdr-right { gap: 8px; }
 </style>
 <style id="dark-mode">
 /* ── dark theme ── */
@@ -671,6 +674,7 @@ function show(name) {
   /* the home page is always Orca (Canada while the Canada filter is on), however it's reached */
   if (og && typeof applyStyle === 'function') { var homeStyle = S.filter === 'canada' ? 'canada' : (S.filter === 'other' || S.filter === 'sale') ? 'other' : 'orca'; if (STY.key !== homeStyle) applyStyle(homeStyle); }
   alignBack();
+  pageFill();
   window.scrollTo(0,0);
 }
 /* the back button's left edge sits on the outermost twill layer round the photo (whichever layers this style shows) */
@@ -1359,6 +1363,20 @@ function unifyStack(css, st) {
   });
   return css;
 }
+/* --page-fill: the jersey page's visible background colour (its base layer, under the same dimming), at 60% */
+function pageFill() {
+  var root = document.documentElement;
+  if (root.getAttribute('data-view') !== 'detail') return;
+  var c = getComputedStyle(root, '::before'), rgb = null;
+  var layers = c.backgroundImage.split(/(?=(?:linear|radial|conic)-gradient\()/);
+  for (var i = layers.length - 1; i >= 0 && !rgb; i--) rgb = layers[i].match(/rgb\((\d+), (\d+), (\d+)\)/);
+  if (!rgb) rgb = c.backgroundColor.match(/rgb\((\d+), (\d+), (\d+)\)/) || getComputedStyle(document.body).backgroundColor.match(/rgb\((\d+), (\d+), (\d+)\)/);
+  if (!rgb) return;
+  var v = [+rgb[1], +rgb[2], +rgb[3]];
+  if (/grayscale/.test(c.filter)) { var g = .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; v = [g, g, g]; }
+  var dim = c.boxShadow.match(/rgba\(0, 0, 0, ([\d.]+)\)[^)]*inset/), k = dim ? 1 - dim[1] : 1;
+  root.style.setProperty('--page-fill', 'rgba(' + v.map(function(n) { return Math.round(n * k); }).join(',') + ',.6)');
+}
 function applyStyle(key) {
   var st = STYLES[key] || STYLES.orca; if (!STYLES[key]) key = 'orca';
   var old = document.getElementById('theme-style');
@@ -1390,6 +1408,7 @@ function applyStyle(key) {
     var el = document.createElement('style'); el.id = 'theme-style'; el.textContent = css; document.head.appendChild(el);
   }
   if (typeof alignBack === 'function') alignBack();
+  pageFill();
   tightenNumber(); fitName();
   if (document.fonts && document.fonts.load) document.fonts.load('100px ' + STY.font).then(function() { tightenNumber(); fitName(); });
 }
