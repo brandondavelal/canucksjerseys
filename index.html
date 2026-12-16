@@ -1058,8 +1058,8 @@ STYLES.rink = Object.assign({}, STYLES.current, { label: 'Stick-in-Rink', layers
 /* Stick-in-Rink green: the deep emerald jersey green (about #008054) */
 STYLES.rink.ctx = Object.assign({}, STYLES.current.ctx, { nav: { royal: function(h, s, l) { return [113, 1, Math.min(.36, l * 1.05), 2.5]; } } });
 STYLES.rink.map = Object.assign({}, STYLES.current.map, { royal: function(h, s, l) { return [159, 1, l]; }, red: function(h, s, l) { return [159, 1, l]; },
-  /* the royal-blue page, a little darker than Modern's */
-  navy: function(h, s, l) { return [220, .74, l < .045 ? l * 1.7 : Math.min(.33, .165 + (l - .05) * 3.4)]; } });
+  /* the blue page of the Modern, Wordmark and Stick-in-Rink pages: deep enough that the glass nav never looks lighter than it */
+  navy: function(h, s, l) { return [220, .74, l < .045 ? l * 1.15 : Math.min(.21, .105 + (l - .05) * 2.3)]; } });
 STYLES.rink.ink = [159, 1, .27];
 /* the For Sale button is a green button with white type here */
 /* photo twill: white, dark navy, white */
@@ -1103,6 +1103,8 @@ STYLES.rr.extra = 'html[data-theme="dark"] #view-detail #detail-panel > div.dp-n
 STYLES.rr.stackOut = 21;
 /* the container's top and bottom twill are Orca's sparkly outer silver */
 STYLES.rr.orcaSilver = true;
+/* Stick-in-Rink (both versions): a deeper green glass, so it never looks lighter than the dark blue page (set after rr, which keeps the brighter green) */
+STYLES.rink.ctx.nav = { royal: function(h, s, l) { return [113, 1, Math.min(.17, l * .5), 2.5]; } };
 /* Modern Skate: Skate with Modern's lettering, and a two-layer (red, yellow) number and photo twill */
 STYLES.mskate = Object.assign({}, STYLES.skate, {
   label: 'Modern Skate', font: STYLES.current.font, nameTrack: STYLES.current.nameTrack, numGap: STYLES.current.numGap + 12,
@@ -1391,8 +1393,8 @@ STYLES.penguins = {
     btn: { royal: kn(function(l) { return [0, 0, Math.min(.13, l * .32)]; }), red: kn(function(l) { return [0, 0, Math.min(.13, l * .32)]; }) }
   },
   extra: 'html[data-theme="dark"] #view-detail #detail-panel > div.dp-name { color: #fbfaf4; }' +
-    /* the nav is Vegas gold glass, the same gold as the twill */
-    '\nhtml[data-theme="dark"][data-theme][data-view="detail"] header { background: var(--grain), linear-gradient(rgba(180,166,126,.92), rgba(180,166,126,.92)); }'
+    /* the nav is Vegas gold glass, as see-through as the other jersey navs (a light tint, so it still reads gold over the black page) */
+    '\nhtml[data-theme="dark"][data-theme][data-view="detail"] header { background: var(--grain), linear-gradient(rgba(228,210,160,.45), rgba(228,210,160,.45)); }'
 };
 /* Knicks Icon / Association: the same orange glass nav as the Statement pages. A near-black layer under the orange keeps the blue page from greying it */
 STYLES.knicks.extra += '\nhtml[data-theme="dark"][data-theme][data-view="detail"] header { background: var(--grain), var(--shade), linear-gradient(rgba(255,116,1,.294), rgba(255,116,1,.294)), linear-gradient(rgba(14,14,14,.9), rgba(14,14,14,.9)); }';
