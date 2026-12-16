@@ -158,6 +158,8 @@ html[data-theme="dark"][data-style="orca"] .card-front, html[data-theme="dark"][
 html[data-theme="dark"][data-view="gallery"] * { box-shadow: none !important; text-shadow: none !important; }
 html[data-theme="dark"][data-view="gallery"] *::before, html[data-theme="dark"][data-view="gallery"] *::after { box-shadow: none !important; text-shadow: none !important; }
 html[data-theme="dark"][data-view="gallery"] .logo { filter: saturate(.97); }
+/* West Coast Express jersey pages keep the original navy nav (other Orca pages are grey) */
+html[data-theme="dark"][data-style="orca"][data-view="detail"][data-wce] header { background: var(--grain), var(--shade), linear-gradient(rgba(12,64,164,0.2), rgba(12,64,164,0.2)); }
 html[data-theme="dark"][data-view="gallery"]::before { background: var(--noise1) 0 0 / 300px 300px, var(--noise2) 0 0 / 260px 260px, var(--grain), linear-gradient(#081029, #081029); background-blend-mode: overlay, normal, normal, normal; }
 html[data-theme="dark"][data-view="gallery"] header { background: var(--grain), var(--shade), linear-gradient(rgba(12,64,164,0.2), rgba(12,64,164,0.2)); }
 html[data-theme="dark"][data-style="orca"][data-view="gallery"] header, html[data-theme="dark"][data-style="other"][data-view="gallery"] header { background: var(--grain), var(--shade), linear-gradient(rgba(52,52,52,.23), rgba(52,52,52,.23)); }
@@ -905,6 +907,7 @@ function openDetail(id, skipPush) {
   if (!skipPush) history.pushState({ id: id }, '', '#' + encodeURIComponent(id));
   var want = jerseyStyle(p);
   if (want && STYLES[want] && STY.key !== want) applyStyle(want);
+  document.documentElement.toggleAttribute('data-wce', /\bwce\b/i.test(p.title || ''));
   var imgs = (p.images && p.images.length) ? p.images : fillImgs;
   var di = document.getElementById('detail-imgs');
   var navBtn = function(dir) { return '<button type="button" class="dm-nav dm-' + dir + '" aria-label="' + (dir === 'prev' ? 'Previous' : 'Next') + ' photo"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="' + (dir === 'prev' ? 'M10 3L5 8l5 5' : 'M6 3l5 5-5 5') + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'; };
