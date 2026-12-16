@@ -270,7 +270,7 @@ html[data-theme="dark"] .detail-thumb::before { display: none; }
 .hdr-right { right: max(48px, calc(50% - 582px)); }
 @media (max-width: 600px) { .hdr-filters, .hdr-back { left: 24px; } .hdr-right { right: 24px; } }
 /* phones: the three dropdowns need the room the centre logo takes on the gallery view */
-@media (max-width: 768px) { #view-gallery { padding-top: calc(var(--top) + 24px); } }
+@media (max-width: 768px) { #view-gallery { padding-top: calc(var(--top) + 16px); } }
 /* phones: no style dropdown on the grid (it stays on jersey pages), so the logo has its room back */
 @media (max-width: 600px) { html[data-theme="dark"] .hdr-right { gap: 9px; } }
 /* the style picker stays on jersey pages; the sort menu doesn't */
@@ -483,7 +483,7 @@ html[data-theme="dark"] #view-detail .detail-thumb { box-shadow: 0 1px 2px rgba(
 @media (max-width: 768px) { #view-detail { padding-bottom: 24px; } #view-detail .detail-layout { margin-bottom: 19.25px; } #view-gallery { padding-bottom: 12px; } .gallery-contact { padding-top: 32px; margin-bottom: 6px; } }
 @media (max-width: 600px) { #view-detail .detail-layout { margin-bottom: 15.75px; } }
 /* web: the gap from the nav to the grid is 3/4 of what it was (48px -> 36px) */
-@media (min-width: 769px) { #view-gallery { padding-top: calc(var(--top) + 36px); } }
+@media (min-width: 769px) { #view-gallery { padding-top: calc(var(--top) + 24px); } }
 /* grid: double the space under the last row of cards (web 24px -> 48px; mobile 12px -> 24px) */
 #view-gallery { padding-bottom: 48px; }
 @media (max-width: 768px) { #view-gallery { padding-bottom: 24px; } }
