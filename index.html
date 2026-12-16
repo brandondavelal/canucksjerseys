@@ -775,6 +775,7 @@ function jerseyStyle(p) {
   var t = String(p.title || '').toLowerCase(), team = String(p.team || ''), yr = firstYear(p) || 0;
   if (/knicks/i.test(team)) return /statement/.test(t) ? 'knicksstatement' : 'knicks'; /* Icon and Association = Knicks */
   if (/montreal|canadiens/i.test(team)) return 'montreal';
+  if (/pittsburg|pengu/i.test(team)) return 'penguins';
   if (/blasty/.test(t)) return 'blasty';
   if (/flames/i.test(team)) return 'flames';
   if (/millionaires/.test(t)) return 'millionaires';
@@ -1368,6 +1369,29 @@ function unifyStack(css, st) {
   });
   return css;
 }
+/* Penguins: black page, the 90s Skate lettering, and white twill edged in black then Vegas gold */
+var PG_GOLD = '#b4a67e', PG_BLACK = '#0b0b0d';
+STYLES.penguins = {
+  label: 'Penguins',
+  layers: [PG_GOLD, PG_BLACK, KN_WHITE],         /* number and photo stack, outside in */
+  nameLayers: [PG_GOLD, PG_BLACK, KN_WHITE],
+  numMul: [1, 1.2], nameMul: [.6, .75], numGap: 18,
+  map: {
+    navy: kn(function(l) { return [0, 0, l < .045 ? l * .9 : Math.min(.085, .045 + (l - .05) * .6)]; }),   /* the page is black */
+    royal: kn(function(l) { return [43, .3, .2 + .6 * l]; }),
+    red: kn(function(l) { return [43, .3, .2 + .6 * l]; }),
+    silver: kn(function(l) { return [0, 0, l]; })
+  },
+  outer: kn(function(l) { return [43, .3, .3 + .36 * l]; }),   /* bottom layer of the photo stack: gold */
+  bgRoyal: kn(function(l) { return [0, 0, .03 + .06 * l]; }), ink: [43, .32, .6],
+  ctx: {
+    nav: { royal: kn(function(l) { return [0, 0, l * .12, 3]; }), silver: kn(function(l) { return [0, 0, l]; }) },
+    glow: { royal: kn(function() { return [0, 0, 0, 1]; }) },
+    mid: { red: kn(function(l) { return [240, .1, l * .09]; }) },   /* middle layer of the photo stack: black */
+    btn: { royal: kn(function(l) { return [0, 0, Math.min(.13, l * .32)]; }), red: kn(function(l) { return [0, 0, Math.min(.13, l * .32)]; }) }
+  },
+  extra: 'html[data-theme="dark"] #view-detail #detail-panel > div.dp-name { color: #fbfaf4; }'
+};
 /* Knicks Icon / Association: the same orange glass nav as the Statement pages. A near-black layer under the orange keeps the blue page from greying it */
 STYLES.knicks.extra += '\nhtml[data-theme="dark"][data-theme][data-view="detail"] header { background: var(--grain), var(--shade), linear-gradient(rgba(255,116,1,.294), rgba(255,116,1,.294)), linear-gradient(rgba(14,14,14,.9), rgba(14,14,14,.9)); }';
 /* --page-fill: the page's visible background colour (its base layer, under the same dimming), at 60% */
