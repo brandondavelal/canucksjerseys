@@ -197,6 +197,8 @@ html[data-theme="dark"][data-theme][data-view="detail"] #btn-back, html[data-the
 html[data-theme="dark"][data-view="detail"] .hdr-right { gap: 8px; }
 /* home page: the sort dropdown is the same pill as the jersey-page nav buttons */
 html[data-theme="dark"][data-theme][data-view="gallery"] .hdr-right #sort-select { background-color: var(--page-fill, rgba(0,0,0,.6)); border-radius: 999px; margin-right: 0; height: 24px; padding: 0 23px 2px 13px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12) !important; }
+/* dropdown chevrons follow the text: 85% at rest, white on hover / focus, like the pills' labels */
+html[data-theme="dark"][data-theme] #sort-select:hover, html[data-theme="dark"][data-theme] #sort-select:focus, html[data-theme="dark"][data-theme] #filter-select:hover, html[data-theme="dark"][data-theme] #filter-select:focus { background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%221.3%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M4 6l4 4 4-4%22/%3E%3C/svg%3E'); }
 /* phone filter menu: the same pill as the sort dropdown */
 html[data-theme="dark"][data-theme][data-view="gallery"] #filter-select { background-color: var(--page-fill, rgba(0,0,0,.6)); border-radius: 999px; height: 24px; padding: 0 23px 2px 13px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12) !important; }
 /* home page: the nav's bottom line and each card's outline use the same stroke as the jersey-page nav */
